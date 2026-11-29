@@ -279,6 +279,64 @@ karaoke captions and ducked music. This is the reusable form of the
     - {label: టిప్స్, value: 5000}
   end: {label: లాభం, value: 65000}   # optional; checked
   ```
+  `style: isometric` (default `flat`, unchanged) stands the same columns on an isometric
+  board along x: each span runs from its lower level to its higher one at one vertical
+  scale, totals in the accent, positive steps muted, negative steps red. A step column
+  grows (CSS `d: path()` keyframes) on its cue from the level it continues from (a
+  negative step downward from the running level, a total up from the board), with a
+  thin dashed connector at each level and the signed, Indian-grouped value above and
+  the label below. Levels below zero cannot stand on the board, so an isometric
+  waterfall whose running total goes negative fails the scene and the script parse
+  with a hint to use `style: flat`.
+
+  ```yaml
+  visual: typographic
+  layout: waterfall
+  style: isometric
+  unit: ₹
+  start: {label: అమ్మకం, value: 12000}
+  steps:
+    - {label: పదార్థాలు, value: -4218}
+    - {label: జీతాలు, value: -1900}
+    - {label: గ్యాస్, value: -1232}
+    - {label: అద్దె, value: -583}
+    - {label: మిగతావి, value: -303}
+  end: {label: మిగులు, value: 3764}
+  ```
+- **`layout: bar_compare` styles:** `style: flat` (default) is the horizontal bar rows above.
+  `style: extruded` stands the same 2-4 bars as isometric columns in a row on a board:
+  height proportional to value (the tallest at a fixed height; a bar under 2% of the
+  tallest keeps a thin visible minimum), the largest in the accent tone and the others
+  muted. Per-bar `color: accent|muted|ink|negative` overrides the tone. Each column
+  grows from its cue (default the label; `cue: false` opts out), its value (the usual
+  `unit`, `{v}` template) appears above the top as it lands and its label, with an
+  optional `icon`, sits under its front. Optional `reference: {value, label}` draws a
+  dashed line at that height across the board with its label, shown from the start.
+  `style: stacked` builds the same columns from slabs: `slab: <value per slab>` is
+  required and positive, at most 60 slabs per bar, a final partial slab for the
+  remainder (a remainder under 5% of a slab is dropped, so 1.13 at `slab: 0.03764` is 30
+  slabs). The slabs drop in one after another over about the time an extruded column
+  takes to grow. The board is an uncued scaffold shown from the start. Values must be
+  zero or more. A bad `style`, `slab`, `reference` or `color` fails the script parse.
+
+  ```yaml
+  visual: typographic
+  layout: bar_compare
+  style: extruded
+  bars:
+    - {label: సిలిండర్ +₹100, value: 40, unit: "₹{v}/రోజు", icon: flame}
+    - {label: ప్లేట్ +₹1, value: 300, unit: "₹{v}/రోజు"}
+  ```
+
+  ```yaml
+  visual: typographic
+  layout: bar_compare
+  style: stacked
+  slab: 0.03764        # one day's ₹3,764; 30 day-slabs = ₹1.13 L
+  bars:
+    - {label: నెల మిగులు, value: 1.13, unit: "₹{v} L"}
+    - {label: టిఫిన్ మాస్టర్ జీతం, value: 0.29, unit: "₹{v} L"}
+  ```
 - **`layout: line`:** a line on labelled axes, either `slope` + `intercept`
   (needs `x_range: [lo, hi]`, or a `mark`/`dots` to derive one) or
   `points: [[x, y], ...]` (3-30, strictly increasing x). Optional `x_label`,
@@ -329,6 +387,25 @@ karaoke captions and ducked music. This is the reusable form of the
     - {label: గ్యాస్, value: 8000}
   center: {value: 100000, label: ఖర్చు}
   ```
+- **`layout: waffle`:** a 10 x 10 grid of tiles, `value` of them filled (required, 0-100,
+  filled tiles = round(value)). Optional `headline` (default `"{value:g}%"`, counted up
+  like a `big_stat`; `count: false` turns it off), `label` (text beside the number),
+  `cue` (a spoken phrase, as on a `big_stat`; the chart is the scene's opening, so a
+  cue later than 0.5 s is pulled forward to 0.4 s), `color: ink|accent` (the filled
+  tiles, default ink) and `style: isometric|flat` (default isometric). Isometric draws
+  100 white tiles on the board and the filled ones as taller dark boxes that drop in
+  back to front; flat is a square grid with the same order. The fill takes as long as
+  the count-up (1.4 s), so the number and the tiles land together. A `value` outside
+  0-100 or a `style`/`color` other than the listed ones fails the script parse.
+
+  ```yaml
+  visual: typographic
+  layout: waffle
+  value: 31
+  headline: "₹31"
+  label: ₹100 అమ్మకంలో మిగిలేది
+  cue: మిగులుతున్నాయి
+  ```
 - **Cuts:** after a short pause (under 0.5 s) the cut goes in the silence and
   leaves at least 0.15 s after the last word; the `sentence_cuts` QA check fails
   a cut that clips a word.
@@ -336,7 +413,7 @@ karaoke captions and ducked music. This is the reusable form of the
   `headline`, `body`, `subtitle` turn it into a designed plate — see below),
   `visual: typographic`
   (needs `layout:` — `big_stat`, `bar_compare`, `definition`, `sequence`,
-  `array`, `waterfall`, `line`, `donut`), `visual: map` (needs `country:`; optional `focus: "lon,lat"` and
+  `array`, `waterfall`, `line`, `donut`, `waffle`), `visual: map` (needs `country:`; optional `focus: "lon,lat"` and
   `label` for one highlighted point, `bbox` (the map fits it to the plate minus the title
   block, centred, with a 4% margin; nothing outside it shows, so widen it to keep a river or
   neighbour in view), `projection`, `eyebrow`,

@@ -45,7 +45,8 @@ the output root.
   iGPU, with 6 workers. `VE_RENDER_GPU=0` turns it off.
 - **Captions:** burned as a transparent overlay; Telugu never falls back to drawtext.
 - **Long renders:** run them detached with `setsid systemd-run --user --scope -p MemoryMax=20G`.
-- **Re-runs:** the same `--job-id` with unchanged narration reuses cached voice at no ElevenLabs cost. Check
+- **Re-runs:** the same `--job-id` with unchanged narration reuses cached voice at no ElevenLabs cost. The key
+  includes the scene's position, so inserting or splitting a scene can re-buy every later scene. Check
   `character_count` before and after.
 
 ## Explainer features to reach for
@@ -64,6 +65,10 @@ the output root.
   - A `tally` chip keeps a running cash box.
   - `calc` cards are arithmetic-checked, and the tally must move by their cash rows.
   - `layout: ledger` closes the day.
+- **Isometric charts** (`docs/templates.md`; trial `../tool-lab/trials/2026-11-30-isometric-explainer/`):
+  `layout: waffle`, `bar_compare` `style: extruded|stacked` (`slab:`, `reference:`), `waterfall`
+  `style: isometric`. Seekable CSS. They sit in the left half beside a calc card. On 16:9 they are small
+  (about square). A cross-scene board with camera pans is not built (stage 2).
 - **Map-story reels** (`docs/MAP_STORIES.md`):
   - `frame: full` plus `design: night_map`.
   - `journey` (km counter, travelling icon, `follow`, `along: <river>`, `shape: heart`).
@@ -77,6 +82,9 @@ the output root.
 - **Shorts without burned captions:** front matter `captions: {mode: sidecar}` skips the burn and writes
   `final.srt` (`ve explain` and `ve short`).
 - **Re-render on the same `-j` job id** after edits: narration and music are reused; a new id buys them again.
+- **Indian-language lines get a Sarvam second read before the voice is bought** (Telugu, Tamil, Hindi…):
+  `../drama-studio/scripts/dialogue_check.py` for drama `shots.json`; explainer `script.md` narration needs
+  an adapter (not built yet; see `docs/EXPLAINER_PLAYBOOK.md` stage 2). Flags are hints, the owner's read is the gate.
 - **Telugu and other non-Latin narration:**
   - Use `narration_mode: per_scene`; Whisper skips synthetic Telugu.
   - Spell numbers for the voice with `pronunciations`.

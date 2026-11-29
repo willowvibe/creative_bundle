@@ -3,3 +3,6 @@
 - [Explainer playbook order](explainer-playbook-order.md) — build explainers stage by stage per video-editor/docs/EXPLAINER_PLAYBOOK.md; Flow stills, ElevenLabs voice
 - [DeveeKitchen slate (trend scan)](deveekitchen-slate-trend-scan.md) — slate from 2026-11-26 outlier scan; Andhra map Short done, Telangana next, account not set up
 - [DeveeKitchen Shorts style](deveekitchen-shorts-style.md) — photo cards, zoom per district, no burned captions, map below the card
+- [Sarvam second read](sarvam-second-read-indian-languages.md) — Indian-language narration/dialogue gets a Sarvam read before TTS; explainer adapter still to build
+- [DeveeKitchen AI image policy](deveekitchen-ai-image-policy.md) — AI food/people only as illustrated historical scenes; present stays real
+- [Isometric charts stage 1](isometric-charts-stage1.md) — waffle/extruded/stacked/iso waterfall in ve (4a80031); tiffin re-cut; stage 2 board+camera not started

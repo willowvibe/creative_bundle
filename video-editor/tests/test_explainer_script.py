@@ -314,3 +314,78 @@ def test_big_stat_script_accepts_align_top():
 def test_big_stat_script_rejects_a_bad_align():
     with pytest.raises(ScriptError, match="align"):
         parse_explainer_script(BIG_STAT % "bottom")
+
+
+ISO_SCENES = """\
+---
+title: Isometric
+---
+
+## Scene 1 — Waffle
+visual: typographic
+layout: waffle
+%s
+narration: |
+  Thirty one of every hundred stays.
+
+## Scene 2 — Bars
+visual: typographic
+layout: bar_compare
+%s
+bars:
+  - {label: Gas, value: 40}
+  - {label: Plate, value: 300}
+narration: |
+  Gas against plate.
+
+## Scene 3 — Waterfall
+visual: typographic
+layout: waterfall
+%s
+unit: ₹
+start: {label: Sales, value: 100}
+steps:
+  - {label: Rent, value: -%s}
+  - {label: Staff, value: 5}
+narration: |
+  Sales, rent and staff.
+"""
+
+
+def iso_script(
+    waffle: str = "value: 31",
+    bars: str = "style: extruded",
+    wf: str = "style: isometric",
+    rent: str = "40",
+) -> str:
+    return ISO_SCENES % (waffle, bars, wf, rent)
+
+
+def test_isometric_scenes_parse_and_keep_their_props():
+    script = parse_explainer_script(iso_script())
+    assert [scene.layout for scene in script.scenes] == ["waffle", "bar_compare", "waterfall"]
+    assert script.scenes[0].props["value"] == 31
+    assert script.scenes[1].props["style"] == "extruded"
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "message"),
+    [
+        ({"waffle": "value: 120"}, "between 0 and 100"),
+        ({"waffle": "value: 31\nstyle: cube"}, "isometric, flat.*'cube'"),
+        ({"waffle": "headline: x"}, "needs a numeric `value`"),
+        ({"bars": "style: stacked"}, "needs `slab`"),
+        ({"bars": "style: stacked\nslab: 0.1"}, "at most 60"),
+        ({"bars": "style: cube"}, "flat, extruded, stacked.*'cube'"),
+        ({"bars": "style: extruded\nreference: {label: x}"}, "reference"),
+        ({"wf": "style: cube"}, "flat, isometric.*'cube'"),
+        ({"rent": "120"}, "below zero.*style: flat"),
+    ],
+)
+def test_isometric_props_are_checked_at_parse_time(kwargs, message):
+    with pytest.raises(ScriptError, match=message):
+        parse_explainer_script(iso_script(**kwargs))
+
+
+def test_a_flat_waterfall_may_dip_below_zero():
+    parse_explainer_script(iso_script(wf="style: flat", rent="120"))

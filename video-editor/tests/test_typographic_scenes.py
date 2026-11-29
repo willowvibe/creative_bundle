@@ -1122,3 +1122,325 @@ def test_big_stat_align_defaults_to_center_and_is_unchanged():
 def test_big_stat_rejects_an_unknown_align():
     with pytest.raises(SceneRenderError, match="align.*center, top.*'bottom'"):
         render({"layout": "big_stat", "headline": "$32B", "align": "bottom"})
+
+
+# --- isometric charts ----------------------------------------------------------
+
+
+def _face_height(item_markup: str) -> float:
+    """Projected height of the first left face in an item (``y2 - y3`` of its path)."""
+    path = re.search(r'iso-face-left" d="([^"]+)"', item_markup).group(1)
+    points = [
+        tuple(float(n) for n in pair.split(",")) for pair in re.findall(r"-?[\d.]+,-?[\d.]+", path)
+    ]
+    return points[1][1] - points[2][1]
+
+
+def _chart_items(markup: str, kind: str) -> list[str]:
+    parts = re.split(rf'<div class="typo-chart typo-chart-{kind} typo-iso" ', markup)[1:]
+    return parts
+
+
+WAFFLE = {"layout": "waffle", "value": 31, "headline": "₹31", "label": "of every ₹100 stays"}
+
+
+def test_waffle_draws_a_hundred_tiles_and_fills_round_value_of_them():
+    markup = render(WAFFLE).markup
+    assert markup.count('iso-t-paper"') == 100
+    assert markup.count("iso-t-solid-ink typo-iso-drop") == 31
+    assert "<text" not in markup and "<script" not in markup
+    assert markup.count('class="typo-chart ') == 1
+    assert "typo-count-step" in markup and 'aria-label="₹31"' in markup
+    assert "of every ₹100 stays" in markup
+
+
+def test_waffle_rounds_half_up_and_handles_the_extremes():
+    assert render({**WAFFLE, "value": 30.5}).markup.count("iso-t-solid-ink typo-iso-drop") == 31
+    assert render({**WAFFLE, "value": 0}).markup.count("typo-iso-drop") == 0
+    assert render({**WAFFLE, "value": 100}).markup.count("iso-t-solid-ink typo-iso-drop") == 100
+
+
+def test_waffle_headline_defaults_to_the_value_with_a_percent_sign():
+    markup = render({"layout": "waffle", "value": 62.5}).markup
+    assert 'aria-label="62.5%"' in markup
+
+
+def test_waffle_fill_takes_as_long_as_the_count_up_and_goes_back_to_front():
+    result = render(WAFFLE)
+    delays = [
+        float(n)
+        for n in re.findall(
+            r'animation-delay: calc\(var\(--d, 0s\) \+ ([\d.]+)s\)" class="iso-t-solid-ink',
+            result.markup,
+        )
+    ]
+    assert len(delays) == 31
+    assert delays == sorted(delays) and delays[0] == 0.0
+    assert delays[-1] + 0.28 == pytest.approx(1.4, abs=0.01)  # COUNT_SECONDS
+    assert "d: path" not in result.css  # tiles drop, they do not extrude
+
+
+def test_waffle_fill_starts_with_the_item_and_a_late_cue_opens_at_0_4s():
+    words = [{"word": "stays", "start": 3.0, "end": 3.3}]
+    props = {**WAFFLE, "cue": "stays"}
+    assert scene_cues({"id": "s", "props": props}) == {"item_0": "stays"}
+    markup = render(props, words=words, duration=8.0).markup
+    assert (
+        'class="typo-chart typo-chart-iswaffle typo-iso" style="animation-delay:0.400s;--d:0.400s"'
+        in markup
+    )
+    assert _count_delays(markup) and all(d == pytest.approx(0.4) for d in _count_delays(markup))
+
+
+def test_waffle_accent_colour_and_flat_style():
+    accent = render({**WAFFLE, "color": "accent"}).markup
+    assert "iso-t-solid-accent typo-iso-drop" in accent
+    flat = render({**WAFFLE, "style": "flat", "color": "accent"}).markup
+    assert flat.count('class="iso-flat-tile"') == 100
+    assert flat.count("iso-flat-fill is-accent typo-iso-drop") == 31
+    assert "iso-face-top" not in flat
+
+
+def test_waffle_chart_box_takes_its_aspect_from_the_iso_view_box():
+    result = render(WAFFLE)
+    box = re.search(r'viewBox="(-?[\d.]+) (-?[\d.]+) ([\d.]+) ([\d.]+)"', result.markup)
+    aspect = float(box.group(3)) / float(box.group(4))
+    declared = float(re.search(r"typo-chart-iswaffle \{ --r: ([\d.]+);", result.css).group(1))
+    assert declared == pytest.approx(aspect, rel=1e-3)
+    assert "container-type: size" in result.css
+
+
+@pytest.mark.parametrize(
+    ("patch", "message"),
+    [
+        ({"value": 120}, "between 0 and 100"),
+        ({"value": -1}, "between 0 and 100"),
+        ({"value": float("nan")}, "must be finite"),
+        ({"value": "lots"}, "must be a number"),
+        ({"value": None}, "needs a numeric `value`"),
+        ({"style": "cube"}, "style.*isometric, flat.*'cube'"),
+        ({"color": "pink"}, "color.*ink, accent"),
+    ],
+)
+def test_waffle_rejects_bad_props(patch, message):
+    with pytest.raises(SceneRenderError, match=message):
+        render({**WAFFLE, **patch})
+
+
+BARS = {
+    "layout": "bar_compare",
+    "style": "extruded",
+    "bars": [
+        {"label": "Gas", "value": 40, "unit": "₹{v}/day", "icon": "flame"},
+        {"label": "Plate", "value": 300, "unit": "₹{v}/day"},
+        {"label": "Tiny", "value": 1, "unit": "₹{v}/day"},
+    ],
+}
+
+
+def test_extruded_bars_stand_on_a_board_with_true_proportions():
+    result = render(BARS)
+    bars = _chart_items(result.markup, "isbar")
+    assert len(bars) == 4  # the board scaffold, then one item per bar
+    assert "iso-board-slab" in bars[0] and "iso-face-left" not in bars[0].split("iso-board")[0]
+    tall, short = _face_height(bars[2]), _face_height(bars[1])
+    assert short / tall == pytest.approx(40 / 300, rel=0.02)
+    thin = _face_height(bars[3])
+    assert thin > 0 and thin / tall == pytest.approx(0.02, rel=0.02)  # 1/300 < 2% -> minimum
+
+
+def test_extruded_bar_values_use_the_unit_template_and_the_largest_is_accent():
+    markup = render(BARS).markup
+    assert "₹40/day" in markup and "₹300/day" in markup
+    assert markup.count("iso-t-accent") == 1 and markup.count("iso-t-muted") == 2
+    assert "typo-icon-bar" in markup
+
+
+def test_extruded_bars_move_to_the_left_half_beside_a_calc_card():
+    calc = [{"label": "Gas", "expr": "₹100 ÷ 5", "amount": 20}]
+    beside = render({**BARS, "calc": calc})
+    assert (
+        ".typo-1 .typo-iso { --cw: min(50cqw, calc(86cqh * var(--r))); right: 50%; }"
+        in beside.css
+    )
+    plain = render(BARS)
+    assert "right: 50%" not in plain.css
+    assert "--cw: min(50cqw" not in plain.css
+
+
+def test_extruded_bar_colour_override_and_a_bad_colour():
+    props = {**BARS, "bars": [{**BARS["bars"][0], "color": "negative"}, *BARS["bars"][1:]]}
+    assert "iso-t-negative" in render(props).markup
+    with pytest.raises(SceneRenderError, match="color.*accent, muted, ink, negative"):
+        render({**BARS, "bars": [{**BARS["bars"][0], "color": "teal"}, *BARS["bars"][1:]]})
+
+
+def test_extruded_bars_grow_with_css_path_keyframes_from_their_cue():
+    result = render(BARS)
+    assert result.css.count("@keyframes iso_isg1_") == 9  # 3 bars x 3 faces
+    assert 'd: path("M ' in result.css
+    assert "animation-delay: var(--d, 0s)" in result.css
+    assert "animation-fill-mode: both" in result.css
+    words = [
+        {"word": "gas", "start": 1.0, "end": 1.2},
+        {"word": "plate", "start": 2.5, "end": 2.8},
+    ]
+    props = {
+        **BARS,
+        "bars": [
+            {**b, "cue": c} for b, c in zip(BARS["bars"], ["gas", "plate", False], strict=True)
+        ],
+    }
+    markup = render(props, words=words, duration=8.0).markup
+    delays = re.findall(r'typo-chart-isbar typo-iso" style="animation-delay:([\d.]+)s;--d', markup)
+    assert float(delays[2]) == pytest.approx(2.5)  # the Plate bar
+    assert float(delays[0]) < 0.5  # the board is the scene's scaffold
+
+
+def test_extruded_bar_cues_default_to_the_label_and_the_board_has_none():
+    cues = scene_cues({"id": "s", "props": BARS})
+    assert cues == {"item_1": "Gas", "item_2": "Plate", "item_3": "Tiny"}
+    off = {**BARS, "bars": [{**BARS["bars"][0], "cue": False}, *BARS["bars"][1:]]}
+    assert "item_1" not in scene_cues({"id": "s", "props": off})
+    spoken = silence_unspoken_typographic_cues(BARS, [{"word": "plate", "start": 1, "end": 2}])
+    assert [b.get("cue") for b in spoken["bars"]] == [False, None, False]
+
+
+def test_extruded_reference_line_is_dashed_and_labelled_from_the_start():
+    props = {**BARS, "reference": {"value": 150, "label": "Break-even"}}
+    items = _chart_items(render(props).markup, "isbar")
+    assert "iso-ref" in items[0] and "Break-even" in items[0]
+    assert "stroke-dasharray" in items[0]
+    for bad in ({"label": "x"}, {"value": -3, "label": "x"}, "line"):
+        with pytest.raises(SceneRenderError, match="reference"):
+            render({**BARS, "reference": bad})
+
+
+def test_extruded_bar_values_must_not_be_negative():
+    with pytest.raises(SceneRenderError, match="zero or more"):
+        render({**BARS, "bars": [{"label": "A", "value": -1}, {"label": "B", "value": 2}]})
+
+
+STACKED = {
+    "layout": "bar_compare",
+    "style": "stacked",
+    "slab": 0.03764,
+    "bars": [
+        {"label": "Month", "value": 1.13, "unit": "₹{v} L"},
+        {"label": "Master", "value": 0.29, "unit": "₹{v} L"},
+        {"label": "Own", "value": 0.84, "unit": "₹{v} L"},
+    ],
+}
+
+
+def test_stacked_bars_are_built_from_slabs_with_a_partial_top_slab():
+    markup = render(STACKED).markup
+    items = _chart_items(markup, "isbar")
+    slabs = [item.count("typo-iso-drop") for item in items[1:]]
+    assert slabs == [30, 8, 23]  # 30.02 -> 30; 7.70 -> 7 + partial; 22.32 -> 22 + partial
+    assert "iso-t-accent" in items[1] and "iso-t-muted" in items[2]
+
+
+def test_stacked_slabs_drop_in_one_after_another_in_about_a_grow():
+    item = _chart_items(render(STACKED).markup, "isbar")[1]
+    delays = [
+        float(n)
+        for n in re.findall(r"animation-delay: calc\(var\(--d, 0s\) \+ ([\d.]+)s\)\" class", item)
+    ]
+    assert len(delays) == 30 and delays == sorted(delays) and delays[0] == 0.0
+    assert delays[-1] + 0.28 == pytest.approx(1.0, abs=0.01)
+
+
+def test_stacked_heights_are_proportional_to_value():
+    items = _chart_items(render({**STACKED, "bars": STACKED["bars"][:2]}).markup, "isbar")
+
+    def stack_height(item: str) -> float:
+        tops = [float(m) for m in re.findall(r'iso-face-top" d="M -?[\d.]+,(-?[\d.]+)', item)]
+        return max(tops) - min(tops)
+
+    # The topmost top face minus the lowest one spans (slabs - 1) strides.
+    assert stack_height(items[1]) > stack_height(items[2]) * 3
+
+
+@pytest.mark.parametrize(
+    ("patch", "message"),
+    [
+        ({"slab": None}, "needs `slab`"),
+        ({"slab": 0}, "must be positive"),
+        ({"slab": -2}, "must be positive"),
+        ({"slab": "x"}, "must be a number"),
+        ({"slab": 0.01}, "at most 60"),
+        ({"style": "cube"}, "style.*flat, extruded, stacked.*'cube'"),
+    ],
+)
+def test_stacked_rejects_bad_props(patch, message):
+    props = {**STACKED, **patch}
+    if props["slab"] is None:
+        del props["slab"]
+    with pytest.raises(SceneRenderError, match=message):
+        render(props)
+
+
+def test_slab_and_reference_need_an_isometric_style_and_flat_is_unchanged():
+    flat = {**BARS, "style": "flat"}
+    with pytest.raises(SceneRenderError, match="slab.*extruded"):
+        render({**flat, "slab": 1})
+    with pytest.raises(SceneRenderError, match="slab.*stacked"):
+        render({**BARS, "slab": 1})
+    plain = {"layout": "bar_compare", "bars": BARS["bars"]}
+    assert render(plain).markup == render({**plain, "style": "flat"}).markup
+    assert "typo-iso" not in render(plain).markup + render(plain).css
+
+
+ISO_WATERFALL = {**WATERFALL, "style": "isometric"}
+
+
+def test_isometric_waterfall_stands_columns_on_a_board_with_tones_per_kind():
+    markup = render(ISO_WATERFALL).markup
+    items = _chart_items(markup, "iswf")
+    assert len(items) == 1 + 5
+    assert markup.count("iso-t-accent") == 2 and markup.count("iso-t-negative") == 2
+    assert markup.count("iso-t-muted") == 1
+    assert markup.count('class="iso-conn"') == 4
+    assert "₹1,52,000" in markup and "−₹40,000" in markup and "+₹5,000" in markup
+    assert "₹65,000" in markup and "<text" not in markup
+
+
+def test_isometric_waterfall_total_grows_up_and_a_negative_step_grows_down():
+    result = render(ISO_WATERFALL)
+    # total: the low path sits at the board (top face low); down step: starts at its top.
+    items = _chart_items(result.markup, "iswf")
+    total_hi = _face_height(items[1])
+    down_hi = _face_height(items[2])
+    assert down_hi < total_hi
+    assert down_hi / total_hi == pytest.approx(40000 / 152000, rel=0.03)
+    assert result.css.count("@keyframes iso_isg1_") == 5 * 3
+
+
+def test_isometric_waterfall_keeps_cue_timing_and_flat_is_unchanged():
+    words = [
+        {"word": "rent", "start": 1.2, "end": 1.5},
+        {"word": "staff", "start": 2.2, "end": 2.5},
+    ]
+    markup = render(ISO_WATERFALL, words=words, duration=6.0).markup
+    delays = re.findall(r'typo-chart-iswf typo-iso" style="animation-delay:([\d.]+)s;--d', markup)
+    assert float(delays[2]) == pytest.approx(1.2)
+    assert float(delays[3]) == pytest.approx(2.2)
+    assert render(WATERFALL).markup == render({**WATERFALL, "style": "flat"}).markup
+
+
+def test_isometric_waterfall_below_zero_is_refused_with_a_hint():
+    props = {
+        **ISO_WATERFALL,
+        "start": {"label": "S", "value": 100},
+        "steps": [{"label": "A", "value": -150}, {"label": "B", "value": 10}],
+        "end": {"label": "E"},
+    }
+    with pytest.raises(SceneRenderError, match=r"below zero.*step 1.*style: flat"):
+        render(props)
+    render({**props, "style": "flat"})  # the flat chart still draws it
+
+
+def test_waterfall_rejects_an_unknown_style():
+    with pytest.raises(SceneRenderError, match="style.*flat, isometric.*'cube'"):
+        render({**WATERFALL, "style": "cube"})

@@ -1,5 +1,5 @@
 # Upload manifest for social-engine (`social validate|publish publish.yaml`). Channel: @pythondecoder101.
-# Not uploaded yet. Upload private first, then schedule in Studio (see youtube.md).
+# Uploaded 2026-11-29: https://youtu.be/_kHwgFG5Ce8, scheduled 5 Dec 2026 18:30 IST; tags, playlist, captions set in Studio.
 video: out/uv_v3_upload.mp4   # uv_v3 at CRF 3 so the file is above 52.4 MB (social-engine times out on files <50 MiB)
 thumbnail: thumb/flow/uv_06_1280.jpg   # chosen by the owner 2026-11-25
 title: "Stop Using pip: uv in 5 Minutes (2026 Setup)"

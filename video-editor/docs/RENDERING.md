@@ -14,7 +14,9 @@ tiffin video (9:20, 22 scenes, 35 stock shots), 2026-11-25.
 | QA | Gates, `hyperframes check`, frame snapshots | 1–3 min |
 
 A full re-run with cached narration, music and stock is about 20–40 min. The narration cache key is the
-narration text, so a re-run with the same `--job-id` and unchanged narration costs no ElevenLabs characters.
+narration text plus the scene's id (`narration_scene_N`, its position in the script), so a re-run with the
+same `--job-id` and unchanged narration costs no ElevenLabs characters. Inserting or removing a scene shifts
+the ids of every later scene and can re-buy their narration.
 Check the account's `character_count` before and after a render.
 
 ## The NVIDIA profile (automatic)

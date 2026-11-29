@@ -1,0 +1,42 @@
+# Python, decoded #1 (Shorts). Upload manifest for social-engine; channel @pythondecoder101.
+# Uploaded 2026-11-29: https://youtube.com/shorts/X12xq_1j7nI, scheduled 30 Nov 2026 18:30 IST; tags, "Python, decoded"
+# playlist (created), en captions and Related video (Python 3.15 Is Out) set in Studio.
+# Plan: docs/superpowers/specs/2026-11-29-pythondecoder-shorts-series.md.
+video: out/lazy_short.mp4   # 1080x1920, 45.6 s, -15 LUFS; cut from python315_v5 (lazy-imports section)
+title: "Python 3.15 Made My Script Start 4× Faster (One Keyword) #shorts"
+description: |
+  Python 3.15 added a new keyword: lazy. Put it in front of an import and the module only loads when you first use it. Same code, same imports at the top of the file, and my CLI tool started in 87 ms instead of 355 ms (median of 30 runs on Python 3.15.2). Every number on screen is from a real run.
+
+  lazy import json
+  python3.15 -X lazy_imports=all your_script.py   (make every import lazy without touching the code)
+
+  Full video, all 6 Python 3.15 features: https://youtu.be/zDa-6B-8f-s
+  PEP 810 (explicit lazy imports): https://peps.python.org/pep-0810/
+
+  Python, decoded: short explainers of what changed in modern Python.
+
+  #python #python315 #shorts
+language: en
+synthetic_media: false  # channel rule: own voice clone + real screen captures + cartoon avatar -> no disclosure
+captions:
+  en: out/lazy_short.en.srt
+youtube:
+  account: python-decoder
+  kind: short
+  tags:
+    - python 3.15
+    - python lazy imports
+    - lazy import python
+    - pep 810
+    - python startup time
+    - python performance
+    - python 3.15 new features
+    - python tips
+    - python shorts
+    - python decoder
+  category: 28
+  made_for_kids: false
+  privacy: private
+  publish_at: "2026-11-30T18:30:00+05:30"   # Mon 30 Nov, 6:30 PM IST
+  playlists:
+    - Python, decoded

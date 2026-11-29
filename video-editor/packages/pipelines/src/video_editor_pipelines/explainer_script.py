@@ -33,9 +33,12 @@ from video_editor_core.hook_card import parse_hook
 from video_editor_core.progress_strip import parse_progress_labels
 from video_editor_core.tally_chip import money, parse_tally
 from video_editor_core.typographic_scenes import (
+    bar_style_error,
     big_stat_align_error,
     donut_center_error,
+    waffle_error,
     waterfall_end_error,
+    waterfall_style_error,
 )
 
 VALID_VISUALS = frozenset({"typographic", "still", "map", "composite", "footage"})
@@ -50,6 +53,7 @@ VALID_LAYOUTS = frozenset(
         "waterfall",
         "line",
         "donut",
+        "waffle",
     }
 )
 VALID_COMPOSITE_LAYOUTS = frozenset({"split", "over_media", "compare", "quote", "section"})
@@ -571,7 +575,15 @@ def _scene_from(
             if error:
                 raise ValueError(error)
         if visual == "typographic" and layout == "waterfall":
-            error = waterfall_end_error(data)
+            error = waterfall_end_error(data) or waterfall_style_error(data)
+            if error:
+                raise ValueError(error)
+        if visual == "typographic" and layout == "bar_compare":
+            error = bar_style_error(data)
+            if error:
+                raise ValueError(error)
+        if visual == "typographic" and layout == "waffle":
+            error = waffle_error(data)
             if error:
                 raise ValueError(error)
         if visual == "typographic" and layout == "big_stat":

@@ -40,6 +40,20 @@ from video_editor_core.cues import declared_cue, find_cue, resolve_cues
 from video_editor_core.designs import DesignTokens
 from video_editor_core.fonts import font_stack
 from video_editor_core.icons import IconError, icon_svg
+from video_editor_core.iso_svg import (
+    COS30,
+    Bounds,
+    BoxFaces,
+    IsoTone,
+    board,
+    bounds,
+    box_faces,
+    grow_css,
+    mix_hex,
+    project,
+    solid_tone,
+    tone,
+)
 from video_editor_core.script_text import NON_LATIN_CSS, tag_non_latin_text
 
 #: Base entry motion. Divided by the design's ``motion.tempo`` so a bolder
@@ -333,6 +347,11 @@ def _bar_compare(
         if not math.isfinite(value):
             raise SceneRenderError(f"bar_compare bar `value` must be finite, got {value!r}")
         values.append(value)
+    style_error = bar_style_error(props)
+    if style_error:
+        raise SceneRenderError(style_error)
+    if _choice(props, "style", BAR_STYLES) != "flat":
+        return _bar_compare_iso(props, bars, values, index)
     largest = max(values)
     if not math.isfinite(largest) or largest <= 0.0:
         largest = 1.0
@@ -601,6 +620,9 @@ def _waterfall(
     width: int,
     entry: float,
 ) -> tuple[list[_Item], str]:
+    style_error = _choice_error(props, "style", WATERFALL_STYLES, "waterfall")
+    if style_error:
+        raise SceneRenderError(style_error)
     start_label, start_value = _label_entry(props.get("start"), "waterfall `start`")
     raw_steps = props.get("steps")
     if not isinstance(raw_steps, list) or not 2 <= len(raw_steps) <= 8:
@@ -637,6 +659,19 @@ def _waterfall(
         *(cue for _, _, cue in steps),
         declared_cue(end_raw.get("cue"), ""),
     ]
+
+    if _choice(props, "style", WATERFALL_STYLES) == "isometric":
+        return _waterfall_iso(
+            index=index,
+            steps=steps,
+            spans=spans,
+            levels=levels,
+            labels=labels,
+            shown=shown,
+            cues=cues,
+            unit=unit,
+            places=places,
+        )
 
     top, bottom = 14.0, 78.0
     low = min(0.0, *levels)
@@ -1231,6 +1266,798 @@ def _donut(
     return items, ""
 
 
+# --- isometric charts -------------------------------------------------------
+#
+# ``waffle``, ``bar_compare`` (``style: extruded|stacked``) and ``waterfall``
+# (``style: isometric``) draw on a board with the isometric kit in
+# ``iso_svg``. Layouts only reference colour *classes* (``iso-t-accent`` ...);
+# the design-dependent tones live in :func:`_iso_css`, because a layout never
+# sees the design. Growth is CSS ``d: path()`` keyframes between two paths of
+# the same command structure, and a drop-in is a transform/opacity keyframe, so
+# every frame stays seekable without JavaScript. Labels are HTML in percent of
+# the chart box, never SVG text.
+
+#: The surface tiles and board tops are drawn in, whatever the page colour.
+ISO_PAPER = "#FFFFFF"
+
+WAFFLE_STYLES = ("isometric", "flat")
+WAFFLE_COLORS = ("ink", "accent")
+BAR_STYLES = ("flat", "extruded", "stacked")
+BAR_COLORS = ("accent", "muted", "ink", "negative")
+WATERFALL_STYLES = ("flat", "isometric")
+
+#: A column grows over this long; a dropped tile or slab lands in ``ISO_DROP_SECONDS``.
+ISO_GROW_SECONDS = 1.0
+ISO_DROP_SECONDS = 0.28
+#: A stack takes at most this many slabs per bar.
+MAX_STACK_SLABS = 60
+#: A remainder smaller than this share of a slab is rounded away.
+_SLAB_SNAP = 0.05
+
+_WAFFLE_SIDE = 10
+
+
+def _choice_error(
+    props: Mapping[str, Any], key: str, allowed: Sequence[str], layout: str
+) -> str | None:
+    raw = props.get(key)
+    if raw is None:
+        return None
+    if isinstance(raw, str) and raw.strip().lower() in allowed:
+        return None
+    return f"{layout} `{key}` must be one of {', '.join(allowed)}, got {raw!r}"
+
+
+def _choice(props: Mapping[str, Any], key: str, allowed: Sequence[str]) -> str:
+    raw = props.get(key)
+    return str(raw).strip().lower() if raw is not None else allowed[0]
+
+
+def waffle_error(props: Mapping[str, Any]) -> str | None:
+    """Why a ``waffle`` scene's props are unusable, else ``None``."""
+    if props.get("value") is None:
+        return "waffle needs a numeric `value` between 0 and 100"
+    try:
+        value = _number(props["value"], "waffle `value`")
+    except SceneRenderError as exc:
+        return str(exc)
+    if not 0.0 <= value <= 100.0:
+        return f"waffle `value` must be between 0 and 100, got {props['value']!r}"
+    return _choice_error(props, "style", WAFFLE_STYLES, "waffle") or _choice_error(
+        props, "color", WAFFLE_COLORS, "waffle"
+    )
+
+
+def _slab_split(value: float, slab: float) -> tuple[int, float]:
+    """Full slabs and the remaining fraction (0 when the remainder is negligible)."""
+    units = value / slab
+    full = math.floor(units + 1e-9)
+    fraction = units - full
+    if fraction < _SLAB_SNAP:
+        fraction = 0.0
+    elif fraction > 1.0 - _SLAB_SNAP:
+        full, fraction = full + 1, 0.0
+    if full == 0 and fraction == 0.0:
+        fraction = max(units, _SLAB_SNAP)
+    return int(full), fraction
+
+
+def bar_style_error(props: Mapping[str, Any]) -> str | None:
+    """Why a ``bar_compare`` ``style`` / ``slab`` / ``reference`` is unusable, else ``None``."""
+    error = _choice_error(props, "style", BAR_STYLES, "bar_compare")
+    if error:
+        return error
+    style = _choice(props, "style", BAR_STYLES)
+    if style == "flat":
+        for key in ("slab", "reference"):
+            if props.get(key) is not None:
+                return f"bar_compare `{key}` needs `style: extruded` or `style: stacked`"
+        return None
+    bars = props.get("bars")
+    for bar in bars if isinstance(bars, list) else []:
+        color = bar.get("color") if isinstance(bar, Mapping) else None
+        if color is not None and str(color).strip().lower() not in BAR_COLORS:
+            return f"bar_compare bar `color` must be one of {', '.join(BAR_COLORS)}, got {color!r}"
+    reference = props.get("reference")
+    if reference is not None:
+        if not isinstance(reference, Mapping) or reference.get("value") is None:
+            return "bar_compare `reference` must be an object {value, label}"
+        try:
+            ref_value = _number(reference["value"], "bar_compare `reference` value")
+        except SceneRenderError as exc:
+            return str(exc)
+        if ref_value <= 0.0:
+            return "bar_compare `reference` value must be positive"
+    if style != "stacked":
+        if props.get("slab") is not None:
+            return "bar_compare `slab` only applies to `style: stacked`"
+        return None
+    if props.get("slab") is None:
+        return "bar_compare `style: stacked` needs `slab` (the value of one slab)"
+    try:
+        slab = _number(props["slab"], "bar_compare `slab`")
+    except SceneRenderError as exc:
+        return str(exc)
+    if slab <= 0.0:
+        return f"bar_compare `slab` must be positive, got {props['slab']!r}"
+    for position, bar in enumerate(bars if isinstance(bars, list) else [], start=1):
+        try:
+            value = float(bar["value"])
+        except (KeyError, TypeError, ValueError):
+            continue  # the renderer reports a malformed bar
+        if not math.isfinite(value) or value <= 0.0:
+            continue
+        full, fraction = _slab_split(value, slab)
+        if full + (1 if fraction else 0) > MAX_STACK_SLABS:
+            return (
+                f"bar_compare bar {position} needs {full + (1 if fraction else 0)} slabs; "
+                f"at most {MAX_STACK_SLABS} (raise `slab`)"
+            )
+    return None
+
+
+def _running_levels(props: Mapping[str, Any]) -> list[float] | None:
+    """The waterfall's start and running totals, or ``None`` on a shape problem."""
+    try:
+        levels = [_number(props["start"]["value"], "start `value`")]
+        for step in props["steps"]:
+            levels.append(levels[-1] + _number(step["value"], "step `value`"))
+    except (KeyError, TypeError, SceneRenderError):
+        return None
+    return levels
+
+
+def waterfall_style_error(props: Mapping[str, Any]) -> str | None:
+    """Why a ``waterfall`` ``style`` is unusable, else ``None``.
+
+    An isometric waterfall stands on its board, so a running total that goes
+    below zero cannot be drawn.
+    """
+    error = _choice_error(props, "style", WATERFALL_STYLES, "waterfall")
+    if error or _choice(props, "style", WATERFALL_STYLES) != "isometric":
+        return error
+    levels = _running_levels(props)
+    if levels is None:
+        return None
+    places = _decimals(
+        props["start"].get("value"), *(step.get("value") for step in props.get("steps", []))
+    )
+    for position, level in enumerate(levels):
+        if level < -(0.5 * 10 ** (-places)) + 1e-9:
+            where = "start" if position == 0 else f"step {position}"
+            return (
+                f"an isometric waterfall cannot go below zero ({where} reaches "
+                f"{format_amount(level, decimals=places)}); use `style: flat`"
+            )
+    return None
+
+
+@dataclass(frozen=True)
+class _IsoFrame:
+    """A chart box's projected extent: maps points to percent of the box."""
+
+    box: Bounds
+    #: Height of the label band above the core, in percent of the box.
+    top_pct: float = 0.0
+
+    @property
+    def aspect(self) -> float:
+        return self.box.aspect
+
+    @property
+    def stroke(self) -> float:
+        """A thin line: a fixed share of the larger side, in user units."""
+        return 0.0024 * max(self.box.width, self.box.height)
+
+    def pct(self, sx: float, sy: float) -> tuple[float, float]:
+        left = self.box.min_x - self.box.margin
+        top = self.box.min_y - self.box.margin
+        return (100.0 * (sx - left) / self.box.width, 100.0 * (sy - top) / self.box.height)
+
+    def at(self, x: float, y: float, z: float) -> tuple[float, float]:
+        return self.pct(*project(x, y, z))
+
+    def dx_pct(self, world_dx: float) -> float:
+        """Horizontal share of the box that a step along world x covers."""
+        return 100.0 * abs(world_dx) * COS30 / self.box.width
+
+    def svg(self, inner: str) -> str:
+        return (
+            f'<svg class="typo-iso-svg" viewBox="{self.box.view_box}" '
+            f'aria-hidden="true">{inner}</svg>'
+        )
+
+
+def _iso_frame(
+    points: Sequence[Sequence[float]],
+    *,
+    top: float = 0.0,
+    bottom: float = 0.0,
+    left: float = 0.0,
+) -> _IsoFrame:
+    """A frame around ``points`` plus label bands (shares of the core height/width)."""
+    core = bounds(points, margin=0.0)
+    pad = 0.012 * max(core.width, core.height)
+    extra = [
+        (core.min_x - left * core.width, core.min_y - top * core.height),
+        (core.max_x, core.max_y + bottom * core.height),
+    ]
+    box = bounds([*points, *extra], margin=pad)
+    return _IsoFrame(box, 100.0 * (top * core.height + pad) / box.height)
+
+
+def _fmt3(value: float) -> str:
+    return f"{round(float(value), 3) + 0.0:.3f}"
+
+
+def _iso_box(faces: BoxFaces, tone_class: str, stroke: float, *, extra: str = "") -> str:
+    """One box of three face paths; colours come from the ``iso-t-*`` class."""
+    paths = "".join(
+        f'<path class="iso-face-{name}" d="{path}"/>'
+        for name, path in zip(("left", "right", "top"), faces, strict=True)
+    )
+    return (
+        f'<g class="{tone_class}{extra}" stroke-width="{_fmt3(stroke)}" '
+        f'stroke-linejoin="round">{paths}</g>'
+    )
+
+
+def _iso_dashed(frame: _IsoFrame, a: Sequence[float], b: Sequence[float], cls: str) -> str:
+    (ax, ay), (bx, by) = project(*a), project(*b)
+    sw = frame.stroke
+    return (
+        f'<path class="{cls}" d="M {_fmt3(ax)},{_fmt3(ay)} L {_fmt3(bx)},{_fmt3(by)}" '
+        f'fill="none" stroke-width="{_fmt3(sw)}" '
+        f'stroke-dasharray="{_fmt3(3.2 * sw)} {_fmt3(2.4 * sw)}"/>'
+    )
+
+
+def _board_points(
+    x: float, y: float, w: float, d: float, depth: float
+) -> list[tuple[float, float, float]]:
+    return [
+        (x, y, 0.0),
+        (x + w, y, 0.0),
+        (x, y + d, 0.0),
+        (x + w, y + d, 0.0),
+        (x, y + d, -depth),
+        (x + w, y + d, -depth),
+        (x + w, y, -depth),
+    ]
+
+
+def _board_depth(w: float, d: float) -> float:
+    """Total thickness ``board()`` gives a footprint (two slabs and the rim)."""
+    thickness = max(0.04, 0.06 * min(abs(w), abs(d)))
+    return thickness + thickness * 0.72
+
+
+def _iso_motion_css(index: int, drop: float) -> str:
+    """Drop-in and fade keyframes shared by the isometric layouts."""
+    return (
+        f"      @keyframes tp_isodrop_{index} {{\n"
+        f"        from {{ opacity: 0; transform: translate(0px, {_fmt3(-drop)}px); }}\n"
+        "        to { opacity: 1; transform: translate(0px, 0px); }\n"
+        "      }\n"
+        f"      @keyframes tp_isofade_{index} {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}\n"
+        f"      .typo-{index} .typo-iso-drop {{ opacity: 0;\n"
+        f"        animation: tp_isodrop_{index} {ISO_DROP_SECONDS:.3f}s ease-out both; }}\n"
+        f"      .typo-{index} .typo-iso-val {{ opacity: 0;\n"
+        f"        animation: tp_isofade_{index} 0.3s ease-out both; }}\n"
+    )
+
+
+def _iso_aspect_css(index: int, kind: str, aspect: float) -> str:
+    return f"      .typo-{index} .typo-chart-{kind} {{ --r: {aspect:.4f}; }}\n"
+
+
+def _iso_css(
+    index: int, design: DesignTokens, width: int, entry: float, *, calc: bool = False
+) -> str:
+    """Design-dependent look of the isometric layouts: tones, type and sizing."""
+    palette = design.palette
+    body = font_stack(design.type.body)
+    display = font_stack(design.type.display)
+
+    def face_rules(name: str, shade: IsoTone) -> str:
+        return (
+            f"      .typo-{index} .{name} .iso-face-top {{ fill: {shade.top}; stroke: {shade.stroke}; }}\n"
+            f"      .typo-{index} .{name} .iso-face-left {{ fill: {shade.left}; stroke: {shade.stroke}; }}\n"
+            f"      .typo-{index} .{name} .iso-face-right {{ fill: {shade.right}; stroke: {shade.stroke}; }}\n"
+        )
+
+    paper = IsoTone(
+        top=ISO_PAPER,
+        left=mix_hex(ISO_PAPER, palette.muted, 0.08),
+        right=mix_hex(ISO_PAPER, palette.muted, 0.17),
+        stroke=mix_hex(ISO_PAPER, palette.muted, 0.6),
+    )
+    shades = {
+        "iso-t-paper": paper,
+        "iso-t-accent": tone(palette.accent, ISO_PAPER),
+        "iso-t-muted": tone(palette.muted, ISO_PAPER),
+        "iso-t-ink": tone(palette.ink, ISO_PAPER),
+        "iso-t-negative": tone(NEGATIVE_COLOR, ISO_PAPER),
+        "iso-t-solid-ink": solid_tone(palette.ink),
+        "iso-t-solid-accent": solid_tone(palette.accent),
+    }
+    rules = "".join(face_rules(name, shade) for name, shade in shades.items())
+    # The board is drawn by ``iso_svg.board`` with its own default colours; a
+    # CSS fill beats the presentation attribute.
+    rules += "".join(
+        f"      .typo-{index} .iso-board-slab .iso-face-{face} "
+        f"{{ fill: {getattr(paper, face)}; stroke: {paper.stroke}; }}\n"
+        for face in ("top", "left", "right")
+    )
+    # A calc card takes the top-right of the frame, so when one is present the
+    # iso box centres in the left half instead of the whole stage. ``right: 50%``
+    # leaves that half for ``margin: auto`` to centre in; the width rule keeps
+    # the aspect and height cap but may shrink to fit the half.
+    beside_calc = (
+        f"      .typo-{index} .typo-iso {{ --cw: min(50cqw, calc(86cqh * var(--r)));"
+        " right: 50%; }\n"
+        if calc
+        else ""
+    )
+    return f"""
+      .typo-{index} .typo-iso {{ --cw: min(94cqw, calc(86cqh * var(--r)));
+        --ch: calc(var(--cw) / var(--r)); }}
+{beside_calc}      .typo-{index} .typo-iso-svg {{ left: 0; top: 0; width: 100%; height: 100%;
+        overflow: visible; }}
+{rules}      .typo-{index} .iso-conn {{ stroke: {palette.muted}; }}
+      .typo-{index} .iso-ref {{ stroke: {palette.ink}; }}
+      .typo-{index} .typo-iso-val {{ transform: translate(-50%, -100%); text-align: center;
+        font-family: {display}; font-weight: {design.type.display_weight};
+        line-height: 1.1; white-space: nowrap; color: {palette.ink}; }}
+      .typo-{index} .typo-iso-name {{ transform: translateX(-50%); text-align: center;
+        line-height: 1.2; overflow-wrap: anywhere; font-weight: 600; color: {palette.ink}; }}
+      .typo-{index} .typo-iso-ref-label {{ transform: translate(-100%, -50%); text-align: right;
+        line-height: 1.1; white-space: nowrap; font-family: {display}; font-weight: 600;
+        color: {palette.muted}; }}
+      .typo-{index} .typo-iso-head {{ left: 0; width: 100%; display: flex; flex-wrap: wrap;
+        align-items: center; justify-content: center; align-content: center;
+        column-gap: calc(var(--cw) * 0.03); row-gap: calc(var(--ch) * 0.01); }}
+      .typo-{index} .typo-iso-num {{ font-family: {display}; font-weight: {design.type.display_weight};
+        line-height: 1; letter-spacing: -0.02em; color: {palette.ink}; white-space: nowrap; }}
+      .typo-{index} .typo-iso-caption {{ font-family: {body}; font-weight: 600; line-height: 1.2;
+        color: {palette.muted}; max-width: 46%; text-align: left; }}
+      .typo-{index} .iso-flat-tile {{ fill: {ISO_PAPER}; stroke: {paper.stroke}; }}
+      .typo-{index} .iso-flat-fill.is-ink {{ fill: {palette.ink}; stroke: {palette.ink}; }}
+      .typo-{index} .iso-flat-fill.is-accent {{ fill: {palette.accent}; stroke: {palette.accent}; }}
+    """
+
+
+def _tone_class(color: str) -> str:
+    return f"iso-t-{color}"
+
+
+# --- waffle -----------------------------------------------------------------
+
+
+def _waffle(
+    props: Mapping[str, Any],
+    scene: Mapping[str, Any],
+    index: int,
+    duration: float,
+    width: int,
+    entry: float,
+) -> tuple[list[_Item], str]:
+    error = waffle_error(props)
+    if error:
+        raise SceneRenderError(error)
+    value = _number(props["value"], "waffle `value`")
+    filled = int(math.floor(value + 0.5))
+    style = _choice(props, "style", WAFFLE_STYLES)
+    color = _choice(props, "color", WAFFLE_COLORS)
+    headline = str(props.get("headline") or "").strip() or f"{value:g}%"
+    label = str(props.get("label") or "").strip()
+    cue = str(props.get("cue") or "").strip()
+
+    side = _WAFFLE_SIDE
+    cells = sorted(
+        ((row, col) for row in range(side) for col in range(side)),
+        key=lambda rc: (rc[0] + rc[1], rc[0]),
+    )
+    rank = {cell: order for order, cell in enumerate(cells[:filled])}
+    span = max(0.0, COUNT_SECONDS - ISO_DROP_SECONDS)
+    step = span / (filled - 1) if filled > 1 else 0.0
+
+    def delay_of(cell: tuple[int, int]) -> str:
+        return f"animation-delay: calc(var(--d, 0s) + {rank[cell] * step:.3f}s)"
+
+    if style == "isometric":
+        pitch, tile, tile_h, fill_h = 1.0, 0.86, 0.2, 0.52
+        margin = 0.55
+        extent = side * pitch + 2 * margin
+        origin = -margin
+        depth = _board_depth(extent, extent)
+        points = [
+            *_board_points(origin, origin, extent, extent, depth),
+            (0.0, 0.0, fill_h),
+            (float(side), 0.0, fill_h),
+            (0.0, float(side), fill_h),
+            (float(side), float(side), fill_h),
+        ]
+        frame = _iso_frame(points, top=0.24)
+        sw = frame.stroke
+        parts = [board(origin, origin, extent, extent)]
+        for row, col in cells:
+            x, y = col * pitch + (pitch - tile) / 2, row * pitch + (pitch - tile) / 2
+            parts.append(_iso_box(box_faces(x, y, tile, tile, 0.0, tile_h), "iso-t-paper", sw))
+            if (row, col) in rank:
+                parts.append(
+                    _iso_box(
+                        box_faces(x, y, tile, tile, 0.0, fill_h),
+                        _tone_class(f"solid-{color}"),
+                        sw,
+                        extra=" typo-iso-drop",
+                    ).replace("<g class=", f'<g style="{delay_of((row, col))}" class=', 1)
+                )
+        drop = 0.9 * (frame.box.width / 20.0)
+        grid_svg = frame.svg("".join(parts))
+        head_top, head_height = 0.0, frame.top_pct
+        kind = "iswaffle"
+    else:
+        pad = 0.6
+        pitch = 1.0
+        tile = 0.88
+        frame_points = [(-pad, -pad), (side + pad, side + pad)]
+        frame = _iso_frame(frame_points, top=0.36)
+        sw = frame.stroke
+        rects = []
+        for row, col in cells:
+            x, y = col * pitch + (pitch - tile) / 2, row * pitch + (pitch - tile) / 2
+            rects.append(
+                f'<rect class="iso-flat-tile" x="{_fmt3(x)}" y="{_fmt3(y)}" width="{tile}" '
+                f'height="{tile}" stroke-width="{_fmt3(sw)}"/>'
+            )
+            if (row, col) in rank:
+                rects.append(
+                    f'<rect class="iso-flat-fill is-{color} typo-iso-drop" x="{_fmt3(x)}" '
+                    f'y="{_fmt3(y)}" width="{tile}" height="{tile}" stroke-width="{_fmt3(sw)}" '
+                    f'style="{delay_of((row, col))}"/>'
+                )
+        drop = 0.7
+        grid_svg = frame.svg("".join(rects))
+        head_top, head_height = 0.0, frame.top_pct
+        kind = "iswaffle"
+
+    counted = None if props.get("count") is False else _count_markup(headline)
+    number = (
+        f'<span class="typo-iso-num" aria-label="{html.escape(headline)}" '
+        f'style="font-size:calc(var(--ch) * {0.12 if style == "isometric" else 0.1:.3f})">'
+        f"{counted if counted is not None else html.escape(headline)}</span>"
+    )
+    caption = ""
+    if label:
+        caption = (
+            f'<span class="typo-iso-caption" '
+            f'style="font-size:calc(var(--cw) * {0.04 if style == "isometric" else 0.05:.3f})">'
+            f"{html.escape(label)}</span>"
+        )
+    head = (
+        f'<div class="typo-iso-head" style="top:{head_top:.2f}%;height:{head_height:.2f}%">'
+        f"{number}{caption}</div>"
+    )
+    extra = _iso_aspect_css(index, kind, frame.aspect) + _iso_motion_css(index, drop)
+    item = _Item(
+        head + grid_svg,
+        cue=cue,
+        class_name=f"typo-chart typo-chart-{kind} typo-iso",
+        opening=True,
+    )
+    return [item], extra
+
+
+# --- extruded / stacked bars and the isometric waterfall --------------------
+
+
+def _iso_columns(count: int, *, slot: float, share: float, cap: float, margin: float):
+    """Column footprints along x on a board: ``(xs, w, d, board_w, board_d)``."""
+    w = min(slot * share, cap)
+    d = w * 0.9
+    board_w = count * slot
+    board_d = d + 2 * margin
+    xs = [index * slot + (slot - w) / 2 for index in range(count)]
+    return xs, w, d, board_w, board_d, margin
+
+
+def _name_labels(
+    frame: _IsoFrame,
+    *,
+    cx: float,
+    front_y: float,
+    z_bottom: float,
+    label_html: str,
+    slot_pct: float,
+    size: float,
+) -> str:
+    x, y = frame.at(cx, front_y, z_bottom)
+    half = min(slot_pct * 0.78, x, 100.0 - x)
+    return (
+        f'<div class="typo-iso-name" style="left:{x:.2f}%;top:{y + 1.4:.2f}%;'
+        f'width:{2 * half:.2f}%;font-size:calc(var(--cw) * {size:.4f})">{label_html}</div>'
+    )
+
+
+def _value_label(
+    frame: _IsoFrame, *, ax: float, ay: float, z_top: float, text: str, size: float, wait: str
+) -> str:
+    """The amount above a column's top vertex ``(ax, ay, z_top)``."""
+    x, y = frame.at(ax, ay, z_top)
+    return (
+        f'<div class="typo-iso-val" style="left:{x:.2f}%;top:{y - 0.8:.2f}%;'
+        f"font-size:calc(var(--cw) * {size:.4f});"
+        f'animation-delay:calc(var(--d, 0s) + {wait})">{html.escape(text)}</div>'
+    )
+
+
+def _bar_tones(bars: Sequence[Mapping[str, Any]], values: Sequence[float]) -> list[str]:
+    largest = max(values)
+    tones = []
+    for bar, value in zip(bars, values, strict=True):
+        override = bar.get("color")
+        if override is not None:
+            tones.append(_tone_class(str(override).strip().lower()))
+        else:
+            tones.append(_tone_class("accent" if value == largest else "muted"))
+    return tones
+
+
+def _bar_compare_iso(
+    props: Mapping[str, Any],
+    bars: Sequence[Mapping[str, Any]],
+    values: Sequence[float],
+    index: int,
+) -> tuple[list[_Item], str]:
+    error = bar_style_error(props)
+    if error:
+        raise SceneRenderError(error)
+    style = _choice(props, "style", BAR_STYLES)
+    if min(values) < 0.0:
+        raise SceneRenderError(f"bar_compare `style: {style}` needs values of zero or more")
+    largest = max(values)
+    if largest <= 0.0:
+        raise SceneRenderError(f"bar_compare `style: {style}` needs a positive bar")
+    count = len(bars)
+    xs, w, d, board_w, board_d, margin = _iso_columns(
+        count, slot=10.0 / count, share=0.46, cap=2.0, margin=0.8
+    )
+    top_height = 0.3 * (board_w + board_d)
+    depth = _board_depth(board_w, board_d)
+    y0 = margin
+
+    reference = props.get("reference")
+    ref_value = (
+        _number(reference["value"], "bar_compare `reference` value")
+        if isinstance(reference, Mapping)
+        else None
+    )
+    units = [value / largest for value in values]
+    if style == "stacked":
+        slab = _number(props["slab"], "bar_compare `slab`")
+        splits = [_slab_split(value, slab) if value > 0 else (0, _SLAB_SNAP) for value in values]
+        counts = [full + (1 if fraction else 0) for full, fraction in splits]
+        most = max(value / slab for value in values)
+        slab_h = top_height / most
+        heights = [value / slab * slab_h for value in values]
+    else:
+        slab_h = 0.0
+        splits, counts = [], []
+        heights = [max(top_height * unit, 0.02 * top_height) for unit in units]
+    scale = slab_h / slab if style == "stacked" else top_height / largest
+
+    points: list[Sequence[float]] = list(_board_points(0.0, 0.0, board_w, board_d, depth))
+    for x, height in zip(xs, heights, strict=True):
+        for dx in (0, w):
+            for dy in (0, d):
+                points.append((x + dx, y0 + dy, height))
+    ref_z = ref_value * scale if ref_value is not None else None
+    if ref_z is not None:
+        points.extend([(0.0, y0 + d / 2, ref_z), (board_w, y0 + d / 2, ref_z)])
+    frame = _iso_frame(points, top=0.12, bottom=0.17, left=0.2 if reference else 0.0)
+    sw = frame.stroke
+
+    scaffold = board(0.0, 0.0, board_w, board_d)
+    scaffold_labels = ""
+    if ref_z is not None:
+        scaffold += _iso_dashed(
+            frame, (0.0, y0 + d / 2, ref_z), (board_w, y0 + d / 2, ref_z), "iso-ref"
+        )
+        rx, ry = frame.at(0.0, y0 + d / 2, ref_z)
+        ref_label = html.escape(str(reference.get("label") or ""))
+        ref_text = ref_label or html.escape(f"{ref_value:g}")
+        scaffold_labels = (
+            f'<div class="typo-iso-ref-label" style="left:{rx - 0.8:.2f}%;top:{ry:.2f}%;'
+            f'font-size:calc(var(--cw) * 0.036)">{ref_text}</div>'
+        )
+    items = [
+        _Item(
+            frame.svg(scaffold) + scaffold_labels,
+            class_name="typo-chart typo-chart-isbar typo-iso",
+        )
+    ]
+    extra = _iso_aspect_css(index, "isbar", frame.aspect) + _iso_motion_css(
+        index, 2.4 * slab_h if style == "stacked" else 0.0
+    )
+    tones = _bar_tones(bars, values)
+    slot_pct = frame.dx_pct(board_w / count)
+    size = 0.046 if count <= 3 else 0.04
+    for position, (bar, value, height, tone_class) in enumerate(
+        zip(bars, values, heights, tones, strict=True)
+    ):
+        x = xs[position]
+        label = html.escape(str(bar.get("label") or ""))
+        unit = html.escape(str(bar.get("unit") or ""))
+        icon = _icon_markup(bar, where="bar_compare bar")
+        if icon:
+            label = f'<span class="typo-icon typo-icon-bar">{icon}</span>{label}'
+        formatted = f"{value:g}"
+        amount = unit.replace("{v}", formatted) if "{v}" in unit else f"{formatted}{unit}"
+        cx = x + w / 2
+        if style == "extruded":
+            name = f"isg{index}_{position}"
+            lo = box_faces(x, y0, w, d, 0.0, 0.02 * top_height * 0.1)
+            hi = box_faces(x, y0, w, d, 0.0, height)
+            extra += grow_css(name, lo, hi, ISO_GROW_SECONDS, "var(--d, 0s)")
+            body = _iso_box(hi, tone_class, sw, extra=f" {name}")
+            landing = f"{ISO_GROW_SECONDS * 0.85:.3f}s"
+        else:
+            _, fraction = splits[position]
+            n_slabs = counts[position]
+            gap = 0.08
+            stride = ISO_GROW_SECONDS - ISO_DROP_SECONDS
+            pieces = []
+            for slab_index in range(n_slabs):
+                partial = fraction if (slab_index == n_slabs - 1 and fraction) else 1.0
+                slab_box = box_faces(
+                    x, y0, w, d, slab_index * slab_h, slab_h * (1.0 - gap) * partial
+                )
+                wait = slab_index * stride / (n_slabs - 1) if n_slabs > 1 else 0.0
+                piece = _iso_box(slab_box, tone_class, sw, extra=" typo-iso-drop")
+                pieces.append(
+                    piece.replace(
+                        "<g class=",
+                        f'<g style="animation-delay: calc(var(--d, 0s) + {wait:.3f}s)" class=',
+                        1,
+                    )
+                )
+            body = "".join(pieces)
+            landing = f"{ISO_GROW_SECONDS:.3f}s"
+        labels_html = _value_label(
+            frame,
+            ax=x + (w - d) / 2,
+            ay=y0,
+            z_top=height,
+            text=amount,
+            size=size * 1.08,
+            wait=landing,
+        ) + _name_labels(
+            frame,
+            cx=cx,
+            front_y=board_d,
+            z_bottom=-depth,
+            label_html=label,
+            slot_pct=slot_pct,
+            size=size * 0.84,
+        )
+        items.append(
+            _Item(
+                frame.svg(body) + labels_html,
+                cue=declared_cue(bar.get("cue"), str(bar.get("label") or "")),
+                class_name="typo-chart typo-chart-isbar typo-iso",
+                opening=position == 0,
+            )
+        )
+    return items, extra
+
+
+def _waterfall_iso(
+    *,
+    index: int,
+    steps: Sequence[tuple[str, float, str]],
+    spans: Sequence[tuple[float, float, str]],
+    levels: Sequence[float],
+    labels: Sequence[str],
+    shown: Sequence[float],
+    cues: Sequence[str],
+    unit: str,
+    places: int,
+) -> tuple[list[_Item], str]:
+    error = waterfall_style_error(
+        {
+            "style": "isometric",
+            "start": {"value": levels[0]},
+            "steps": [{"value": value} for _, value, _ in steps],
+        }
+    )
+    if error:
+        raise SceneRenderError(error)
+    count = len(labels)
+    xs, w, d, board_w, board_d, margin = _iso_columns(
+        count, slot=1.7, share=0.5, cap=1.0, margin=0.9
+    )
+    top_height = 0.3 * (board_w + board_d)
+    depth = _board_depth(board_w, board_d)
+    y0 = margin
+    high = max(levels + [0.0]) or 1.0
+    scale = top_height / high
+
+    points: list[Sequence[float]] = list(_board_points(0.0, 0.0, board_w, board_d, depth))
+    for x, (a, b, _) in zip(xs, spans, strict=True):
+        for dx in (0, w):
+            for dy in (0, d):
+                points.append((x + dx, y0 + dy, max(a, b) * scale))
+    frame = _iso_frame(points, top=0.12, bottom=0.17)
+    sw = frame.stroke
+    items = [
+        _Item(
+            frame.svg(board(0.0, 0.0, board_w, board_d)),
+            class_name="typo-chart typo-chart-iswf typo-iso",
+        )
+    ]
+    extra = _iso_aspect_css(index, "iswf", frame.aspect) + _iso_motion_css(index, 0.0)
+    tone_of = {"is-total": "iso-t-accent", "is-up": "iso-t-muted", "is-down": "iso-t-negative"}
+    slot_pct = frame.dx_pct(board_w / count)
+    size = 0.036 * min(1.0, 6.0 / count) + 0.004
+    minimum = 0.012 * top_height
+    for position in range(count):
+        a, b, kind = spans[position]
+        lo, hi = min(a, b) * scale, max(a, b) * scale
+        if hi - lo < minimum:
+            hi = lo + minimum
+        x = xs[position]
+        name = f"isg{index}_{position}"
+        eps = 0.002 * top_height
+        if kind == "is-down":
+            lo_faces = box_faces(x, y0, w, d, hi - eps, eps)
+        else:
+            lo_faces = box_faces(x, y0, w, d, lo, eps)
+        hi_faces = box_faces(x, y0, w, d, lo, hi - lo)
+        extra += grow_css(name, lo_faces, hi_faces, ISO_GROW_SECONDS * 0.8, "var(--d, 0s)")
+        parts = []
+        if position > 0:
+            link = a if position <= len(steps) else levels[-1]
+            parts.append(
+                _iso_dashed(
+                    frame,
+                    (xs[position - 1] + w, y0 + d / 2, link * scale),
+                    (x, y0 + d / 2, link * scale),
+                    "iso-conn",
+                )
+            )
+        parts.append(_iso_box(hi_faces, tone_of[kind], sw, extra=f" {name}"))
+        text = format_amount(
+            shown[position], unit, decimals=places, signed=kind in ("is-up", "is-down")
+        )
+        labels_html = _value_label(
+            frame,
+            ax=x + (w - d) / 2,
+            ay=y0,
+            z_top=hi,
+            text=text,
+            size=size,
+            wait=f"{ISO_GROW_SECONDS * 0.7:.3f}s",
+        ) + _name_labels(
+            frame,
+            cx=x + w / 2,
+            front_y=board_d,
+            z_bottom=-depth,
+            label_html=html.escape(labels[position]),
+            slot_pct=slot_pct,
+            size=size * 0.9,
+        )
+        items.append(
+            _Item(
+                frame.svg("".join(parts)) + labels_html,
+                cue=cues[position],
+                class_name="typo-chart typo-chart-iswf typo-iso",
+                opening=position == 0,
+            )
+        )
+    return items, extra
+
+
 _Layout = Callable[
     [Mapping[str, Any], Mapping[str, Any], int, float, int, float],
     tuple[list[_Item], str],
@@ -1245,6 +2072,7 @@ _LAYOUTS: dict[str, _Layout] = {
     "waterfall": _waterfall,
     "line": _line,
     "donut": _donut,
+    "waffle": _waffle,
 }
 
 
@@ -1725,11 +2553,14 @@ def render_typographic(
         if item.class_name == "typo-bar-row"
     )
     charts = any("typo-chart" in item.class_name for item in items)
+    iso = any("typo-iso" in item.class_name for item in items)
+    has_calc = bool((scene.get("props") or {}).get("calc"))
     return SceneRender(
         markup=tag_non_latin_text(markup),
         css=NON_LATIN_CSS
         + _base_css(index, design, seconds, width, entry)
         + (_chart_css(index, design, width, entry) if charts else "")
+        + (_iso_css(index, design, width, entry, calc=has_calc) if iso else "")
         + extra_css
         + bar_css
         + "".join(motion_css),

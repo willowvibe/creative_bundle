@@ -11,6 +11,7 @@ target_seconds: 500   # 9:20 cut trimmed of asides (2026-11-26)
 music_mood: warm light indian morning, soft mridangam, unobtrusive
 reuse_threshold: 0.30
 ai_label: AI చిత్రం
+captions: {mode: sidecar}   # no burned captions for now (2026-11-30); .te.srt sidecar only
 progress: ["పదార్థాలు · Ingredients", "గ్యాస్ · LPG", "అద్దె · Rent", "జీతాలు · Salaries", "చిన్న ఖర్చులు · Small costs"]
 pronunciations:
   "₹12,000": పన్నెండు వేల రూపాయలు
@@ -256,11 +257,22 @@ total: {label: రోజుకి మిగులు · Profit, amount: 3764}
 tally: {label: గల్లా పెట్టె, value: 3764}
 narration: |
   ఇప్పుడు మొత్తం చూద్దాం. లోపలికి ₹12,000. బయటికి ₹8,236. రోజు చివర్లో గల్లాలో మిగిలేది ₹3,764.
+
+## Scene 11 — వంద రూపాయల్లో ఎంత
+visual: typographic
+layout: waffle
+value: 31            # 3,764 / 12,000 = 31.4% (tally.py), spoken as "సుమారు ₹31"
+headline: "₹31"
+label: ప్రతి ₹100 అమ్మకంలో మిగిలేది
+cue: మిగులుతున్నాయి
+tally: {label: గల్లా పెట్టె, value: 3764}
+narration: |
   అంటే ప్రతి వంద రూపాయల అమ్మకంలో సుమారు ₹31 మిగులుతున్నాయి.
 
-## Scene 11 — డబ్బు ఎక్కడికి పోతుంది
+## Scene 12 — డబ్బు ఎక్కడికి పోతుంది
 visual: typographic
 layout: waterfall
+style: isometric
 unit: ₹
 start: {label: అమ్మకం, value: 12000}
 steps:
@@ -276,7 +288,7 @@ narration: |
   అద్దె అనుకున్నంత పెద్దది కాదు. అంటే ఈ వ్యాపారంలో అసలు ఆట వంటగదిలోనే జరుగుతుంది —
   వృథా ఎంత తగ్గితే, అంత మిగులు.
 
-## Scene 12 — బ్రేక్-ఈవెన్
+## Scene 13 — బ్రేక్-ఈవెన్
 visual: typographic
 layout: line
 points: [[0, -3868], [152, -1], [300, 3764]]   # y = 25.44·x − 3,868 (tally.py), whole rupees
@@ -293,7 +305,7 @@ narration: |
   కానీ గ్యాస్, అద్దె, జీతాలు — ఇవి ప్లేట్లు అమ్మినా అమ్మకపోయినా కట్టాల్సిందే. రోజుకి ₹3,868.
   వాటిని కవర్ చేయడానికి రోజుకి 152 ప్లేట్లు కావాలి. అంతకంటే తక్కువ అయితే నష్టం.
 
-## Scene 13 — నెమ్మదిగా ఉన్న రోజు
+## Scene 14 — నెమ్మదిగా ఉన్న రోజు
 visual: footage
 shots:
   - {file: footage/s13_rain.webp, ai: true}
@@ -307,9 +319,10 @@ narration: |
   కానీ మిగులు ₹1,526 పడిపోయి సుమారు ₹2,240 అవుతుంది. అంటే దాదాపు 40% తక్కువ.
   స్థిర ఖర్చులు తగ్గవు కదా.
 
-## Scene 14 — గ్యాస్ పెంపు vs ధర పెంపు
+## Scene 15 — గ్యాస్ పెంపు vs ధర పెంపు
 visual: typographic
 layout: bar_compare
+style: extruded
 bars:
   - {label: సిలిండర్ +₹100, value: 40, unit: "₹{v}/రోజు", icon: flame, cue: సిలిండర్}
   - {label: ప్లేట్ +₹1, value: 300, unit: "₹{v}/రోజు", cue: ప్లేట్ ధర}
@@ -323,7 +336,7 @@ narration: |
   కానీ ప్లేట్ ధర ₹1 పెంచితే, 300 ప్లేట్లకి రోజుకి ₹300 అదనంగా వస్తుంది.
   అంటే ఈ వ్యాపారంలో గ్యాస్ కంటే ధరే అసలు కీలకం. అందుకే గ్యాస్ పెరిగిన ప్రతిసారీ మెనూ బోర్డు మారుతుంది.
 
-## Scene 15 — యజమాని 12 గంటలు
+## Scene 16 — యజమాని 12 గంటలు
 visual: footage
 shots:
   - {file: footage/s15_0.jpg}
@@ -340,7 +353,7 @@ narration: |
   టిఫిన్ మాస్టర్ కూడా నెలంతా రోజుకి 12 గంటలు చేస్తే, గంటకి సుమారు ₹81. అంటే యజమానికి దాదాపు నాలుగు రెట్లు.
   కానీ ఆ తేడా అతని కష్టానికి కాదు. పెట్టిన పెట్టుబడికి, తీసుకున్న రిస్క్‌కి.
 
-## Scene 16 — లెక్కలో లేనివి
+## Scene 17 — లెక్కలో లేనివి
 visual: footage
 shots:
   - {file: footage/s16_0.png, ai: true}
@@ -354,11 +367,15 @@ narration: |
   తర్వాత గ్రైండర్, స్టవ్‌లు, ఫ్రిడ్జ్, బెంచీలు. ఇవి పాడైతే మళ్లీ కొనాలి.
   ఇంకా సెలవులు, పండుగలు, వర్షం రోజులు. ఈ డబ్బు, ఈ రిస్క్ అన్నీ యజమానివే.
 
-## Scene 17 — నెల లెక్క
+## Scene 18 — నెల లెక్క
 visual: typographic
-layout: big_stat
-headline: ≈ ₹1.13 లక్షలు
-sub: నెలకి · సొంత జీతం తీస్తే ≈ ₹84,000
+layout: bar_compare
+style: stacked
+slab: 0.03764        # one slab = one day's ₹3,764 (tally.py); 30 days = ₹1,12,920 ≈ ₹1.13 L
+bars:
+  - {label: నెల మిగులు, value: 1.13, unit: "₹{v} L", cue: "30 రోజులు"}
+  - {label: టిఫిన్ మాస్టర్ జీతం, value: 0.29, unit: "₹{v} L", cue: టిఫిన్ మాస్టర్}
+  - {label: సొంత జీతం తీస్తే, value: 0.84, unit: "₹{v} L", cue: నిజంగా}
 tally: {label: గల్లా పెట్టె, value: 3764}
 narration: |
   30 రోజులు తెరిచి ఉంటే, నెలకి సుమారు ₹1,13,000.
@@ -366,7 +383,7 @@ narration: |
   పెద్ద సంఖ్యే. కానీ యజమాని తన సొంత పనికి కూడా ఒక టిఫిన్ మాస్టర్ జీతం, ₹29,000, వేసుకుంటే,
   నిజంగా వ్యాపారం ఇచ్చేది సుమారు ₹84,000. సెలవు లేకుండా, అనారోగ్యం లేకుండా.
 
-## Scene 18 — మూడు నగరాలు, ఒకే సెంటర్
+## Scene 19 — మూడు నగరాలు, ఒకే సెంటర్
 visual: map
 country: India
 eyebrow: అదే సెంటర్ · మూడు నగరాలు
@@ -394,9 +411,10 @@ narration: |
   హైదరాబాద్ సుమారు ₹8,200, చెన్నై ₹8,000,
   బెంగళూరు ₹8,700. బెంగళూరులో జీతాలు ఎక్కువ. కానీ తేడా చాలా చిన్నది.
 
-## Scene 19 — నెలకి ఎవరికి ఎంత
+## Scene 20 — నెలకి ఎవరికి ఎంత
 visual: typographic
 layout: bar_compare
+style: extruded
 bars:
   - {label: హైదరాబాద్, value: 1.13, unit: "₹{v} L"}
   - {label: చెన్నై, value: 1.2, unit: "₹{v} L"}
@@ -406,7 +424,7 @@ narration: |
   చెన్నై ₹1.2L — జీతాలు, గ్యాస్ కొంచెం తక్కువ.
   బెంగళూరు? దాదాపు ₹2.35L. రెట్టింపు. ఎందుకు?
 
-## Scene 20 — అసలు తేడా: ప్లేట్ ధర
+## Scene 21 — అసలు తేడా: ప్లేట్ ధర
 visual: footage
 shots:
   - {file: footage/s20_0.mp4}
@@ -424,7 +442,7 @@ narration: |
   300 ప్లేట్లకి రోజుకి ₹4,500. అదే బెంగళూరు సెంటర్ ₹40 కే అమ్మితే?
   రోజుకి సుమారు ₹3,350 మాత్రమే. మూడు నగరాల్లో అతి తక్కువ.
 
-## Scene 21 — నిర్ణయించే మూడు సంఖ్యలు
+## Scene 22 — నిర్ణయించే మూడు సంఖ్యలు
 visual: typographic
 layout: sequence
 steps:
@@ -438,7 +456,7 @@ narration: |
   ఒక్కటి తప్పినా — ప్లేట్లు తగ్గినా, ధర పెంచలేకపోయినా — అదే సెంటర్ బ్రేక్-ఈవెన్ దగ్గరికి జారిపోతుంది.
   బయట నుంచి చూస్తే రెండు సెంటర్లూ ఒకేలా కనిపిస్తాయి. తేడా గల్లా పెట్టెలోనే తెలుస్తుంది.
 
-## Scene 22 — మూలాలు
+## Scene 23 — మూలాలు
 visual: typographic
 layout: big_stat
 align: top   # keep the lower 60% clear for YouTube end-screen cards

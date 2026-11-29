@@ -5,6 +5,12 @@
 **Evidence base:** `research-engine/output/2026-11-14/devee-kitchen-revival.md` (Rev 1) and `devee-ai-production-modes.md` (Rev 2)
 **Status:** approved design; implementation plan to follow
 
+> **Rev 4 · 29 Nov 2026 — AI images policy.** For the three AI-assisted scripts (pre-chilli food,
+> Tirupati laddu, why Andhra is spiciest; owner's draft `Devee Kitchen – 3 AI-Assisted Video Scripts`),
+> the owner allowed AI images of food and people **in an illustrated, non-photoreal style for historical
+> scenes only**. The present day stays real: archive, own footage, stock, Commons. Never AI images of
+> deities, idols or the Tirumala temple interior. Turn on YouTube's altered/synthetic disclosure.
+
 > **Rev 3 · 26 Nov 2026 — slate after the tiffin video.** A trend scan
 > (`docs/research/2026-11-26-deveekitchen-trend-scan.md`: 729 recent videos ranked by views ÷ subscribers,
 > plus Google Trends for TG/AP) replaces videos 2 and 3 below:
@@ -30,7 +36,7 @@
 | Channel | Revive DeveeKitchen in place | Rev 1 §2; new channel costs YPP re-qualification and the archive |
 | Subject | Food stays. Format pivots to explainers + food-business teardowns | Rev 1 §3; format pivot, not hard reset |
 | Production mode | M1/M7 — code-rendered graphics explainer, human research, AI script/voice/graphics | Rev 2 §3–4 |
-| Food footage | Archive + graphics only. **Never AI-generated food or hands** | Rev 1 §5.1 |
+| Food footage | Archive + graphics + real stock/Commons photos for the present. **No photoreal AI food or hands.** AI food/people scenes allowed **only in an illustrated, clearly non-photoreal style, for historical/past scenes** (Rev 4, owner 2026-11-29) | Rev 1 §5.1; Rev 4 |
 | Teardown ownership | DeveeKitchen owns *food*-business teardowns; non-food businesses go to The Real Margin if it launches | Subject split: food vs not-food |
 | **Production order** | **Tiffin → Chilli → Oil** | Telugu-fit evidence: tiffin is the one format proven in this language (175K–207K) and the most native subject (Hyderabad walk-past business) |
 | **Tiffin figures** | Dated public prices + published anchor; every assumption labelled as an estimate on screen. No field visit | Chosen route; the chai-pilot method, already produced once |
@@ -205,7 +211,7 @@ Order rationale: lead with the only format with proven Telugu demand and the mos
 3. Telugu pronunciation pass on place names and produce.
 4. Loudness ≈ −14 LUFS; no clipped audio.
 5. Captions match narration; sources legible for ≥3 s.
-6. No AI food or hands anywhere in the cut.
+6. No photoreal AI food or hands anywhere in the cut; AI food/people only as illustrated historical scenes (Rev 4), labelled and disclosed.
 
 ---
 
@@ -271,7 +277,7 @@ Expectations are written down in advance because the documented failure mode her
 - AI as a subject, except "AI in the kitchen" as a later series.
 - Hindi and English audio tracks (until the format is proven).
 - Any avatar or synthetic presenter.
-- Any AI-generated food, hands, or realistic kitchen scene.
+- Any photoreal AI-generated food, hands, or realistic kitchen scene (illustrated historical scenes are allowed, Rev 4).
 - Launch or scheduling of The Real Margin.
 - Deleting, unlisting or re-titling the existing 475-video catalogue.
 

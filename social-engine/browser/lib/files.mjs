@@ -6,15 +6,20 @@
 // handed over by path with CDP's DOM.setFileInputFiles instead.
 
 import fs from "node:fs";
+import path from "node:path";
 
 export const PLAYWRIGHT_TRANSFER_LIMIT = 50 * 1024 * 1024;
+// Live Studio: streaming even a 7 MB Short through setInputFiles over CDP attached nothing (2026-11-29), and a 41 MB
+// file timed out (2026-11-24). Only tiny files (thumbnails, captions) are streamed; everything else goes by path.
+export const STREAM_LIMIT = 1024 * 1024;
 
 const MARK = "data-social-engine-upload";
 
 export async function setLocalFiles(page, locator, files) {
-  const paths = Array.isArray(files) ? files : [files];
+  // Chrome resolves relative paths against its own cwd, not ours: hand it absolute ones.
+  const paths = (Array.isArray(files) ? files : [files]).map((file) => path.resolve(file));
   const largest = Math.max(...paths.map((file) => fs.statSync(file).size));
-  if (largest < PLAYWRIGHT_TRANSFER_LIMIT) {
+  if (largest < STREAM_LIMIT) {
     await locator.setInputFiles(paths);
     return;
   }

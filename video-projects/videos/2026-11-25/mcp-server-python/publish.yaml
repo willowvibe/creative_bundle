@@ -1,8 +1,8 @@
 # Upload manifest for social-engine (`social validate|publish publish.yaml`). Channel: @pythondecoder101.
-# Not uploaded yet. Upload private first, then schedule in Studio (see youtube.md).
+# Uploaded 2026-11-29: https://youtu.be/R6XMc_unOYA, scheduled 12 Dec 2026 18:30 IST (first try LIxhvg5NtEo failed; owner to delete).
 video: out/mcp_v3_upload.mp4   # mcp_v3 re-encoded above 52.4 MB (social-engine times out on files <50 MiB)
 thumbnail: thumb/flow/mcp_05_1280.jpg   # default; owner to pick (see youtube.md)
-title: "Build Your First MCP Server in Python (FastMCP Tutorial)"
+title: "Build an MCP Server in Python for Claude Code (FastMCP Tutorial)"
 description: |
   MCP (Model Context Protocol) lets AI apps like Claude, VS Code and Cursor call your own code. I build a real MCP server in Python with FastMCP 4: two tools (search my notes, convert units), tested without any AI, connected to Claude Code, and locked down so it can't leak your secrets. Then a real use case: an MCP server that lets Claude answer business questions from a shop database in plain English, with two locks so it can never write. Every output on screen is from a real run (FastMCP 4.2.6, MCP SDK 2.3.0, uv 0.13.9, Python 3.15.2).
 

@@ -84,5 +84,18 @@ The general lessons are in `video-editor/docs/EXPLAINER_PLAYBOOK.md`; this is wh
   proportions, the ₹1.07 → ₹1.13 count-up, the tally lingering into the city scenes. 160 ElevenLabs
   characters.
 - **Current cut:** `tiffin-centre-teardown.mp4`, 8:21, QA all pass, −14 LUFS; share copy
-  `tiffin-centre-teardown_share_720p.mp4` (47 MB). Older cuts kept as `_v1_`, `_v2_galla-early_`,
-  `_v3_pre-verdict_`. Not yet watched end to end with sound by the owner.
+  `tiffin-centre-teardown_share_720p.mp4` (47 MB). Older cuts `_v1_`, `_v2_galla-early_` and
+  `_v3_pre-verdict_` were moved to the trash on 2026-11-30. Not yet watched end to end with sound by the owner.
+
+## 2026-11-30: isometric charts (stage 1), captions off
+
+- Engine (video-editor, uncommitted): `layout: waffle`, `bar_compare` `style: extruded|stacked`, `waterfall`
+  `style: isometric` (plan `docs/plans/2026-11-30-isometric-charts.md`; trial
+  `tool-lab/trials/2026-11-30-isometric-explainer/`). Iso charts move to the left half when the scene has a calc card.
+- Script: `captions: {mode: sidecar}` (no burn; `tiffin-centre-teardown.te.srt`); old scene 10 split, the
+  "₹31 of every ₹100" line is new scene 11 (waffle 31/100); scene 12 isometric waterfall; scenes 15 and 20
+  extruded bars; scene 18 stacked day-slabs (slab ₹3,764; 30 / ~8 / ~23 slabs). 23 scenes.
+- Render: job `tiffin-teardown-1`, 8:22 (502.5 s), QA 27/27 pass. ElevenLabs 5,860 → 6,761 (901 chars:
+  the split shifted later scene ids, which are part of the narration cache key). Previous cut kept as `_v4_flat-charts_2026-11-26.mp4`. The 720p share copy is still the v4 cut.
+- Known weak spots: iso charts fill ~40–45 % of the 16:9 width; the waterfall is cramped; scene 11's fill starts
+  at 0.4 s rather than on "మిగులుతున్నాయి". Not yet watched end to end by the owner.

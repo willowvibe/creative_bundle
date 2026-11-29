@@ -49,3 +49,9 @@ screen, choose the "1 video, 1 subscribe" layout and drag the elements onto the 
 - Category Education, language English (India) (channel defaults), not made for kids, playlist per series.
 - Pass each episode's own `--question` (EP2: "Will you switch from pip to uv?", EP3: "What tool would you give your AI
   first?"); without it the outro shows the default EP1 question. Put it in the episode's `render_all.sh` too.
+
+## Shorts (from 2026-11-30)
+
+Series, calendar and format rules: `docs/superpowers/specs/2026-11-29-pythondecoder-shorts-series.md` ("Claude Code
+in 60s" twice a week, "Python, decoded" weekly, long-video cut-downs the day after each long video). 1080×1920, no
+channel intro, no avatar (screen only), result in the first frame, burned captions.

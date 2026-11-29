@@ -182,3 +182,43 @@ on the owner's account).
 
 Follow-ups: the two driver fixes above (exact `Create`, path hand-over threshold), an occlusion-proof `isSignedIn`
 (DOM presence + URL instead of visibility), and a tags step in `upload`.
+
+## 2026-11-29 — EP2 (uv) and EP3 (MCP) for `python-decoder`
+
+Browser lane, hidden Xvfb Chrome on CDP 9335. Results: uv https://youtu.be/_kHwgFG5Ce8 (scheduled 5 Dec 2026 18:30 IST),
+MCP https://youtu.be/R6XMc_unOYA (scheduled 12 Dec 2026 18:30 IST). Tags, "Modern Python 2026" playlist and English
+captions were set afterwards over CDP.
+
+- **Fixed: `Create` ambiguity** — now `{ name: "Create", exact: true }` (fixture has a competing "Create post").
+- **Fixed: "File unreadable".** `DOM.setFileInputFiles` paths are resolved by Chrome against *its* cwd, so a relative
+  manifest path (`../video-projects/...`) attached nothing. `setLocalFiles` now `path.resolve`s every file.
+- **Never navigate the Studio tab until the upload bar is done.** After `Save` the file keeps uploading in that tab;
+  navigating away left the first MCP upload (`LIxhvg5NtEo`) as "Processing abandoned / Video failed to upload" while
+  its edit page still looked normal. Check the Content row, not the edit page. The failed row needs the owner to
+  delete it. `publish-log.json` for it was kept as `publish-log.failed-LIxhvg5NtEo.json`.
+- **Scheduling (still manual).** The lane's `publish_at` step does not fit live Studio. Studio's default schedule is
+  *tomorrow 00:00*, so never accept it. Date: `#datepicker-trigger` → `ytcp-date-picker input` fill `5 Dec 2026` +
+  Enter. Time: click the time input and pick the exact `HH:MM` item from the dropdown (typing + Enter leaves the list
+  open over the Schedule button). Time zone GMT+05:30. From the upload dialog: Visibility → Schedule → Schedule;
+  for a saved private video: edit page → Visibility → Schedule → page-level `Done` → `Save`.
+- **Studio closes dialogs when the CDP client disconnects** (confirmed again): do each multi-step change on one
+  connection and save before exiting.
+- **Tags:** remove the upload-default chips (`#codecorner …`), then *type* `a, b, c,` into the chip input (`fill`
+  makes no chips). Playlist checkbox: click its label text (the checkbox container intercepts clicks).
+- **Captions:** Languages → Upload manual → With timing → Continue opens the file chooser → saved as "1 draft".
+  Publish: English row → ⋮ on Manual subtitles → Publish → Update. The row then shows "2 published"
+  (automatic + manual).
+
+### Same day: first Short (`X12xq_1j7nI`, scheduled 30 Nov 2026 18:30 IST)
+
+- **Small files didn't attach either.** A 7 MB Short streamed through `setInputFiles` over CDP left the "Select files"
+  screen empty. `setLocalFiles` now hands everything ≥ 1 MB over by path (`STREAM_LIMIT`).
+- **Start uploads from the dashboard.** On a video's edit page, `input[type="file"]` first matches that page's
+  thumbnail input instead of the upload dialog's.
+- **Confirm step reads the wrong ID** when the description links another video (`youtu.be/<id>`): the driver
+  reported "expected video zDa-6B-8f-s". The upload itself was fine and saved as private.
+- **Scheduling before checks finish** shows "We're still checking your content" → `Got it`, then the usual
+  "Video scheduled" confirmation.
+- **Shorts extras:** edit page → `Related video` → "Choose specific video" list → click the title → Save. New playlist
+  from the playlist picker: `New playlist` button → `New playlist` menu item → title → Create (defaults: Public,
+  newest first).

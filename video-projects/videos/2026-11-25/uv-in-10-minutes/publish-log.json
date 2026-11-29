@@ -1,0 +1,22 @@
+{
+  "youtube": {
+    "account": "python-decoder",
+    "id": "_kHwgFG5Ce8",
+    "url": "https://youtu.be/_kHwgFG5Ce8",
+    "via": "browser",
+    "published_at": "2026-11-29T15:33:21.334445+00:00",
+    "history": [
+      {
+        "action": "publish",
+        "at": "2026-11-29T15:33:21.334445+00:00",
+        "changed": [
+          "publish"
+        ],
+        "warnings": [
+          "upload finished by hand in Studio over CDP (driver stopped at the visibility screen)"
+        ]
+      }
+    ],
+    "caption_hashes": {}
+  }
+}

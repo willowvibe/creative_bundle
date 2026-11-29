@@ -1,0 +1,22 @@
+{
+  "youtube": {
+    "account": "python-decoder",
+    "id": "X12xq_1j7nI",
+    "url": "https://youtube.com/shorts/X12xq_1j7nI",
+    "via": "browser",
+    "published_at": "2026-11-29T15:33:21.334445+00:00",
+    "history": [
+      {
+        "action": "publish",
+        "at": "2026-11-29T15:33:21.334445+00:00",
+        "changed": [
+          "publish"
+        ],
+        "warnings": [
+          "driver stopped at confirm (read the 3.15 video ID from the description link); scheduled, tags, playlist, captions and related video set in Studio over CDP"
+        ]
+      }
+    ],
+    "caption_hashes": {}
+  }
+}

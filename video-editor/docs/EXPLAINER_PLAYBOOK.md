@@ -69,7 +69,16 @@ text/graphs → animations → stills/stock → audio → captions → rest):
   every later scene's narration and re-runs every footage search. Overlay instead (`hook:`).
 - `target_seconds` close to the real length (QA allows ±10%).
 
-**Check:** the owner reads the Telugu script; every spoken number appears in `tally.py` output.
+- **Indian-language second read (Sarvam), before the voice is bought.** For Telugu, Tamil, Hindi and
+  other Indian-language narration or dialogue, run a blind Sarvam read of every spoken line as a bridge
+  between the draft and the owner's read: it flags lines that sound bookish, clipped or translated.
+  The tool today is `../drama-studio/scripts/dialogue_check.py` (sarvam-105b, 3 runs, keep lines flagged
+  in ≥ 2; needs `SARVAM_API`). It reads a drama episode's `shots.json`, so for an explainer `script.md`
+  it needs a small adapter that sends each scene's `narration` as lines (not built yet; skipped on the
+  tiffin video and the Andhra map Short). Its rewrites are hints only; the owner's read stays the gate.
+
+**Check:** the owner reads the Telugu script (after the Sarvam second read, once it exists for
+explainers); every spoken number appears in `tally.py` output.
 
 ## 3. On-screen calculations
 
@@ -102,8 +111,18 @@ narration line.
 ## 5. Screen plan (layout per scene)
 
 - Alternate **footage** scenes (stock or stills under the tally and calc card) with **chart** scenes
-  (`donut`, `waterfall`, `line`, `bar_compare`, `ledger`, `big_stat`, `sequence`, `map`). Never two
+  (`donut`, `waterfall`, `line`, `bar_compare`, `ledger`, `big_stat`, `sequence`, `waffle`, `map`). Never two
   near-identical charts back to back.
+- **Isometric charts** (the "board" look; `docs/templates.md`, trial
+  `../tool-lab/trials/2026-11-30-isometric-explainer/`):
+  - `layout: waffle` for a share of 100 ("₹31 of every ₹100 stays");
+  - `bar_compare` with `style: extruded` for a stark A-vs-B, or `style: stacked` with `slab:` when the bar
+    *is* a count of units (30 day-slabs of ₹3,764 = the month);
+  - `waterfall` with `style: isometric` (all levels ≥ 0).
+
+  They are about square, so on 16:9 they fill only about 40–45% of the width. With a calc card they move
+  to the left half. A 7-column waterfall gets cramped; keep isometric waterfalls to about 5 steps. Persistent
+  boards with camera pans across scenes (stage 2) are not built yet.
 - **Charts must match the story's numbers:** the line chart's x-axis ends at our case (300 plates,
   not 330); bars are linear (₹40 vs ₹300 must look 7.5×); the donut centre counts up slice by slice;
   the waterfall builds left to right.
@@ -143,6 +162,12 @@ narration line.
   - save as `footage/<scene>_<what>.webp`, `file:` with `ai: true` (the AI label covers Flow's
     sparkle), and log prompts in `flow/prompts.md`.
 - PoYo AI stills (`ve`'s image chain) are the paid fallback (≈ $0.13 a still).
+- **AI food and people: illustrated historical scenes only (DeveeKitchen, owner 2026-11-29).** The present
+  is real (archive, own footage, stock, Commons); a past scene (1400s kitchen, 1800s farm workers eating)
+  may be AI, but in one locked illustrated style, never photoreal: end prompts with
+  `illustrated, painterly, soft textured brush style, not photorealistic, no readable text, 16:9` (or 9:16)
+  instead of `documentary photo`. No AI deities, idols or temple interiors. Label `ai: true` and turn on
+  YouTube's altered/synthetic disclosure.
 - **Pin every approved shot as `file:`** before any text edit. The stock cache key includes a
   duration estimated from the narration, so editing a scene's text re-runs its stock search and the
   vision judge may pick something new.
@@ -153,8 +178,12 @@ narration line.
 
 - Voice, model and language in front matter (DeveeKitchen: `ATYMJR0SnaN1mSrsnZEi`, `eleven_v4`,
   `te`), `narration_mode: per_scene` for Telugu.
-- The narration cache key is the pronunciation-applied spoken text: changing display digits with the
-  same `pronunciations` costs nothing; changing words re-buys only that scene.
+- The narration cache key is the pronunciation-applied spoken text **plus the scene's id**
+  (`narration_scene_N`, its position): changing display digits with the same `pronunciations` costs
+  nothing; changing words re-buys that scene. **Inserting, splitting or removing a scene shifts every
+  later id**, so later scenes can be bought again unless an older run left an entry at that position.
+  (The tiffin split of scene 10 cost 901 chars, not the ~170 of the two changed scenes.) To add a visual,
+  prefer changing a scene's layout over inserting a scene; if you must insert, do it late in the script.
 - Read `character_count` before and after each run and report the difference (tiffin: 483 chars for
   eight trimmed scenes, 160 for two review fixes).
 

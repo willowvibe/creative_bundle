@@ -116,7 +116,7 @@ export async function isSignedIn(page) {
   try {
     await page.waitForLoadState("domcontentloaded", { timeout: 15000 }).catch(() => {});
     return await page
-      .getByRole("button", { name: "Create" })
+      .getByRole("button", { name: "Create", exact: true })
       .first()
       .isVisible({ timeout: 15000 });
   } catch {
@@ -188,7 +188,7 @@ export async function upload({ page, payload }) {
       [{ role: "button", name: "Create" }],
       "dashboard",
     );
-    await page.getByRole("button", { name: "Create" }).click();
+    await page.getByRole("button", { name: "Create", exact: true }).click();
 
     await screen(
       page,

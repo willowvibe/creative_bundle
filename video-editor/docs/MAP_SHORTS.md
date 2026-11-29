@@ -38,6 +38,9 @@ regions:
 
 ## Rules learned the hard way
 
+- **Second-read the Telugu narration with Sarvam before buying the voice** (playbook stage 2). The Andhra
+  Short skipped it; the owner wants it as the standard bridge for Indian-language lines from now on.
+
 - **Photo paths resolve from the `video-editor` cwd**, not from the script: write
   `videos/<date>/<slug>/photos/x.jpg` (through the `videos` symlink). A bare `photos/x.jpg` fails at render
   time, after the voice is already bought.
