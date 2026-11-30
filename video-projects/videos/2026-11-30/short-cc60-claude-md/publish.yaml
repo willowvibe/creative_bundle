@@ -1,0 +1,43 @@
+# Claude Code in 60s #1 (Shorts). Upload manifest for social-engine; channel @pythondecoder101.
+# Uploaded 2026-11-30: https://youtube.com/shorts/gXimK1YgOB4 (v2), scheduled 2 Dec 2026 18:30 IST; tags, "Claude Code in 60s"
+# playlist (created, Public) and en captions set in Studio over CDP. TODO 12 Dec: set Related video to the MCP video
+# (R6XMc_unOYA) once it is public. Plan: docs/superpowers/specs/2026-11-29-pythondecoder-shorts-series.md.
+video: out/cc60_claude_md_v2.mp4   # 1080x1920, 46.4 s, -15 LUFS; make_short_v2.py from the rec/ screen recordings (v1: out/cc60_claude_md.mp4)
+title: "This One Line Makes Claude Code 3× Faster and Saves 60% Tokens #shorts"   # set in Studio 30 Nov (hook pass); was "One Line in CLAUDE.md Made Claude Code 3× Faster on My Repo #shorts"
+description: |
+  Same prompt, same repo, two real Claude Code sessions ("Run the tests and tell me if they pass."), recorded as they ran:
+
+  Without CLAUDE.md: it ran plain pytest, 2 tests timed out (the API is only reachable on my office VPN), it read the code to find the offline switch and reran. 4 tool calls, "Worked for 22s".
+  With one line in CLAUDE.md: the right command first time. 1 tool call, 3 passed, "Cogitated for 6s".
+
+  The line:
+  - Run tests offline: `WEATHER_OFFLINE=1 uv run pytest -q`
+
+  Claude Code reads CLAUDE.md at the start of every session. Put your test command, build steps and anything Claude keeps getting wrong in it. /init writes a first draft. And /init wrote a CLAUDE.md for this repo that already says to set WEATHER_OFFLINE=1. One run each, on Claude Code 2.1.325: your times will differ, the detour is the point.
+
+  Claude Code in 60s: one practical Claude Code tip per Short. #2 on Friday: stop burning context.
+
+  #claudecode #aicoding #python #shorts
+language: en
+synthetic_media: false  # channel rule: own voice clone + real screen captures -> no disclosure
+captions:
+  en: out/cc60_claude_md_v2.en.srt
+youtube:
+  account: python-decoder
+  kind: short
+  tags:
+    - claude code
+    - claude.md
+    - claude code tutorial
+    - claude code tips
+    - claude code for beginners
+    - claude code python
+    - ai coding
+    - ai coding assistant
+    - python decoder
+  category: 28
+  made_for_kids: false
+  privacy: private
+  publish_at: "2026-12-02T18:30:00+05:30"   # Wed 2 Dec, 6:30 PM IST
+  playlists:
+    - Claude Code in 60s

@@ -83,8 +83,8 @@ the output root.
   `final.srt` (`ve explain` and `ve short`).
 - **Re-render on the same `-j` job id** after edits: narration and music are reused; a new id buys them again.
 - **Indian-language lines get a Sarvam second read before the voice is bought** (Telugu, Tamil, Hindi…):
-  `../drama-studio/scripts/dialogue_check.py` for drama `shots.json`; explainer `script.md` narration needs
-  an adapter (not built yet; see `docs/EXPLAINER_PLAYBOOK.md` stage 2). Flags are hints, the owner's read is the gate.
+  `../drama-studio/scripts/dialogue_check.py` for drama `shots.json`; `scripts/narration_check.py <script.md>`
+  for explainer narration (see `docs/EXPLAINER_PLAYBOOK.md` stage 2). Flags are hints, the owner's read is the gate.
 - **Telugu and other non-Latin narration:**
   - Use `narration_mode: per_scene`; Whisper skips synthetic Telugu.
   - Spell numbers for the voice with `pronunciations`.

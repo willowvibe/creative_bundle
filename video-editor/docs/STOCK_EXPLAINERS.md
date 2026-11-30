@@ -209,14 +209,25 @@ calc:
 progress: ["పదార్థాలు · Ingredients", "గ్యాస్ · LPG", "అద్దె · Rent"]   # front matter
 ---
 ## Scene 1
-hook: {headline: "రోజుకి ₹12,000 వస్తుంది…", sub: "మిగిలేది ఎంత?", seconds: 3.5}
+hook:
+  seconds: 10
+  beats:
+    - {at: 0, headline: "రోజుకి ₹12,000 వస్తుంది…", sub: "మిగిలేది ఎంత?"}
+    - {at: 4, headline: "అయితే ఖర్చు?", sub: "రోజూ ఎంత పోతుంది?"}
+    - {at: 7, headline: "మిగిలేది…"}
 ## Scene 5
 progress: "గ్యాస్ · LPG"
 ```
 
-- **Hook.** A question panel over the scene's first `seconds` (1–8, default 3),
+- **Hook.** A question panel over the scene's first `seconds` (1–12, default 3),
   centred at 38% height, clear of the tally and captions. It adds no narration,
   so it costs nothing and does not renumber scenes.
+- **Timed beats.** `hook` may carry a `beats:` list of up to four text beats.
+  Each beat has an `at` (seconds from scene start), a `headline`, and an optional
+  `sub`; it shows from `at` until the next beat's `at`, and the last beat runs
+  until `seconds`. `at` must be at least 0, strictly ascending, less than
+  `seconds`, and the first beat must be `at: 0`. A plain `headline`/`sub` without
+  `beats` is one beat at 0; do not give both forms in the same hook.
 - **Checklist.** A scene with `progress:` shows the front-matter list under the
   tally: earlier steps ticked, the current one highlighted, later ones grey. The
   label must be one of the list's labels.

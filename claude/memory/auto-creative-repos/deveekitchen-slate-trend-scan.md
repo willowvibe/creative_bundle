@@ -14,5 +14,12 @@ State at end of 2026-11-26: Andhra Short v9 rendered (`video-projects/videos/202
 
 Map data: AP's 28 current districts are in video-editor's `india_districts.json` (OSM via Nominatim; Overpass returns 406 from this machine; refresh script `geo/overrides/fetch_osm_districts.py`).
 
+Channel kit (About/keywords/playlists/layout/upload defaults/banner) is `video-projects/docs/channels/deveekitchen.md` (e4eb1c6, 2026-11-30); live channel page not yet changed — needs owner sign-in in Studio. Tiffin `publish.yaml` drafted (private).
+
+State 2026-11-30 (evening): tiffin long scheduled 6 Dec 18:00 IST (`URoi5s_zDH4`, counter thumbnail); Andhra
+Short upload dialog open, waiting for the owner to drag `ap-food-short.mp4` (plan: Thu 3 Dec 18:30 IST);
+Swiggy ₹351 biryani-order long (`videos/2026-11-30/swiggy-biryani-order/`) **paused by the owner at gate 4**
+(script approved; resume by pinning stock video). Pipeline table in the channel kit is current.
+
 **Why:** the owner wants picks backed by what is currently breaking out, not only explainers.
 **How to apply:** for new channel ideas, rerun `video-projects/docs/research/yt_trend_scan.py` (key in `research-engine/.env`) and rank by outlier ratio before proposing. Build map Shorts with `video-editor/docs/MAP_SHORTS.md`. Related: [[explainer-playbook-order]], [[deveekitchen-shorts-style]].

@@ -1,0 +1,22 @@
+{
+  "youtube": {
+    "account": "python-decoder",
+    "id": "gXimK1YgOB4",
+    "url": "https://youtube.com/shorts/gXimK1YgOB4",
+    "via": "browser",
+    "published_at": "2026-11-30T06:27:00+00:00",
+    "history": [
+      {
+        "action": "publish",
+        "at": "2026-11-30T06:27:00+00:00",
+        "changed": [
+          "publish"
+        ],
+        "warnings": [
+          "driver could not read the uploaded video id (draft); ID read from the Shorts list; scheduled, tags, playlist and captions set in Studio over CDP"
+        ]
+      }
+    ],
+    "caption_hashes": {}
+  }
+}

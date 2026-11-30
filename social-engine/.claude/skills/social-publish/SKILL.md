@@ -6,7 +6,11 @@ description: Publish and manage finished videos on the owner's social accounts (
 # social-publish
 
 Use this skill when the owner wants a finished video (usually from
-`../video-editor/videos/<date>/<project>/`) published or managed on YouTube.
+`../video-projects/videos/<date>/<project>/`; `video-editor/videos` is a symlink to it) published
+or managed on YouTube.
+
+Accounts in use: `mantra-shakti`, `cosmicsaju`, `deveekitchen`, `python-decoder`. Since 2026-11-29
+`python-decoder` uses the browser lane only, because its API project is in testing mode and access is denied.
 
 ## Non-negotiable rules
 
@@ -127,4 +131,32 @@ and publishes on a second call with `confirm: true` and the returned id.
   subtitles, localizations and per-language thumbnails by driving the Languages page on one CDP
   connection, using that map.
 - YouTube may auto-create an AI dub (seen: English). Report it to the owner; never remove it.
-- Large uploads (>50 MB) need `setLocalFiles()`; see `browser/lib/files.mjs`.
+- Files of 1 MB and up are handed to Chrome by path (`STREAM_LIMIT` in `browser/lib/files.mjs`);
+  streaming a 7 MB Short attached nothing. Paths are resolved to absolute first, because Chrome
+  resolves relative paths against its own cwd ("File unreadable"). Pass absolute manifest paths.
+
+## Browser-lane upload checklist (from the 2026-11-29 python-decoder run)
+
+When the API lane is unavailable (unaudited project, or OAuth testing mode denies access), everything
+after the upload is Studio work over CDP. Exact click paths are in `docs/live-verification.md`
+("2026-11-29 — EP2 (uv) and EP3 (MCP)" and "Same day: first Short").
+
+- Start uploads from the Studio dashboard. On a video's edit page `input[type=file]` matches the
+  thumbnail input.
+- **Never navigate the tab while an upload is in progress**: it abandons the upload and leaves a
+  failed private draft. To retry, rename `publish-log.json` (for example
+  `publish-log.failed-<id>.json`), because the duplicate guard otherwise refuses. Report the failed
+  draft to the owner; never delete it.
+- Run each multi-step change (schedule, tags, playlist, captions, related video) in one CDP
+  script. Studio closes dialogs when the client disconnects.
+- `publish_at` is not set by the driver. Studio's default schedule is tomorrow at 00:00. Set the date
+  in `#datepicker-trigger` → `ytcp-date-picker input`, click the exact time option, and verify date,
+  time and time zone before clicking Schedule.
+- Tags: remove the default chips, then type `a, b, c,`. `fill()` makes no chips.
+- Playlists: click the label text, not the checkbox. A new playlist defaults to Public.
+- Captions: Languages → Upload manual → With timing → file chooser leaves a draft. Then open the
+  language row → ⋮ → Publish → Update.
+- If the description links another video, the driver's confirm step can read that ID. Check the
+  real ID in Studio's content list before recording it.
+- A "still checking your content" modal can block Schedule: click "Got it".
+- Shorts: set the Related video to the long video they come from.

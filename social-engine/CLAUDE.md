@@ -21,8 +21,12 @@ Publishing and channel management for the owner's social accounts. Read `README.
 - Studio closes open dialogs/panels when the CDP client disconnects, and a second CDP client attaching
   mid-flow can hang the driver behind a "Reload site?" prompt. Run a multi-step Studio flow on one
   connection and never probe the window while a flow runs. Agree with the owner who is clicking.
-- Files over 50 MB go through `browser/lib/files.mjs` `setLocalFiles()` (CDP `DOM.setFileInputFiles`);
-  plain `setInputFiles` refuses them over CDP.
+- Files of 1 MB and up (`STREAM_LIMIT`) go through `browser/lib/files.mjs` `setLocalFiles()` (CDP
+  `DOM.setFileInputFiles`, absolute paths). Plain `setInputFiles` refuses files over 50 MB over CDP,
+  and streaming a 7 MB Short attached nothing.
+- Never navigate the Studio tab during an upload: it abandons the upload. Start uploads from the
+  dashboard. Browser-lane checklist for scheduling, tags, playlists, captions and the related video:
+  `.claude/skills/social-publish/SKILL.md`.
 - Studio's language picker ticks "Make this the default for my channel" by default; untick it.
 - Live findings and the current Studio selector map: `docs/live-verification.md`.
 - Tests never hit the network or a real account: APIs are faked, browser flows run on local HTML

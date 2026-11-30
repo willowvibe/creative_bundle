@@ -1,0 +1,13 @@
+Same prompt, same repo. Without one file, Claude took twenty-four seconds and hit two failing tests. With it: eight seconds, right first time.
+
+The file is Claude dot M D. Claude Code reads it at the start of every session.
+
+First run. I ask it to run the tests. It runs plain pytest, and two tests time out, because my API is only reachable on the office VPN. So it digs through the code to find the offline switch, and runs again.
+
+Now I add one line to Claude dot M D: run the tests offline.
+
+Same prompt. One command. Three passed.
+
+Put your test command, your build steps, and anything Claude keeps getting wrong in there. Type slash init, and Claude writes the first draft for you.
+
+Full Claude Code MCP tutorial, linked below.

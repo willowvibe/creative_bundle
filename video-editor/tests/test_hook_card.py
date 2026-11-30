@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 from video_editor_core.adapters.from_scene_plan import from_scene_plan
-from video_editor_core.hook_card import Hook, parse_hook, render_hook
+from video_editor_core.hook_card import Hook, HookBeat, parse_hook, render_hook
 from video_editor_pipelines.explainer_script import ScriptError, parse_explainer_script
 
 
@@ -16,13 +16,77 @@ def test_parse_hook_defaults_and_validation():
         {"headline": ""},
         {"sub": "no headline"},
         {"headline": "A", "seconds": 0.5},
-        {"headline": "A", "seconds": 9},
+        {"headline": "A", "seconds": 13},
         {"headline": "A", "seconds": "3"},
         {"headline": "A", "extra": 1},
         "just text",
     ):
         with pytest.raises(ValueError):
             parse_hook(bad)
+
+
+def test_parse_hook_accepts_ten_and_twelve_seconds():
+    assert parse_hook({"headline": "A", "seconds": 10}).seconds == 10.0
+    assert parse_hook({"headline": "A", "seconds": 12}).seconds == 12.0
+
+
+def test_parse_hook_rejects_thirteen_seconds():
+    with pytest.raises(ValueError, match="between 1 and 12"):
+        parse_hook({"headline": "A", "seconds": 13})
+
+
+def test_parse_hook_single_form_stays_one_beat_at_zero():
+    hook = parse_hook({"headline": "A", "sub": "b", "seconds": 10})
+    assert hook == Hook(headline="A", sub="b", seconds=10.0)
+    assert hook.beats == ()
+
+
+def test_parse_hook_reads_timed_beats():
+    hook = parse_hook(
+        {
+            "seconds": 10,
+            "beats": [
+                {"at": 0, "headline": "First", "sub": "one"},
+                {"at": 4, "headline": "Second"},
+            ],
+        }
+    )
+    assert hook is not None
+    assert hook.seconds == 10.0
+    assert hook.headline == "" and hook.sub == ""
+    assert hook.beats == (
+        HookBeat(at=0.0, headline="First", sub="one"),
+        HookBeat(at=4.0, headline="Second"),
+    )
+
+
+@pytest.mark.parametrize(
+    "beats",
+    [
+        # non-ascending
+        [{"at": 0, "headline": "A"}, {"at": 4, "headline": "B"}, {"at": 3, "headline": "C"}],
+        # at >= seconds
+        [{"at": 0, "headline": "A"}, {"at": 10, "headline": "B"}],
+        # first beat not at 0
+        [{"at": 1, "headline": "A"}],
+        # too many beats
+        [{"at": at, "headline": str(at)} for at in range(5)],
+    ],
+)
+def test_parse_hook_rejects_bad_beats(beats):
+    with pytest.raises(ValueError):
+        parse_hook({"seconds": 10, "beats": beats})
+
+
+def test_parse_hook_rejects_beats_and_a_top_level_headline():
+    with pytest.raises(ValueError, match="cannot combine"):
+        parse_hook(
+            {
+                "headline": "A",
+                "seconds": 10,
+                "beats": [{"at": 0, "headline": "B"}],
+            }
+        )
 
 
 def test_markup_escapes_text_and_only_the_panel_animates():
@@ -38,7 +102,7 @@ def test_markup_escapes_text_and_only_the_panel_animates():
     assert "hook-headline" in css and "#FDB813" in css
 
 
-def _plan(hook=None):
+def _plan(hook=None, duration=6.0):
     props = {"hook": hook} if hook is not None else {}
     return {
         "job_id": "hook_job",
@@ -47,7 +111,7 @@ def _plan(hook=None):
             {
                 "id": "s1",
                 "type": "narration",
-                "duration_seconds": 6.0,
+                "duration_seconds": duration,
                 "props": {**props, "tally": {"label": "cash", "value": 0}},
             }
         ],
@@ -79,6 +143,31 @@ def test_a_scene_without_a_hook_gets_none():
     assert not [layer for layer in layers if layer.preset == "hook"]
 
 
+def test_two_beats_become_layers_with_their_own_visible_windows():
+    composition = from_scene_plan(
+        _plan(
+            {
+                "seconds": 10,
+                "beats": [
+                    {"at": 0, "headline": "First beat", "sub": "one"},
+                    {"at": 4, "headline": "Second beat"},
+                ],
+            },
+            duration=10.0,
+        )
+    )
+    hooks = [layer for layer in composition.scenes[0].layers if layer.preset == "hook"]
+    assert [layer.id for layer in hooks] == ["scene_0_hook_0", "scene_0_hook_1"]
+    assert (hooks[0].time.start, hooks[0].time.end) == pytest.approx((0.0, 4.0))
+    assert (hooks[1].time.start, hooks[1].time.end) == pytest.approx((4.0, 10.0))
+    assert "First beat" in hooks[0].content.text and "one" in hooks[0].content.text
+    assert "Second beat" in hooks[1].content.text
+    assert "First beat" not in hooks[1].content.text
+    # Each layer keeps the card's own in/out animation for its window length.
+    assert "hook_0 4.00s" in hooks[0].content.text
+    assert "hook_1 6.00s" in hooks[1].content.text
+
+
 def _script(hook_yaml: str) -> str:
     return (
         "---\ntitle: T\n---\n\n## Scene 1\nvisual: still\nimage: a still\n"
@@ -93,7 +182,7 @@ def test_explainer_script_carries_a_hook_into_props():
 
 @pytest.mark.parametrize(
     "hook",
-    ["hook: {headline: ''}", "hook: {sub: x}", "hook: {headline: A, seconds: 12}"],
+    ["hook: {headline: ''}", "hook: {sub: x}", "hook: {headline: A, seconds: 13}"],
 )
 def test_explainer_script_rejects_a_bad_hook(hook):
     with pytest.raises(ScriptError, match="hook"):

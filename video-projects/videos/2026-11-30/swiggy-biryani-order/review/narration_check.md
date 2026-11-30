@@ -1,0 +1,29 @@
+# Narration check
+
+- Script: `../video-projects/videos/2026-11-30/swiggy-biryani-order/script.md`
+- Model: `sarvam-105b-conversations`
+- Runs: 3 (a flag is kept when at least 2 runs raise it)
+- Sentences sent: 80
+- Flagged: 13
+
+| id | scene | original | votes | problems | rewrite |
+| --- | --- | --- | --- | --- | --- |
+| s1.4 | Scene 1 — మీ బిల్లు | యజమానికి చివరికి మిగిలేది ఎంత — ఒక నంబర్ మనసులో అనుకోండి. | 2/3 | The phrase 'ఒక నంబర్ మనసులో అనుకోండి' sounds translated and unnatural in spoken Telugu.; The phrase 'ఒక నంబర్ మనసులో అనుకోండి' sounds translated and awkward for a spoken Telugu explainer. It is better to say it naturally as 'ఒక నంబర్ అనుకోండి' or 'ఒక అమౌంట్ అనుకోండి'. | ఒక నంబర్ మనసులో అనుకోండి. |
+| s2.4 | Scene 2 — ప్రతి సెకనుకి మూడు | వరుసగా పదో సంవత్సరం నంబర్ వన్. | 2/3 | The phrase 'వరుసగా పదో సంవత్సరం నంబర్ వన్' is too bookish and reads like a written headline rather than spoken narration.; The phrase 'వరుసగా పదో సంవత్సరం నంబర్ వన్' sounds clipped and unnatural. It should flow better as 'వరుసగా పదో ఏడాదీ నంబర్ వన్' or similar. | వరుసగా పదో ఏడాదీ నంబర్ వన్. |
+| s3.1 | Scene 3 — యాప్ ధర vs హోటల్ ధర | మొదటి ట్రిక్ మెనూలోనే ఉంది. | 2/3 | The phrase 'మొదటి ట్రిక్ మెనూలోనే ఉంది' sounds like a direct translation from English and is too abrupt for a voice-over.; The phrase 'మొదటి ట్రిక్ మెనూలోనే ఉంది' sounds like a direct English translation. A more natural Telugu phrasing for a video explainer is 'మొదటి ట్రిక్ మెనూలోనే దాగి ఉంది' or simply 'మొదటి ట్రిక్ ఇదే'. | మొదటి ట్రిక్ ఆ మెనూలోనే ఉంది. |
+| s4.3 | Scene 4 — మీ బిల్లు | దానిపై GST 5%, ₹14. | 2/3 | The line 'దానిపై GST 5%, ₹14' is clipped and incomplete, making it hard to follow as a spoken sentence.; The line 'దానిపై GST 5%, ₹14' is clipped and incomplete. It needs a verb or connector to sound natural, like 'దానిపై GST 5%, అంటే ₹14.' | దానిపై GST 5%, అంటే ₹14. |
+| s4.5 | Scene 4 — మీ బిల్లు | 2023లో ఇది కేవలం ₹2 మాత్రమే. | 2/3 | The line '2023లో ఇది కేవలం ₹2 మాత్రమే' is missing the subject, making it sound incomplete and clipped.; The line '2023లో ఇది కేవలం ₹2 మాత్రమే' is missing the subject 'ప్లాట్‌ఫామ్ ఫీజు'. It sounds incomplete. | 2023లో ఇది కేవలం ₹2 మాత్రమే ఉండేది. |
+| s5.1 | Scene 5 — Swiggy కోత | GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి. | 2/3 | The line 'GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి' is grammatically incomplete and lacks a verb connector, sounding clipped.; The phrase 'GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి' sounds like a list and is slightly awkward. Better as 'GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళుతాయి.' | GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి. |
+| s9.2 | Scene 9 — Swiggy బాగా సంపాదిస్తుందా? | ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి. | 2/3 | The line 'ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి' sounds grammatically forced and unnatural in spoken Telugu.; The phrase 'ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి' sounds slightly bookish/translated. A more natural spoken style is 'ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి కదా.' | ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి. |
+| s10.4 | Scene 10 — కమిషన్ ఒక్కటే మారితే | కొన్ని శాతాలు, మిగులు సగానికి పైగా మారిపోతుంది. | 2/3 | The line 'కొన్ని శాతాలు, మిగులు సగానికి పైగా మారిపోతుంది' is grammatically awkward and hard to say aloud.; The phrase 'కొన్ని శాతాలు, మిగులు సగానికి పైగా మారిపోతుంది' is awkward and unclear. It seems to mean that a few percentages change the surplus by more than half. It should be rephrased clearly. | కొన్ని శాతాలు మారితే, మిగులు సగానికి పైగా మారిపోతుంది. |
+| s12.2 | Scene 12 — ₹40 కూపన్ | "₹40 తగ్గింపు" — ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది. | 2/3 | The line '"₹40 తగ్గింపు" — ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది' is grammatically awkward because 'హోటలే భరిస్తుంది' is an unnatural phrasing.; The phrase 'ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది' sounds slightly translated. Better: 'ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది కదా.' | "₹40 తగ్గింపు" — ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది. |
+| s13.3 | Scene 13 — నెల లెక్క | రోజుకి 131 ప్లేట్లు దాటితేనే లాభం. | 2/3 | The line 'రోజుకి 131 ప్లేట్లు దాటితేనే లాభం' is missing a verb, making it sound like a fragment.; The line 'రోజుకి 131 ప్లేట్లు దాటితేనే లాభం' is missing the subject 'రోజుకి 250 ప్లేట్లు వేస్తే'. It sounds like a fragment. | రోజుకి 131 ప్లేట్లు దాటితేనే లాభం వస్తుంది. |
+| s13.4 | Scene 13 — నెల లెక్క | నెలకి సుమారు ₹3.8 లక్షలు, అది కూడా అంచనా. | 2/3 | The line 'నెలకి సుమారు ₹3.8 లక్షలు, అది కూడా అంచనా' is missing a verb, making it sound like a fragment.; The line 'నెలకి సుమారు ₹3.8 లక్షలు, అది కూడా అంచనా' is missing the subject/context. It should be 'నెలకి సుమారు ₹3.8 లక్షలు లాభం, అది కూడా అంచనా.' | నెలకి సుమారు ₹3.8 లక్షలు అవుతుంది, అది కూడా ఒక అంచనా మాత్రమే. |
+| s14.2 | Scene 14 — మీ బిల్లు, ఒక ప్రశ్న | అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి. | 2/3 | The line 'అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి' is missing a verb, making it sound like a fragment.; The line 'అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి' is a fragment. It needs to be a complete sentence like 'అత్యధికం వంటకే పోతుంది, తర్వాత Swiggyకి, రైడర్‌కి.' | అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి వెళ్తుంది. |
+| s14.8 | Scene 14 — మీ బిల్లు, ఒక ప్రశ్న | వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్. | 2/3 | The line 'వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్' is missing a verb, making it sound like a fragment.; The line 'వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్' is incomplete. It should end with a verb or be a full sentence like 'వచ్చే వీడియోలో తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్ అనేది చూద్దాం.' | వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్ అనేది చూద్దాం. |
+
+## Applied (2026-11-30)
+
+11 of 13 applied in `script.md`, some in our own wording. Not applied: s5.1 and s12.2 — Sarvam's rewrite was
+identical to the original (s5.1 was still reworded to "ఇందులో GST, ఫీజులు — …"). s1.4 flagged the outside
+review's "మనసులో అనుకోండి"; shortened to "ఒక నంబర్ అనుకోండి". Owner's read is the gate.

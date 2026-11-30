@@ -10,9 +10,10 @@ cell says so.
 
 | Metric | Value | Date |
 |---|---|---|
-| Monetisation active |  |  |
-| CTR (28-day) |  |  |
-| Average view duration |  |  |
+| Monetisation active | yes (est. $11.50 / 28 d, watch-page ads) | 2026-11-30 |
+| CTR (28-day) | not shown on Studio overview; read in Reach tab | — |
+| Views / watch hours (28-day) | 50.5K / 335.1 h; 89% from YouTube search | 2026-11-30 |
+| Average view duration | ~24 s (335.1 h ÷ 50.5K views) | 2026-11-30 |
 | 30-second retention |  |  |
 | Median views, recent long-form | ~570 | 2026-11-14 |
 
@@ -132,5 +133,5 @@ Extra sources:
 
 ## Verification
 
-verified_by:
-verified_on:
+verified_by: owner (approved the final cut: "tiffin video was good")
+verified_on: 2026-11-30

@@ -1,6 +1,9 @@
 # Python Decoder (@pythondecoder101): Shorts series plan
 
-*2026-11-29. Status: approved by the owner; Decoded #1 rendered (`videos/2026-11-29/short-lazy-imports/`). Follows
+*2026-11-29. Status (30 Nov): approved by the owner. Decoded #1 is scheduled (`X12xq_1j7nI`, 30 Nov 18:30,
+playlist "Python, decoded" created, related video = the 3.15 video). For CC60 #1 the demo project is built
+(`videos/2026-11-30/short-cc60-claude-md/demo/weather-app/`: 2 tests fail without `WEATHER_OFFLINE=1`, 3 pass with it).
+The `claude -p` runs, the script and the voice are not done yet. Follows
 `2026-11-24-pythondecoder-channel-first-3-videos.md` and the vidIQ growth report of 29 Nov 2026.*
 
 ## Why new series
@@ -45,8 +48,8 @@ The day after each long video goes public, its strongest ~40 s as a Short linkin
 
 | Date | Series | Short | Source |
 |---|---|---|---|
-| Mon 30 Nov | Decoded #1 | Python 3.15 made my script start 4× faster (355 → 87 ms) | 3.15 video, lazy-imports section |
-| Wed 2 Dec | CC60 #1 | CLAUDE.md: make Claude remember your project | new recording |
+| Mon 30 Nov | Decoded #1 | Python 3.15 made my script start 4× faster (355 → 87 ms) | 3.15 video, lazy-imports section · scheduled `X12xq_1j7nI` |
+| Wed 2 Dec | CC60 #1 | CLAUDE.md: make Claude remember your project | new recording · scheduled `gXimK1YgOB4` |
 | Thu 3 Dec | Decoded #2 | frozendict: Python finally has an immutable dict | 3.15 video 1:33–2:10 |
 | Fri 4 Dec | CC60 #2 | Stop burning context: /clear and subagents | new recording |
 | Sat 5 Dec | Long | uv (https://youtu.be/_kHwgFG5Ce8) | scheduled |
@@ -56,6 +59,9 @@ The day after each long video goes public, its strongest ~40 s as a Short linkin
 | Thu 10 Dec | CC60 #4 | A hook that stops Claude committing secrets | new recording |
 | Sat 12 Dec | Long | MCP (https://youtu.be/R6XMc_unOYA) | scheduled |
 | Sun 13 Dec | Cut-down | Claude answers from my database, and can't delete anything | MCP video 3:32–5:37 |
+
+14–27 Dec (data-analysis and Claude Code file-automation longs, uv-versions and max/min-index Shorts):
+`2026-11-30-pythondecoder-next-set.md`.
 
 ## Format rules
 
@@ -67,7 +73,32 @@ The day after each long video goes public, its strongest ~40 s as a Short linkin
 - Title: statement + number ("Python 3.15 made startup 4× faster"); series name goes in the description and playlist,
   not the title. Link the related long video in Studio's "Related video" field.
 - Playlists "Claude Code in 60s" and "Python, decoded" (create on first upload). Keep "Bite-size challenges" as is.
+- Shorts cut from long videos: copy `videos/2026-11-29/short-lazy-imports/make_short.py` (ffmpeg trim/concat →
+  crop and scale the code region to about 1.4× → headline PNG → ASS captions from the long video's `words.json` →
+  end card → loudnorm −15). Run it with `uv run --with pillow python make_short.py`. Set `SEGMENTS`, `CODE_CROP`
+  and the headline text, and make the crop tall enough that the result line isn't clipped.
+- Upload: the browser lane plus manual Studio steps (schedule, playlist, captions, related video). Checklist:
+  `social-engine/.claude/skills/social-publish/SKILL.md`.
 - AI disclosure: same rule as the long videos (`synthetic_media: false`, see `brand/python-decoder/README.md`).
+
+## Hook pass (every Short, before the script; owner, 30 Nov)
+
+The first 1–3 s decide the Short, so the hook is written first, from the real numbers, never bolted on afterwards.
+The tools and their jobs:
+
+| Step | Tool | Output |
+|---|---|---|
+| 1. Raw material | the real runs (logs, recordings) | the most surprising true number(s): time, tokens, cost, tool calls |
+| 2. Demand wording | vidIQ `keyword_research` (+ `outliers`, Shorts, last 3 months) | the words people search and click (e.g. "claude code tokens" ~604K/mo, competition 31) |
+| 3. Candidates | `social-media-skills:hook-writer` | 6–8 hooks, each with a different mechanism (question, stakes/mistake, contrarian, specificity, transformation, identity) |
+| 4. Score | hook-writer rubric: gap, specificity, truth, fit, voice, pull (truth and pull are pass/fail) | top 2, recommend 1 |
+| 5. Three channels | — | the spoken line + on-screen text + first frame, all saying the same thing; must work muted |
+| 6. Title | vidIQ `score_title` (it scores almost everything 89–95, so use it only as a floor) | title that carries the hook's promise + `#shorts` |
+| 7. Learn | Studio "viewed vs swiped away" per Short | keep the mechanisms that hold, note them here |
+
+Rules: the hook is a promise the Short pays off **on screen** (if the hook says "60% fewer tokens", a token number is
+shown). Lead with the viewer's gain (faster, cheaper, fewer tokens), not the feature name. No "in this video", no greeting.
+Spoken hook ≤ ~2.5 s.
 
 ## How to judge it
 

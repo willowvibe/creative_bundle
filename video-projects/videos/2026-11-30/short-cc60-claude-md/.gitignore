@@ -1,0 +1,6 @@
+out/_*
+rec/*.mkv
+audio/v2/music_bed.mp3
+demo/weather-app/.venv/
+**/.pytest_cache/
+**/__pycache__/

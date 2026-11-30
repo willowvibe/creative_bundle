@@ -33,7 +33,7 @@ from video_editor_core.composition import (
     quantise,
 )
 from video_editor_core.designs import DesignTokens, load_design
-from video_editor_core.hook_card import parse_hook, render_hook
+from video_editor_core.hook_card import Hook, parse_hook, render_hook
 from video_editor_core.progress_strip import parse_progress, render_progress
 from video_editor_core.render_graph import Rect
 from video_editor_core.scene_renderers import scene_renderer
@@ -95,7 +95,9 @@ def from_scene_plan(plan: dict[str, Any], *, fps: int = DEFAULT_FPS) -> Composit
         start = quantise(cursor, fps)
         end = quantise(cursor + duration, fps)
         layers = _scene_layers(scene, index, start, end, duration, width, height, design, fps)
-        layers += _hook_layers(scene, index, LayerTime(start=start, end=end), layers, width, height)
+        layers += _hook_layers(
+            scene, index, LayerTime(start=start, end=end), layers, width, height, fps
+        )
         layers += _tally_layers(
             scene,
             previous_tally,
@@ -311,32 +313,70 @@ def _hook_layers(
     below: list[CompositionLayer],
     width: int,
     height: int,
+    fps: int = DEFAULT_FPS,
 ) -> list[CompositionLayer]:
     """The hook card over the scene's first seconds: above footage, below the chip and card."""
     hook = parse_hook((scene.get("props") or {}).get("hook"))
     if hook is None:
         return []
     card_w, card_h = round(width * 0.7), round(height * 0.2)
-    markup, css = render_hook(hook, index=index, width=width)
-    return [
-        CompositionLayer(
-            id=f"scene_{index}_hook",
-            kind="html",
-            preset="hook",
-            rect=Rect(
-                x=round((width - card_w) / 2),
-                # Vertical centre at 38% of the height.
-                y=round(height * 0.38 - card_h / 2),
-                width=card_w,
-                height=card_h,
-            ),
-            time=window,
-            content=LayerContent(text=markup),
-            style={"extra_css": css},
-            track=index * 10 + 7,
-            z=max((layer.z for layer in below), default=0) + 1,
+    rect = Rect(
+        x=round((width - card_w) / 2),
+        # Vertical centre at 38% of the height.
+        y=round(height * 0.38 - card_h / 2),
+        width=card_w,
+        height=card_h,
+    )
+    z = max((layer.z for layer in below), default=0) + 1
+
+    if not hook.beats:
+        markup, css = render_hook(hook, index=index, width=width)
+        return [
+            CompositionLayer(
+                id=f"scene_{index}_hook",
+                kind="html",
+                preset="hook",
+                rect=rect,
+                time=window,
+                content=LayerContent(text=markup),
+                style={"extra_css": css},
+                track=index * 10 + 7,
+                z=z,
+            )
+        ]
+
+    layers: list[CompositionLayer] = []
+    for position, beat in enumerate(hook.beats):
+        beat_end = (
+            hook.beats[position + 1].at
+            if position + 1 < len(hook.beats)
+            else hook.seconds
         )
-    ]
+        start = quantise(window.start + beat.at, fps)
+        end = quantise(window.start + beat_end, fps)
+        if window.end is not None:
+            end = min(end, window.end)
+        if end <= start:
+            continue
+        markup, css = render_hook(
+            Hook(headline=beat.headline, sub=beat.sub, seconds=end - start),
+            index=index * 10 + position,
+            width=width,
+        )
+        layers.append(
+            CompositionLayer(
+                id=f"scene_{index}_hook_{position}",
+                kind="html",
+                preset="hook",
+                rect=rect,
+                time=LayerTime(start=start, end=end),
+                content=LayerContent(text=markup),
+                style={"extra_css": css},
+                track=index * 10 + 7,
+                z=z,
+            )
+        )
+    return layers
 
 
 def _progress_layers(

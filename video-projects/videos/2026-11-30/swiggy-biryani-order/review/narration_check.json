@@ -1,0 +1,785 @@
+{
+  "script": "../video-projects/videos/2026-11-30/swiggy-biryani-order/script.md",
+  "api_url": "https://api.sarvam.ai/v1/chat/completions",
+  "model": "sarvam-105b-conversations",
+  "max_tokens": 8000,
+  "runs_requested": 3,
+  "min_votes": 2,
+  "sentences": [
+    {
+      "id": "s1.1",
+      "scene": "Scene 1 — మీ బిల్లు",
+      "text": "Swiggyలో ఒక చికెన్ బిర్యానీ."
+    },
+    {
+      "id": "s1.2",
+      "scene": "Scene 1 — మీ బిల్లు",
+      "text": "మీరు కట్టేది ₹351."
+    },
+    {
+      "id": "s1.3",
+      "scene": "Scene 1 — మీ బిల్లు",
+      "text": "ఇందులో హోటల్‌కి ఎంత, Swiggyకి ఎంత, ప్రభుత్వానికి ఎంత?"
+    },
+    {
+      "id": "s1.4",
+      "scene": "Scene 1 — మీ బిల్లు",
+      "text": "యజమానికి చివరికి మిగిలేది ఎంత — ఒక నంబర్ మనసులో అనుకోండి."
+    },
+    {
+      "id": "s2.1",
+      "scene": "Scene 2 — ప్రతి సెకనుకి మూడు",
+      "text": "ముందు ఒక విషయం."
+    },
+    {
+      "id": "s2.2",
+      "scene": "Scene 2 — ప్రతి సెకనుకి మూడు",
+      "text": "2025లో Swiggyలో దేశమంతా 9.3 కోట్ల బిర్యానీలు ఆర్డర్ అయ్యాయి."
+    },
+    {
+      "id": "s2.3",
+      "scene": "Scene 2 — ప్రతి సెకనుకి మూడు",
+      "text": "ప్రతి సెకనుకి మూడు."
+    },
+    {
+      "id": "s2.4",
+      "scene": "Scene 2 — ప్రతి సెకనుకి మూడు",
+      "text": "వరుసగా పదో సంవత్సరం నంబర్ వన్."
+    },
+    {
+      "id": "s2.5",
+      "scene": "Scene 2 — ప్రతి సెకనుకి మూడు",
+      "text": "అందులో ప్రతి వందలో పద్దెనిమిది హైదరాబాద్ నుంచే."
+    },
+    {
+      "id": "s2.6",
+      "scene": "Scene 2 — ప్రతి సెకనుకి మూడు",
+      "text": "చివర్లో, ఒక ₹40 కూపన్ ఈ లెక్కని ఎలా తలకిందులు చేస్తుందో చూద్దాం."
+    },
+    {
+      "id": "s3.1",
+      "scene": "Scene 3 — యాప్ ధర vs హోటల్ ధర",
+      "text": "మొదటి ట్రిక్ మెనూలోనే ఉంది."
+    },
+    {
+      "id": "s3.2",
+      "scene": "Scene 3 — యాప్ ధర vs హోటల్ ధర",
+      "text": "హోటల్ మెనూలో ఈ బిర్యానీ ₹260 అనుకుందాం."
+    },
+    {
+      "id": "s3.3",
+      "scene": "Scene 3 — యాప్ ధర vs హోటల్ ధర",
+      "text": "యాప్‌లో అదే బిర్యానీ ₹289."
+    },
+    {
+      "id": "s3.4",
+      "scene": "Scene 3 — యాప్ ధర vs హోటల్ ధర",
+      "text": "2024లో ఒక సర్వే ప్రకారం, పది హోటళ్లలో ఎనిమిది యాప్‌లో ధర పెంచుతాయి."
+    },
+    {
+      "id": "s3.5",
+      "scene": "Scene 3 — యాప్ ధర vs హోటల్ ధర",
+      "text": "సగటున 11% ఎక్కువ."
+    },
+    {
+      "id": "s4.1",
+      "scene": "Scene 4 — మీ బిల్లు",
+      "text": "ఇప్పుడు మీ బిల్లు."
+    },
+    {
+      "id": "s4.2",
+      "scene": "Scene 4 — మీ బిల్లు",
+      "text": "బిర్యానీ ₹289."
+    },
+    {
+      "id": "s4.3",
+      "scene": "Scene 4 — మీ బిల్లు",
+      "text": "దానిపై GST 5%, ₹14."
+    },
+    {
+      "id": "s4.4",
+      "scene": "Scene 4 — మీ బిల్లు",
+      "text": "Swiggy ప్లాట్‌ఫామ్ ఫీజు ₹17.58."
+    },
+    {
+      "id": "s4.5",
+      "scene": "Scene 4 — మీ బిల్లు",
+      "text": "2023లో ఇది కేవలం ₹2 మాత్రమే."
+    },
+    {
+      "id": "s4.6",
+      "scene": "Scene 4 — మీ బిల్లు",
+      "text": "డెలివరీ ఫీజు సుమారు ₹30."
+    },
+    {
+      "id": "s4.7",
+      "scene": "Scene 4 — మీ బిల్లు",
+      "text": "మొత్తం ₹351."
+    },
+    {
+      "id": "s5.1",
+      "scene": "Scene 5 — Swiggy కోత",
+      "text": "GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి."
+    },
+    {
+      "id": "s5.2",
+      "scene": "Scene 5 — Swiggy కోత",
+      "text": "మిగిలిన ₹289 కూడా మొత్తం హోటల్‌కి వెళ్లదు."
+    },
+    {
+      "id": "s5.3",
+      "scene": "Scene 5 — Swiggy కోత",
+      "text": "Swiggy కమిషన్ తీసుకుంటుంది — సుమారు 22%, అంటే ₹64."
+    },
+    {
+      "id": "s5.4",
+      "scene": "Scene 5 — Swiggy కోత",
+      "text": "ఆ కమిషన్‌పై 18% GST, ఇంకో ₹11."
+    },
+    {
+      "id": "s5.5",
+      "scene": "Scene 5 — Swiggy కోత",
+      "text": "ఆన్‌లైన్ పేమెంట్ ఫీజు 2%, GSTతో కలిపి ₹7."
+    },
+    {
+      "id": "s5.6",
+      "scene": "Scene 5 — Swiggy కోత",
+      "text": "హోటల్ చేతికి వచ్చేది ₹207."
+    },
+    {
+      "id": "s6.1",
+      "scene": "Scene 6 — ఒక ప్లేట్ ఖర్చు",
+      "text": "ఇప్పుడు హోటల్ ఖర్చు."
+    },
+    {
+      "id": "s6.2",
+      "scene": "Scene 6 — ఒక ప్లేట్ ఖర్చు",
+      "text": "200 గ్రాముల చికెన్, కిలో ₹280 — ₹56."
+    },
+    {
+      "id": "s6.3",
+      "scene": "Scene 6 — ఒక ప్లేట్ ఖర్చు",
+      "text": "160 గ్రాముల బాస్మతి, ₹16."
+    },
+    {
+      "id": "s6.4",
+      "scene": "Scene 6 — ఒక ప్లేట్ ఖర్చు",
+      "text": "నూనె, నెయ్యి, ఉల్లిపాయ, పెరుగు, మసాలా."
+    },
+    {
+      "id": "s6.5",
+      "scene": "Scene 6 — ఒక ప్లేట్ ఖర్చు",
+      "text": "మిర్చీ కా సాలన్, రైతా."
+    },
+    {
+      "id": "s6.6",
+      "scene": "Scene 6 — ఒక ప్లేట్ ఖర్చు",
+      "text": "గ్యాస్, కొంచెం వృథా."
+    },
+    {
+      "id": "s6.7",
+      "scene": "Scene 6 — ఒక ప్లేట్ ఖర్చు",
+      "text": "ఒక ప్లేట్‌కి సుమారు ₹114."
+    },
+    {
+      "id": "s7.1",
+      "scene": "Scene 7 — అద్దె, జీతాలు, పార్సెల్",
+      "text": "బాక్స్, కప్పులు, కవర్ — పార్సెల్‌కి ₹14."
+    },
+    {
+      "id": "s7.2",
+      "scene": "Scene 7 — అద్దె, జీతాలు, పార్సెల్",
+      "text": "ఇంకా అద్దె, వంటవాళ్ల జీతాలు, కరెంట్, యజమాని సొంత జీతం."
+    },
+    {
+      "id": "s7.3",
+      "scene": "Scene 7 — అద్దె, జీతాలు, పార్సెల్",
+      "text": "నెలకి సుమారు నాలుగు లక్షలు."
+    },
+    {
+      "id": "s7.4",
+      "scene": "Scene 7 — అద్దె, జీతాలు, పార్సెల్",
+      "text": "రోజుకి 250 ప్లేట్లకి పంచితే, ప్లేట్‌కి ₹55."
+    },
+    {
+      "id": "s7.5",
+      "scene": "Scene 7 — అద్దె, జీతాలు, పార్సెల్",
+      "text": "అన్నీ పోగా, ఈ ఆర్డర్‌పై యజమానికి మిగిలే నెట్ లాభం — ₹24."
+    },
+    {
+      "id": "s8.1",
+      "scene": "Scene 8 — ₹351 ఎక్కడికి వెళ్లింది",
+      "text": "మొత్తం ₹351 ఎక్కడికి వెళ్లిందో చూద్దాం."
+    },
+    {
+      "id": "s8.2",
+      "scene": "Scene 8 — ₹351 ఎక్కడికి వెళ్లింది",
+      "text": "అత్యధికం వంటకే — ₹114."
+    },
+    {
+      "id": "s8.3",
+      "scene": "Scene 8 — ₹351 ఎక్కడికి వెళ్లింది",
+      "text": "Swiggyకి సుమారు ₹113."
+    },
+    {
+      "id": "s8.4",
+      "scene": "Scene 8 — ₹351 ఎక్కడికి వెళ్లింది",
+      "text": "అందులో ₹50 రైడర్‌కి, మిగతా ₹63 Swiggyకి."
+    },
+    {
+      "id": "s8.5",
+      "scene": "Scene 8 — ₹351 ఎక్కడికి వెళ్లింది",
+      "text": "ప్రభుత్వానికి అన్ని GSTలు కలిపి ₹31."
+    },
+    {
+      "id": "s8.6",
+      "scene": "Scene 8 — ₹351 ఎక్కడికి వెళ్లింది",
+      "text": "యజమానికి — ₹24."
+    },
+    {
+      "id": "s8.7",
+      "scene": "Scene 8 — ₹351 ఎక్కడికి వెళ్లింది",
+      "text": "రైడర్ కంటే తక్కువ."
+    },
+    {
+      "id": "s8.8",
+      "scene": "Scene 8 — ₹351 ఎక్కడికి వెళ్లింది",
+      "text": "ప్రభుత్వం కంటే తక్కువ."
+    },
+    {
+      "id": "s9.1",
+      "scene": "Scene 9 — Swiggy బాగా సంపాదిస్తుందా?",
+      "text": "అయితే Swiggy బాగా సంపాదిస్తుందా?"
+    },
+    {
+      "id": "s9.2",
+      "scene": "Scene 9 — Swiggy బాగా సంపాదిస్తుందా?",
+      "text": "ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి."
+    },
+    {
+      "id": "s9.3",
+      "scene": "Scene 9 — Swiggy బాగా సంపాదిస్తుందా?",
+      "text": "Swiggy సొంత లెక్కల ప్రకారం, ఫుడ్ డెలివరీలో లాభం ఆర్డర్ విలువలో 3.4% మాత్రమే."
+    },
+    {
+      "id": "s9.4",
+      "scene": "Scene 9 — Swiggy బాగా సంపాదిస్తుందా?",
+      "text": "అంటే మన ఆర్డర్‌పై సుమారు ₹12."
+    },
+    {
+      "id": "s9.5",
+      "scene": "Scene 9 — Swiggy బాగా సంపాదిస్తుందా?",
+      "text": "ఎవరూ దోచుకోవడం లేదు — మీ ₹351 అందరికీ ముక్కలైపోతుంది."
+    },
+    {
+      "id": "s10.1",
+      "scene": "Scene 10 — కమిషన్ ఒక్కటే మారితే",
+      "text": "అసలు ఆట కమిషన్‌లో ఉంది."
+    },
+    {
+      "id": "s10.2",
+      "scene": "Scene 10 — కమిషన్ ఒక్కటే మారితే",
+      "text": "కమిషన్ 18% అయితే యజమానికి ₹37."
+    },
+    {
+      "id": "s10.3",
+      "scene": "Scene 10 — కమిషన్ ఒక్కటే మారితే",
+      "text": "25% అయితే ₹13 మాత్రమే."
+    },
+    {
+      "id": "s10.4",
+      "scene": "Scene 10 — కమిషన్ ఒక్కటే మారితే",
+      "text": "కొన్ని శాతాలు, మిగులు సగానికి పైగా మారిపోతుంది."
+    },
+    {
+      "id": "s11.1",
+      "scene": "Scene 11 — హోటల్‌లో తింటే",
+      "text": "ఇప్పుడు అదే బిర్యానీ, హోటల్‌లోనే తింటే?"
+    },
+    {
+      "id": "s11.2",
+      "scene": "Scene 11 — హోటల్‌లో తింటే",
+      "text": "ధర ₹260, కమిషన్ లేదు, పార్సెల్ లేదు."
+    },
+    {
+      "id": "s11.3",
+      "scene": "Scene 11 — హోటల్‌లో తింటే",
+      "text": "యజమానికి మిగిలేది సుమారు ₹90."
+    },
+    {
+      "id": "s11.4",
+      "scene": "Scene 11 — హోటల్‌లో తింటే",
+      "text": "Swiggy ఆర్డర్ కంటే దాదాపు నాలుగు రెట్లు."
+    },
+    {
+      "id": "s12.1",
+      "scene": "Scene 12 — ₹40 కూపన్",
+      "text": "ఇప్పుడు మొదట్లో చెప్పిన కూపన్."
+    },
+    {
+      "id": "s12.2",
+      "scene": "Scene 12 — ₹40 కూపన్",
+      "text": "\"₹40 తగ్గింపు\" — ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది."
+    },
+    {
+      "id": "s12.3",
+      "scene": "Scene 12 — ₹40 కూపన్",
+      "text": "₹40 తగ్గితే, కమిషన్ కొంచెం తగ్గుతుంది, కానీ ఖర్చులు అలాగే ఉంటాయి."
+    },
+    {
+      "id": "s12.4",
+      "scene": "Scene 12 — ₹40 కూపన్",
+      "text": "యజమానికి ₹24 కాదు — ₹5 నష్టం."
+    },
+    {
+      "id": "s12.5",
+      "scene": "Scene 12 — ₹40 కూపన్",
+      "text": "అందుకే యాప్‌లో ధరలు ముందే పెరిగి ఉంటాయి."
+    },
+    {
+      "id": "s13.1",
+      "scene": "Scene 13 — నెల లెక్క",
+      "text": "మొత్తం హోటల్ చూద్దాం."
+    },
+    {
+      "id": "s13.2",
+      "scene": "Scene 13 — నెల లెక్క",
+      "text": "రోజుకి 250 ప్లేట్లు — 150 యాప్‌లో, 100 హోటల్‌లో."
+    },
+    {
+      "id": "s13.3",
+      "scene": "Scene 13 — నెల లెక్క",
+      "text": "రోజుకి 131 ప్లేట్లు దాటితేనే లాభం."
+    },
+    {
+      "id": "s13.4",
+      "scene": "Scene 13 — నెల లెక్క",
+      "text": "నెలకి సుమారు ₹3.8 లక్షలు, అది కూడా అంచనా."
+    },
+    {
+      "id": "s13.5",
+      "scene": "Scene 13 — నెల లెక్క",
+      "text": "కానీ ఆర్డర్లలో అరవై శాతం యాప్ నుంచి వచ్చినా, లాభంలో యాప్ వాటా ఇరవై ఎనిమిది శాతమే."
+    },
+    {
+      "id": "s14.1",
+      "scene": "Scene 14 — మీ బిల్లు, ఒక ప్రశ్న",
+      "text": "కాబట్టి ₹351 బిర్యానీలో యజమానికి మిగిలేది సుమారు ₹24."
+    },
+    {
+      "id": "s14.2",
+      "scene": "Scene 14 — మీ బిల్లు, ఒక ప్రశ్న",
+      "text": "అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి."
+    },
+    {
+      "id": "s14.3",
+      "scene": "Scene 14 — మీ బిల్లు, ఒక ప్రశ్న",
+      "text": "ఇవి మా అంచనాలు."
+    },
+    {
+      "id": "s14.4",
+      "scene": "Scene 14 — మీ బిల్లు, ఒక ప్రశ్న",
+      "text": "పూర్తి లెక్కలు, సోర్సెస్ డిస్క్రిప్షన్‌లో ఉన్నాయి."
+    },
+    {
+      "id": "s14.5",
+      "scene": "Scene 14 — మీ బిల్లు, ఒక ప్రశ్న",
+      "text": "మీరు చివరిగా ఆర్డర్ చేసిన బిర్యానీ బిల్లు ఎంత?"
+    },
+    {
+      "id": "s14.6",
+      "scene": "Scene 14 — మీ బిల్లు, ఒక ప్రశ్న",
+      "text": "ఫీజులే ఎంత పడ్డాయి?"
+    },
+    {
+      "id": "s14.7",
+      "scene": "Scene 14 — మీ బిల్లు, ఒక ప్రశ్న",
+      "text": "కామెంట్‌లో చెప్పండి."
+    },
+    {
+      "id": "s14.8",
+      "scene": "Scene 14 — మీ బిల్లు, ఒక ప్రశ్న",
+      "text": "వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్."
+    },
+    {
+      "id": "s14.9",
+      "scene": "Scene 14 — మీ బిల్లు, ఒక ప్రశ్న",
+      "text": "కలుద్దాం."
+    }
+  ],
+  "flagged": [
+    {
+      "id": "s1.4",
+      "scene": "Scene 1 — మీ బిల్లు",
+      "original": "యజమానికి చివరికి మిగిలేది ఎంత — ఒక నంబర్ మనసులో అనుకోండి.",
+      "votes": 2,
+      "problems": "The phrase 'ఒక నంబర్ మనసులో అనుకోండి' sounds translated and unnatural in spoken Telugu.; The phrase 'ఒక నంబర్ మనసులో అనుకోండి' sounds translated and awkward for a spoken Telugu explainer. It is better to say it naturally as 'ఒక నంబర్ అనుకోండి' or 'ఒక అమౌంట్ అనుకోండి'.",
+      "rewrite": "ఒక నంబర్ మనసులో అనుకోండి."
+    },
+    {
+      "id": "s2.4",
+      "scene": "Scene 2 — ప్రతి సెకనుకి మూడు",
+      "original": "వరుసగా పదో సంవత్సరం నంబర్ వన్.",
+      "votes": 2,
+      "problems": "The phrase 'వరుసగా పదో సంవత్సరం నంబర్ వన్' is too bookish and reads like a written headline rather than spoken narration.; The phrase 'వరుసగా పదో సంవత్సరం నంబర్ వన్' sounds clipped and unnatural. It should flow better as 'వరుసగా పదో ఏడాదీ నంబర్ వన్' or similar.",
+      "rewrite": "వరుసగా పదో ఏడాదీ నంబర్ వన్."
+    },
+    {
+      "id": "s3.1",
+      "scene": "Scene 3 — యాప్ ధర vs హోటల్ ధర",
+      "original": "మొదటి ట్రిక్ మెనూలోనే ఉంది.",
+      "votes": 2,
+      "problems": "The phrase 'మొదటి ట్రిక్ మెనూలోనే ఉంది' sounds like a direct translation from English and is too abrupt for a voice-over.; The phrase 'మొదటి ట్రిక్ మెనూలోనే ఉంది' sounds like a direct English translation. A more natural Telugu phrasing for a video explainer is 'మొదటి ట్రిక్ మెనూలోనే దాగి ఉంది' or simply 'మొదటి ట్రిక్ ఇదే'.",
+      "rewrite": "మొదటి ట్రిక్ ఆ మెనూలోనే ఉంది."
+    },
+    {
+      "id": "s4.3",
+      "scene": "Scene 4 — మీ బిల్లు",
+      "original": "దానిపై GST 5%, ₹14.",
+      "votes": 2,
+      "problems": "The line 'దానిపై GST 5%, ₹14' is clipped and incomplete, making it hard to follow as a spoken sentence.; The line 'దానిపై GST 5%, ₹14' is clipped and incomplete. It needs a verb or connector to sound natural, like 'దానిపై GST 5%, అంటే ₹14.'",
+      "rewrite": "దానిపై GST 5%, అంటే ₹14."
+    },
+    {
+      "id": "s4.5",
+      "scene": "Scene 4 — మీ బిల్లు",
+      "original": "2023లో ఇది కేవలం ₹2 మాత్రమే.",
+      "votes": 2,
+      "problems": "The line '2023లో ఇది కేవలం ₹2 మాత్రమే' is missing the subject, making it sound incomplete and clipped.; The line '2023లో ఇది కేవలం ₹2 మాత్రమే' is missing the subject 'ప్లాట్‌ఫామ్ ఫీజు'. It sounds incomplete.",
+      "rewrite": "2023లో ఇది కేవలం ₹2 మాత్రమే ఉండేది."
+    },
+    {
+      "id": "s5.1",
+      "scene": "Scene 5 — Swiggy కోత",
+      "original": "GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి.",
+      "votes": 2,
+      "problems": "The line 'GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి' is grammatically incomplete and lacks a verb connector, sounding clipped.; The phrase 'GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి' sounds like a list and is slightly awkward. Better as 'GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళుతాయి.'",
+      "rewrite": "GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి."
+    },
+    {
+      "id": "s9.2",
+      "scene": "Scene 9 — Swiggy బాగా సంపాదిస్తుందా?",
+      "original": "ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి.",
+      "votes": 2,
+      "problems": "The line 'ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి' sounds grammatically forced and unnatural in spoken Telugu.; The phrase 'ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి' sounds slightly bookish/translated. A more natural spoken style is 'ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి కదా.'",
+      "rewrite": "ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి."
+    },
+    {
+      "id": "s10.4",
+      "scene": "Scene 10 — కమిషన్ ఒక్కటే మారితే",
+      "original": "కొన్ని శాతాలు, మిగులు సగానికి పైగా మారిపోతుంది.",
+      "votes": 2,
+      "problems": "The line 'కొన్ని శాతాలు, మిగులు సగానికి పైగా మారిపోతుంది' is grammatically awkward and hard to say aloud.; The phrase 'కొన్ని శాతాలు, మిగులు సగానికి పైగా మారిపోతుంది' is awkward and unclear. It seems to mean that a few percentages change the surplus by more than half. It should be rephrased clearly.",
+      "rewrite": "కొన్ని శాతాలు మారితే, మిగులు సగానికి పైగా మారిపోతుంది."
+    },
+    {
+      "id": "s12.2",
+      "scene": "Scene 12 — ₹40 కూపన్",
+      "original": "\"₹40 తగ్గింపు\" — ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది.",
+      "votes": 2,
+      "problems": "The line '\"₹40 తగ్గింపు\" — ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది' is grammatically awkward because 'హోటలే భరిస్తుంది' is an unnatural phrasing.; The phrase 'ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది' sounds slightly translated. Better: 'ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది కదా.'",
+      "rewrite": "\"₹40 తగ్గింపు\" — ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది."
+    },
+    {
+      "id": "s13.3",
+      "scene": "Scene 13 — నెల లెక్క",
+      "original": "రోజుకి 131 ప్లేట్లు దాటితేనే లాభం.",
+      "votes": 2,
+      "problems": "The line 'రోజుకి 131 ప్లేట్లు దాటితేనే లాభం' is missing a verb, making it sound like a fragment.; The line 'రోజుకి 131 ప్లేట్లు దాటితేనే లాభం' is missing the subject 'రోజుకి 250 ప్లేట్లు వేస్తే'. It sounds like a fragment.",
+      "rewrite": "రోజుకి 131 ప్లేట్లు దాటితేనే లాభం వస్తుంది."
+    },
+    {
+      "id": "s13.4",
+      "scene": "Scene 13 — నెల లెక్క",
+      "original": "నెలకి సుమారు ₹3.8 లక్షలు, అది కూడా అంచనా.",
+      "votes": 2,
+      "problems": "The line 'నెలకి సుమారు ₹3.8 లక్షలు, అది కూడా అంచనా' is missing a verb, making it sound like a fragment.; The line 'నెలకి సుమారు ₹3.8 లక్షలు, అది కూడా అంచనా' is missing the subject/context. It should be 'నెలకి సుమారు ₹3.8 లక్షలు లాభం, అది కూడా అంచనా.'",
+      "rewrite": "నెలకి సుమారు ₹3.8 లక్షలు అవుతుంది, అది కూడా ఒక అంచనా మాత్రమే."
+    },
+    {
+      "id": "s14.2",
+      "scene": "Scene 14 — మీ బిల్లు, ఒక ప్రశ్న",
+      "original": "అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి.",
+      "votes": 2,
+      "problems": "The line 'అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి' is missing a verb, making it sound like a fragment.; The line 'అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి' is a fragment. It needs to be a complete sentence like 'అత్యధికం వంటకే పోతుంది, తర్వాత Swiggyకి, రైడర్‌కి.'",
+      "rewrite": "అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి వెళ్తుంది."
+    },
+    {
+      "id": "s14.8",
+      "scene": "Scene 14 — మీ బిల్లు, ఒక ప్రశ్న",
+      "original": "వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్.",
+      "votes": 2,
+      "problems": "The line 'వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్' is missing a verb, making it sound like a fragment.; The line 'వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్' is incomplete. It should end with a verb or be a full sentence like 'వచ్చే వీడియోలో తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్ అనేది చూద్దాం.'",
+      "rewrite": "వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్ అనేది చూద్దాం."
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "reply": "[]",
+      "flagged": []
+    },
+    {
+      "run": 2,
+      "reply": "[{\"id\": \"s1.4\", \"problem\": \"The phrase 'ఒక నంబర్ మనసులో అనుకోండి' sounds translated and unnatural in spoken Telugu.\", \"rewrite\": \"ఒక నంబర్ మనసులో అనుకోండి.\"}, {\"id\": \"s2.1\", \"problem\": \"The phrase 'ముందు ఒక విషయం' is a clipped, incomplete transition that sounds awkward as a standalone voice-over line.\", \"rewrite\": \"ముందు ఒక విషయం చెప్పాలి.\"}, {\"id\": \"s2.4\", \"problem\": \"The phrase 'వరుసగా పదో సంవత్సరం నంబర్ వన్' is too bookish and reads like a written headline rather than spoken narration.\", \"rewrite\": \"వరుసగా పదో ఏడాదీ నంబర్ వన్.\"}, {\"id\": \"s2.5\", \"problem\": \"The phrase 'అందులో ప్రతి వందలో పద్దెనిమిది హైదరాబాద్ నుంచే' is grammatically clunky and hard to say aloud naturally.\", \"rewrite\": \"అందులో ప్రతి వంద ఆర్డర్లలో పద్దెనిమిది హైదరాబాద్ నుంచే.\"}, {\"id\": \"s3.1\", \"problem\": \"The phrase 'మొదటి ట్రిక్ మెనూలోనే ఉంది' sounds like a direct translation from English and is too abrupt for a voice-over.\", \"rewrite\": \"మొదటి ట్రిక్ ఆ మెనూలోనే ఉంది.\"}, {\"id\": \"s3.4\", \"problem\": \"The phrase '2024లో ఒక సర్వే ప్రకారం, పది హోటళ్లలో ఎనిమిది యాప్‌లో ధర పెంచుతాయి' is too long and reads like a written sentence.\", \"rewrite\": \"2024లో ఒక సర్వే ప్రకారం, పది హోటళ్లలో ఎనిమిది యాప్‌లో ధర పెంచుతాయి.\"}, {\"id\": \"s4.3\", \"problem\": \"The line 'దానిపై GST 5%, ₹14' is clipped and incomplete, making it hard to follow as a spoken sentence.\", \"rewrite\": \"దానిపై GST 5%, అంటే ₹14.\"}, {\"id\": \"s4.5\", \"problem\": \"The line '2023లో ఇది కేవలం ₹2 మాత్రమే' is missing the subject, making it sound incomplete and clipped.\", \"rewrite\": \"2023లో ఇది కేవలం ₹2 మాత్రమే ఉండేది.\"}, {\"id\": \"s5.1\", \"problem\": \"The line 'GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి' is grammatically incomplete and lacks a verb connector, sounding clipped.\", \"rewrite\": \"GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి.\"}, {\"id\": \"s5.4\", \"problem\": \"The line 'ఆ కమిషన్‌పై 18% GST, ఇంకో ₹11' is missing a verb, making it sound like a fragment.\", \"rewrite\": \"ఆ కమిషన్‌పై 18% GST, ఇంకో ₹11 పడుతుంది.\"}, {\"id\": \"s5.5\", \"problem\": \"The line 'ఆన్‌లైన్ పేమెంట్ ఫీజు 2%, GSTతో కలిపి ₹7' is missing a verb, making it sound like a fragment.\", \"rewrite\": \"ఆన్‌లైన్ పేమెంట్ ఫీజు 2%, GSTతో కలిపి ₹7 అవుతుంది.\"}, {\"id\": \"s6.2\", \"problem\": \"The line '200 గ్రాముల చికెన్, కిలో ₹280 — ₹56' is missing a verb and sounds like a math equation read aloud.\", \"rewrite\": \"200 గ్రాముల చికెన్, కిలో ₹280 — అంటే ₹56.\"}, {\"id\": \"s6.7\", \"problem\": \"The line 'ఒక ప్లేట్‌కి సుమారు ₹114' is missing a verb, making it sound like a fragment.\", \"rewrite\": \"ఒక ప్లేట్‌కి ఖర్చు సుమారు ₹114 అవుతుంది.\"}, {\"id\": \"s7.2\", \"problem\": \"The line 'ఇంకా అద్దె, వంటవాళ్ల జీతాలు, కరెంట్, యజమాని సొంత జీతం' is a list without a verb, sounding like a fragment.\", \"rewrite\": \"ఇంకా అద్దె, వంటవాళ్ల జీతాలు, కరెంట్, యజమాని సొంత జీతం కూడా ఉంటాయి.\"}, {\"id\": \"s7.4\", \"problem\": \"The line 'రోజుకి 250 ప్లేట్లకి పంచితే, ప్లేట్‌కి ₹55' is missing a verb, making it sound like a fragment.\", \"rewrite\": \"రోజుకి 250 ప్లేట్లకి పంచితే, ప్లేట్‌కి ₹55 పడుతుంది.\"}, {\"id\": \"s7.5\", \"problem\": \"The line 'అన్నీ పోగా, ఈ ఆర్డర్‌పై యజమానికి మిగిలే నెట్ లాభం — ₹24' is missing a verb, making it sound like a fragment.\", \"rewrite\": \"అన్నీ పోగా, ఈ ఆర్డర్‌పై యజమానికి మిగిలే నెట్ లాభం — ₹24 మాత్రమే.\"}, {\"id\": \"s8.3\", \"problem\": \"The line 'Swiggyకి సుమారు ₹113' is missing a verb, making it sound like a fragment.\", \"rewrite\": \"Swiggyకి సుమారు ₹113 వెళ్తుంది.\"}, {\"id\": \"s8.4\", \"problem\": \"The line 'అందులో ₹50 రైడర్‌కి, మిగతా ₹63 Swiggyకి' is missing a verb, making it sound like a fragment.\", \"rewrite\": \"అందులో ₹50 రైడర్‌కి, మిగతా ₹63 Swiggyకి వెళ్తాయి.\"}, {\"id\": \"s8.5\", \"problem\": \"The line 'ప్రభుత్వానికి అన్ని GSTలు కలిపి ₹31' is missing a verb, making it sound like a fragment.\", \"rewrite\": \"ప్రభుత్వానికి అన్ని GSTలు కలిపి ₹31 వెళ్తాయి.\"}, {\"id\": \"s9.2\", \"problem\": \"The line 'ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి' sounds grammatically forced and unnatural in spoken Telugu.\", \"rewrite\": \"ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి.\"}, {\"id\": \"s9.3\", \"problem\": \"The line 'Swiggy సొంత లెక్కల ప్రకారం, ఫుడ్ డెలివరీలో లాభం ఆర్డర్ విలువలో 3.4% మాత్రమే' is too bookish and reads like a written report.\", \"rewrite\": \"Swiggy సొంత లెక్కల ప్రకారం, ఫుడ్ డెలివరీలో లాభం ఆర్డర్ విలువలో 3.4% మాత్రమే.\"}, {\"id\": \"s10.4\", \"problem\": \"The line 'కొన్ని శాతాలు, మిగులు సగానికి పైగా మారిపోతుంది' is grammatically awkward and hard to say aloud.\", \"rewrite\": \"కొన్ని శాతాలు మారితే, మిగులు సగానికి పైగా మారిపోతుంది.\"}, {\"id\": \"s11.2\", \"problem\": \"The line 'ధర ₹260, కమిషన్ లేదు, పార్సెల్ లేదు' is a list without a verb, sounding like a fragment.\", \"rewrite\": \"ధర ₹260, కమిషన్ లేదు, పార్సెల్ లేదు.\"}, {\"id\": \"s12.2\", \"problem\": \"The line '\\\"₹40 తగ్గింపు\\\" — ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది' is grammatically awkward because 'హోటలే భరిస్తుంది' is an unnatural phrasing.\", \"rewrite\": \"\\\"₹40 తగ్గింపు\\\" — ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది.\"}, {\"id\": \"s12.4\", \"problem\": \"The line 'యజమానికి ₹24 కాదు — ₹5 నష్టం' is missing a verb and sounds like a fragment.\", \"rewrite\": \"యజమానికి ₹24 కాదు — ₹5 నష్టం వస్తుంది.\"}, {\"id\": \"s13.3\", \"problem\": \"The line 'రోజుకి 131 ప్లేట్లు దాటితేనే లాభం' is missing a verb, making it sound like a fragment.\", \"rewrite\": \"రోజుకి 131 ప్లేట్లు దాటితేనే లాభం వస్తుంది.\"}, {\"id\": \"s13.4\", \"problem\": \"The line 'నెలకి సుమారు ₹3.8 లక్షలు, అది కూడా అంచనా' is missing a verb, making it sound like a fragment.\", \"rewrite\": \"నెలకి సుమారు ₹3.8 లక్షలు అవుతుంది, అది కూడా ఒక అంచనా మాత్రమే.\"}, {\"id\": \"s13.5\", \"problem\": \"The line 'కానీ ఆర్డర్లలో అరవై శాతం యాప్ నుంచి వచ్చినా, లాభంలో యాప్ వాటా ఇరవై ఎనిమిది శాతమే' is too long and bookish for a voice-over.\", \"rewrite\": \"కానీ ఆర్డర్లలో అరవై శాతం యాప్ నుంచి వచ్చినా, లాభంలో యాప్ వాటా ఇరవై ఎనిమిది శాతమే.\"}, {\"id\": \"s14.1\", \"problem\": \"The line 'కాబట్టి ₹351 బిర్యానీలో యజమానికి మిగిలేది సుమారు ₹24' is missing a verb, making it sound like a fragment.\", \"rewrite\": \"కాబట్టి ₹351 బిర్యానీలో యజమానికి మిగిలేది సుమారు ₹24 మాత్రమే.\"}, {\"id\": \"s14.2\", \"problem\": \"The line 'అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి' is missing a verb, making it sound like a fragment.\", \"rewrite\": \"అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి వెళ్తుంది.\"}, {\"id\": \"s14.3\", \"problem\": \"The line 'ఇవి మా అంచనాలు' is grammatically incomplete and sounds like a fragment.\", \"rewrite\": \"ఇవి మా అంచనాలు మాత్రమే.\"}, {\"id\": \"s14.8\", \"problem\": \"The line 'వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్' is missing a verb, making it sound like a fragment.\", \"rewrite\": \"వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్ అనేది చూద్దాం.\"}]",
+      "flagged": [
+        {
+          "id": "s1.4",
+          "problem": "The phrase 'ఒక నంబర్ మనసులో అనుకోండి' sounds translated and unnatural in spoken Telugu.",
+          "rewrite": "ఒక నంబర్ మనసులో అనుకోండి."
+        },
+        {
+          "id": "s2.1",
+          "problem": "The phrase 'ముందు ఒక విషయం' is a clipped, incomplete transition that sounds awkward as a standalone voice-over line.",
+          "rewrite": "ముందు ఒక విషయం చెప్పాలి."
+        },
+        {
+          "id": "s2.4",
+          "problem": "The phrase 'వరుసగా పదో సంవత్సరం నంబర్ వన్' is too bookish and reads like a written headline rather than spoken narration.",
+          "rewrite": "వరుసగా పదో ఏడాదీ నంబర్ వన్."
+        },
+        {
+          "id": "s2.5",
+          "problem": "The phrase 'అందులో ప్రతి వందలో పద్దెనిమిది హైదరాబాద్ నుంచే' is grammatically clunky and hard to say aloud naturally.",
+          "rewrite": "అందులో ప్రతి వంద ఆర్డర్లలో పద్దెనిమిది హైదరాబాద్ నుంచే."
+        },
+        {
+          "id": "s3.1",
+          "problem": "The phrase 'మొదటి ట్రిక్ మెనూలోనే ఉంది' sounds like a direct translation from English and is too abrupt for a voice-over.",
+          "rewrite": "మొదటి ట్రిక్ ఆ మెనూలోనే ఉంది."
+        },
+        {
+          "id": "s3.4",
+          "problem": "The phrase '2024లో ఒక సర్వే ప్రకారం, పది హోటళ్లలో ఎనిమిది యాప్‌లో ధర పెంచుతాయి' is too long and reads like a written sentence.",
+          "rewrite": "2024లో ఒక సర్వే ప్రకారం, పది హోటళ్లలో ఎనిమిది యాప్‌లో ధర పెంచుతాయి."
+        },
+        {
+          "id": "s4.3",
+          "problem": "The line 'దానిపై GST 5%, ₹14' is clipped and incomplete, making it hard to follow as a spoken sentence.",
+          "rewrite": "దానిపై GST 5%, అంటే ₹14."
+        },
+        {
+          "id": "s4.5",
+          "problem": "The line '2023లో ఇది కేవలం ₹2 మాత్రమే' is missing the subject, making it sound incomplete and clipped.",
+          "rewrite": "2023లో ఇది కేవలం ₹2 మాత్రమే ఉండేది."
+        },
+        {
+          "id": "s5.1",
+          "problem": "The line 'GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి' is grammatically incomplete and lacks a verb connector, sounding clipped.",
+          "rewrite": "GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి."
+        },
+        {
+          "id": "s5.4",
+          "problem": "The line 'ఆ కమిషన్‌పై 18% GST, ఇంకో ₹11' is missing a verb, making it sound like a fragment.",
+          "rewrite": "ఆ కమిషన్‌పై 18% GST, ఇంకో ₹11 పడుతుంది."
+        },
+        {
+          "id": "s5.5",
+          "problem": "The line 'ఆన్‌లైన్ పేమెంట్ ఫీజు 2%, GSTతో కలిపి ₹7' is missing a verb, making it sound like a fragment.",
+          "rewrite": "ఆన్‌లైన్ పేమెంట్ ఫీజు 2%, GSTతో కలిపి ₹7 అవుతుంది."
+        },
+        {
+          "id": "s6.2",
+          "problem": "The line '200 గ్రాముల చికెన్, కిలో ₹280 — ₹56' is missing a verb and sounds like a math equation read aloud.",
+          "rewrite": "200 గ్రాముల చికెన్, కిలో ₹280 — అంటే ₹56."
+        },
+        {
+          "id": "s6.7",
+          "problem": "The line 'ఒక ప్లేట్‌కి సుమారు ₹114' is missing a verb, making it sound like a fragment.",
+          "rewrite": "ఒక ప్లేట్‌కి ఖర్చు సుమారు ₹114 అవుతుంది."
+        },
+        {
+          "id": "s7.2",
+          "problem": "The line 'ఇంకా అద్దె, వంటవాళ్ల జీతాలు, కరెంట్, యజమాని సొంత జీతం' is a list without a verb, sounding like a fragment.",
+          "rewrite": "ఇంకా అద్దె, వంటవాళ్ల జీతాలు, కరెంట్, యజమాని సొంత జీతం కూడా ఉంటాయి."
+        },
+        {
+          "id": "s7.4",
+          "problem": "The line 'రోజుకి 250 ప్లేట్లకి పంచితే, ప్లేట్‌కి ₹55' is missing a verb, making it sound like a fragment.",
+          "rewrite": "రోజుకి 250 ప్లేట్లకి పంచితే, ప్లేట్‌కి ₹55 పడుతుంది."
+        },
+        {
+          "id": "s7.5",
+          "problem": "The line 'అన్నీ పోగా, ఈ ఆర్డర్‌పై యజమానికి మిగిలే నెట్ లాభం — ₹24' is missing a verb, making it sound like a fragment.",
+          "rewrite": "అన్నీ పోగా, ఈ ఆర్డర్‌పై యజమానికి మిగిలే నెట్ లాభం — ₹24 మాత్రమే."
+        },
+        {
+          "id": "s8.3",
+          "problem": "The line 'Swiggyకి సుమారు ₹113' is missing a verb, making it sound like a fragment.",
+          "rewrite": "Swiggyకి సుమారు ₹113 వెళ్తుంది."
+        },
+        {
+          "id": "s8.4",
+          "problem": "The line 'అందులో ₹50 రైడర్‌కి, మిగతా ₹63 Swiggyకి' is missing a verb, making it sound like a fragment.",
+          "rewrite": "అందులో ₹50 రైడర్‌కి, మిగతా ₹63 Swiggyకి వెళ్తాయి."
+        },
+        {
+          "id": "s8.5",
+          "problem": "The line 'ప్రభుత్వానికి అన్ని GSTలు కలిపి ₹31' is missing a verb, making it sound like a fragment.",
+          "rewrite": "ప్రభుత్వానికి అన్ని GSTలు కలిపి ₹31 వెళ్తాయి."
+        },
+        {
+          "id": "s9.2",
+          "problem": "The line 'ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి' sounds grammatically forced and unnatural in spoken Telugu.",
+          "rewrite": "ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి."
+        },
+        {
+          "id": "s9.3",
+          "problem": "The line 'Swiggy సొంత లెక్కల ప్రకారం, ఫుడ్ డెలివరీలో లాభం ఆర్డర్ విలువలో 3.4% మాత్రమే' is too bookish and reads like a written report.",
+          "rewrite": "Swiggy సొంత లెక్కల ప్రకారం, ఫుడ్ డెలివరీలో లాభం ఆర్డర్ విలువలో 3.4% మాత్రమే."
+        },
+        {
+          "id": "s10.4",
+          "problem": "The line 'కొన్ని శాతాలు, మిగులు సగానికి పైగా మారిపోతుంది' is grammatically awkward and hard to say aloud.",
+          "rewrite": "కొన్ని శాతాలు మారితే, మిగులు సగానికి పైగా మారిపోతుంది."
+        },
+        {
+          "id": "s11.2",
+          "problem": "The line 'ధర ₹260, కమిషన్ లేదు, పార్సెల్ లేదు' is a list without a verb, sounding like a fragment.",
+          "rewrite": "ధర ₹260, కమిషన్ లేదు, పార్సెల్ లేదు."
+        },
+        {
+          "id": "s12.2",
+          "problem": "The line '\"₹40 తగ్గింపు\" — ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది' is grammatically awkward because 'హోటలే భరిస్తుంది' is an unnatural phrasing.",
+          "rewrite": "\"₹40 తగ్గింపు\" — ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది."
+        },
+        {
+          "id": "s12.4",
+          "problem": "The line 'యజమానికి ₹24 కాదు — ₹5 నష్టం' is missing a verb and sounds like a fragment.",
+          "rewrite": "యజమానికి ₹24 కాదు — ₹5 నష్టం వస్తుంది."
+        },
+        {
+          "id": "s13.3",
+          "problem": "The line 'రోజుకి 131 ప్లేట్లు దాటితేనే లాభం' is missing a verb, making it sound like a fragment.",
+          "rewrite": "రోజుకి 131 ప్లేట్లు దాటితేనే లాభం వస్తుంది."
+        },
+        {
+          "id": "s13.4",
+          "problem": "The line 'నెలకి సుమారు ₹3.8 లక్షలు, అది కూడా అంచనా' is missing a verb, making it sound like a fragment.",
+          "rewrite": "నెలకి సుమారు ₹3.8 లక్షలు అవుతుంది, అది కూడా ఒక అంచనా మాత్రమే."
+        },
+        {
+          "id": "s13.5",
+          "problem": "The line 'కానీ ఆర్డర్లలో అరవై శాతం యాప్ నుంచి వచ్చినా, లాభంలో యాప్ వాటా ఇరవై ఎనిమిది శాతమే' is too long and bookish for a voice-over.",
+          "rewrite": "కానీ ఆర్డర్లలో అరవై శాతం యాప్ నుంచి వచ్చినా, లాభంలో యాప్ వాటా ఇరవై ఎనిమిది శాతమే."
+        },
+        {
+          "id": "s14.1",
+          "problem": "The line 'కాబట్టి ₹351 బిర్యానీలో యజమానికి మిగిలేది సుమారు ₹24' is missing a verb, making it sound like a fragment.",
+          "rewrite": "కాబట్టి ₹351 బిర్యానీలో యజమానికి మిగిలేది సుమారు ₹24 మాత్రమే."
+        },
+        {
+          "id": "s14.2",
+          "problem": "The line 'అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి' is missing a verb, making it sound like a fragment.",
+          "rewrite": "అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి వెళ్తుంది."
+        },
+        {
+          "id": "s14.3",
+          "problem": "The line 'ఇవి మా అంచనాలు' is grammatically incomplete and sounds like a fragment.",
+          "rewrite": "ఇవి మా అంచనాలు మాత్రమే."
+        },
+        {
+          "id": "s14.8",
+          "problem": "The line 'వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్' is missing a verb, making it sound like a fragment.",
+          "rewrite": "వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్ అనేది చూద్దాం."
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "reply": "[\n  {\n    \"id\": \"s1.4\",\n    \"problem\": \"The phrase 'ఒక నంబర్ మనసులో అనుకోండి' sounds translated and awkward for a spoken Telugu explainer. It is better to say it naturally as 'ఒక నంబర్ అనుకోండి' or 'ఒక అమౌంట్ అనుకోండి'.\",\n    \"rewrite\": \"యజమానికి చివరికి మిగిలేది ఎంత — ఒక అమౌంట్ అనుకోండి.\"\n  },\n  {\n    \"id\": \"s2.4\",\n    \"problem\": \"The phrase 'వరుసగా పదో సంవత్సరం నంబర్ వన్' sounds clipped and unnatural. It should flow better as 'వరుసగా పదో ఏడాదీ నంబర్ వన్' or similar.\",\n    \"rewrite\": \"వరుసగా పదో ఏడాదీ నంబర్ వన్.\"\n  },\n  {\n    \"id\": \"s2.6\",\n    \"problem\": \"The phrase 'ఈ లెక్కని ఎలా తలకిందులు చేస్తుందో చూద్దాం' uses a slightly bookish/translated structure. A more natural spoken Telugu would be 'ఈ లెక్క ఎలా తలకిందులు అవుతుందో చూద్దాం'.\",\n    \"rewrite\": \"చివర్లో, ఒక ₹40 కూపన్ ఈ లెక్క ఎలా తలకిందులు అవుతుందో చూద్దాం.\"\n  },\n  {\n    \"id\": \"s3.1\",\n    \"problem\": \"The phrase 'మొదటి ట్రిక్ మెనూలోనే ఉంది' sounds like a direct English translation. A more natural Telugu phrasing for a video explainer is 'మొదటి ట్రిక్ మెనూలోనే దాగి ఉంది' or simply 'మొదటి ట్రిక్ ఇదే'.\",\n    \"rewrite\": \"మొదటి ట్రిక్ ఇదే.\"\n  },\n  {\n    \"id\": \"s4.3\",\n    \"problem\": \"The line 'దానిపై GST 5%, ₹14' is clipped and incomplete. It needs a verb or connector to sound natural, like 'దానిపై GST 5%, అంటే ₹14.'\",\n    \"rewrite\": \"దానిపై GST 5%, అంటే ₹14.\"\n  },\n  {\n    \"id\": \"s4.5\",\n    \"problem\": \"The line '2023లో ఇది కేవలం ₹2 మాత్రమే' is missing the subject 'ప్లాట్‌ఫామ్ ఫీజు'. It sounds incomplete.\",\n    \"rewrite\": \"2023లో ప్లాట్‌ఫామ్ ఫీజు కేవలం ₹2 మాత్రమే.\"\n  },\n  {\n    \"id\": \"s5.1\",\n    \"problem\": \"The phrase 'GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి' sounds like a list and is slightly awkward. Better as 'GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళుతాయి.'\",\n    \"rewrite\": \"GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళుతాయి.\"\n  },\n  {\n    \"id\": \"s8.7\",\n    \"problem\": \"The line 'రైడర్ కంటే తక్కువ' is a fragment. It should be a complete sentence like 'యజమానికి వచ్చేది రైడర్ కంటే తక్కువ.'\",\n    \"rewrite\": \"యజమానికి వచ్చేది రైడర్ కంటే తక్కువ.\"\n  },\n  {\n    \"id\": \"s8.8\",\n    \"problem\": \"The line 'ప్రభుత్వం కంటే తక్కువ' is also a fragment. It should be 'యజమానికి వచ్చేది ప్రభుత్వం కంటే తక్కువ.'\",\n    \"rewrite\": \"యజమానికి వచ్చేది ప్రభుత్వం కంటే తక్కువ.\"\n  },\n  {\n    \"id\": \"s9.2\",\n    \"problem\": \"The phrase 'ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి' sounds slightly bookish/translated. A more natural spoken style is 'ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి కదా.'\",\n    \"rewrite\": \"ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి కదా.\"\n  },\n  {\n    \"id\": \"s9.5\",\n    \"problem\": \"The phrase 'ఎవరూ దోచుకోవడం లేదు — మీ ₹351 అందరికీ ముక్కలైపోతుంది' sounds a bit dramatic and slightly translated. 'ముక్కలైపోతుంది' is okay, but 'విడిపోతుంది' or 'పంచుకోబడుతుంది' might be better. However, keeping the tone, it's acceptable. Let's flag 'దోచుకోవడం లేదు' as slightly bookish. Better: 'ఎవరూ దోచుకోవడం లేదు, మీ ₹351 అందరికీ పంచుకోబడుతుంది.'\",\n    \"rewrite\": \"ఎవరూ దోచుకోవడం లేదు, మీ ₹351 అందరికీ పంచుకోబడుతుంది.\"\n  },\n  {\n    \"id\": \"s10.4\",\n    \"problem\": \"The phrase 'కొన్ని శాతాలు, మిగులు సగానికి పైగా మారిపోతుంది' is awkward and unclear. It seems to mean that a few percentages change the surplus by more than half. It should be rephrased clearly.\",\n    \"rewrite\": \"కొన్ని శాతాలు మారితే, మిగులు సగానికి పైగా మారిపోతుంది.\"\n  },\n  {\n    \"id\": \"s11.4\",\n    \"problem\": \"The phrase 'దాదాపు నాలుగు రెట్లు' is slightly incomplete as it lacks the subject/object comparison structure. Better: 'Swiggy ఆర్డర్ కంటే దాదాపు నాలుగు రెట్లు ఎక్కువ.'\",\n    \"rewrite\": \"Swiggy ఆర్డర్ కంటే దాదాపు నాలుగు రెట్లు ఎక్కువ.\"\n  },\n  {\n    \"id\": \"s12.2\",\n    \"problem\": \"The phrase 'ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది' sounds slightly translated. Better: 'ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది కదా.'\",\n    \"rewrite\": \"ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది కదా.\"\n  },\n  {\n    \"id\": \"s13.3\",\n    \"problem\": \"The line 'రోజుకి 131 ప్లేట్లు దాటితేనే లాభం' is missing the subject 'రోజుకి 250 ప్లేట్లు వేస్తే'. It sounds like a fragment.\",\n    \"rewrite\": \"రోజుకి 250 ప్లేట్లు వేస్తే, 131 దాటితేనే లాభం.\"\n  },\n  {\n    \"id\": \"s13.4\",\n    \"problem\": \"The line 'నెలకి సుమారు ₹3.8 లక్షలు, అది కూడా అంచనా' is missing the subject/context. It should be 'నెలకి సుమారు ₹3.8 లక్షలు లాభం, అది కూడా అంచనా.'\",\n    \"rewrite\": \"నెలకి సుమారు ₹3.8 లక్షల లాభం, అది కూడా అంచనా.\"\n  },\n  {\n    \"id\": \"s14.2\",\n    \"problem\": \"The line 'అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి' is a fragment. It needs to be a complete sentence like 'అత్యధికం వంటకే పోతుంది, తర్వాత Swiggyకి, రైడర్‌కి.'\",\n    \"rewrite\": \"అత్యధికం వంటకే పోతుంది, తర్వాత Swiggyకి, రైడర్‌కి.\"\n  },\n  {\n    \"id\": \"s14.8\",\n    \"problem\": \"The line 'వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్' is incomplete. It should end with a verb or be a full sentence like 'వచ్చే వీడియోలో తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్ అనేది చూద్దాం.'\",\n    \"rewrite\": \"వచ్చే వీడియోలో తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్ అనేది చూద్దాం.\"\n  }\n]",
+      "flagged": [
+        {
+          "id": "s1.4",
+          "problem": "The phrase 'ఒక నంబర్ మనసులో అనుకోండి' sounds translated and awkward for a spoken Telugu explainer. It is better to say it naturally as 'ఒక నంబర్ అనుకోండి' or 'ఒక అమౌంట్ అనుకోండి'.",
+          "rewrite": "యజమానికి చివరికి మిగిలేది ఎంత — ఒక అమౌంట్ అనుకోండి."
+        },
+        {
+          "id": "s2.4",
+          "problem": "The phrase 'వరుసగా పదో సంవత్సరం నంబర్ వన్' sounds clipped and unnatural. It should flow better as 'వరుసగా పదో ఏడాదీ నంబర్ వన్' or similar.",
+          "rewrite": "వరుసగా పదో ఏడాదీ నంబర్ వన్."
+        },
+        {
+          "id": "s2.6",
+          "problem": "The phrase 'ఈ లెక్కని ఎలా తలకిందులు చేస్తుందో చూద్దాం' uses a slightly bookish/translated structure. A more natural spoken Telugu would be 'ఈ లెక్క ఎలా తలకిందులు అవుతుందో చూద్దాం'.",
+          "rewrite": "చివర్లో, ఒక ₹40 కూపన్ ఈ లెక్క ఎలా తలకిందులు అవుతుందో చూద్దాం."
+        },
+        {
+          "id": "s3.1",
+          "problem": "The phrase 'మొదటి ట్రిక్ మెనూలోనే ఉంది' sounds like a direct English translation. A more natural Telugu phrasing for a video explainer is 'మొదటి ట్రిక్ మెనూలోనే దాగి ఉంది' or simply 'మొదటి ట్రిక్ ఇదే'.",
+          "rewrite": "మొదటి ట్రిక్ ఇదే."
+        },
+        {
+          "id": "s4.3",
+          "problem": "The line 'దానిపై GST 5%, ₹14' is clipped and incomplete. It needs a verb or connector to sound natural, like 'దానిపై GST 5%, అంటే ₹14.'",
+          "rewrite": "దానిపై GST 5%, అంటే ₹14."
+        },
+        {
+          "id": "s4.5",
+          "problem": "The line '2023లో ఇది కేవలం ₹2 మాత్రమే' is missing the subject 'ప్లాట్‌ఫామ్ ఫీజు'. It sounds incomplete.",
+          "rewrite": "2023లో ప్లాట్‌ఫామ్ ఫీజు కేవలం ₹2 మాత్రమే."
+        },
+        {
+          "id": "s5.1",
+          "problem": "The phrase 'GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళ్తాయి' sounds like a list and is slightly awkward. Better as 'GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళుతాయి.'",
+          "rewrite": "GST, ఫీజులు Swiggyకి, ప్రభుత్వానికి వెళుతాయి."
+        },
+        {
+          "id": "s8.7",
+          "problem": "The line 'రైడర్ కంటే తక్కువ' is a fragment. It should be a complete sentence like 'యజమానికి వచ్చేది రైడర్ కంటే తక్కువ.'",
+          "rewrite": "యజమానికి వచ్చేది రైడర్ కంటే తక్కువ."
+        },
+        {
+          "id": "s8.8",
+          "problem": "The line 'ప్రభుత్వం కంటే తక్కువ' is also a fragment. It should be 'యజమానికి వచ్చేది ప్రభుత్వం కంటే తక్కువ.'",
+          "rewrite": "యజమానికి వచ్చేది ప్రభుత్వం కంటే తక్కువ."
+        },
+        {
+          "id": "s9.2",
+          "problem": "The phrase 'ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి' sounds slightly bookish/translated. A more natural spoken style is 'ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి కదా.'",
+          "rewrite": "ఆ ₹63తోనే యాప్, సపోర్ట్, ఆఫర్లు, ప్రకటనలు నడవాలి కదా."
+        },
+        {
+          "id": "s9.5",
+          "problem": "The phrase 'ఎవరూ దోచుకోవడం లేదు — మీ ₹351 అందరికీ ముక్కలైపోతుంది' sounds a bit dramatic and slightly translated. 'ముక్కలైపోతుంది' is okay, but 'విడిపోతుంది' or 'పంచుకోబడుతుంది' might be better. However, keeping the tone, it's acceptable. Let's flag 'దోచుకోవడం లేదు' as slightly bookish. Better: 'ఎవరూ దోచుకోవడం లేదు, మీ ₹351 అందరికీ పంచుకోబడుతుంది.'",
+          "rewrite": "ఎవరూ దోచుకోవడం లేదు, మీ ₹351 అందరికీ పంచుకోబడుతుంది."
+        },
+        {
+          "id": "s10.4",
+          "problem": "The phrase 'కొన్ని శాతాలు, మిగులు సగానికి పైగా మారిపోతుంది' is awkward and unclear. It seems to mean that a few percentages change the surplus by more than half. It should be rephrased clearly.",
+          "rewrite": "కొన్ని శాతాలు మారితే, మిగులు సగానికి పైగా మారిపోతుంది."
+        },
+        {
+          "id": "s11.4",
+          "problem": "The phrase 'దాదాపు నాలుగు రెట్లు' is slightly incomplete as it lacks the subject/object comparison structure. Better: 'Swiggy ఆర్డర్ కంటే దాదాపు నాలుగు రెట్లు ఎక్కువ.'",
+          "rewrite": "Swiggy ఆర్డర్ కంటే దాదాపు నాలుగు రెట్లు ఎక్కువ."
+        },
+        {
+          "id": "s12.2",
+          "problem": "The phrase 'ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది' sounds slightly translated. Better: 'ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది కదా.'",
+          "rewrite": "ఆ ఆఫర్ చాలాసార్లు హోటలే భరిస్తుంది కదా."
+        },
+        {
+          "id": "s13.3",
+          "problem": "The line 'రోజుకి 131 ప్లేట్లు దాటితేనే లాభం' is missing the subject 'రోజుకి 250 ప్లేట్లు వేస్తే'. It sounds like a fragment.",
+          "rewrite": "రోజుకి 250 ప్లేట్లు వేస్తే, 131 దాటితేనే లాభం."
+        },
+        {
+          "id": "s13.4",
+          "problem": "The line 'నెలకి సుమారు ₹3.8 లక్షలు, అది కూడా అంచనా' is missing the subject/context. It should be 'నెలకి సుమారు ₹3.8 లక్షలు లాభం, అది కూడా అంచనా.'",
+          "rewrite": "నెలకి సుమారు ₹3.8 లక్షల లాభం, అది కూడా అంచనా."
+        },
+        {
+          "id": "s14.2",
+          "problem": "The line 'అత్యధికం వంటకి, తర్వాత Swiggyకి, రైడర్‌కి' is a fragment. It needs to be a complete sentence like 'అత్యధికం వంటకే పోతుంది, తర్వాత Swiggyకి, రైడర్‌కి.'",
+          "rewrite": "అత్యధికం వంటకే పోతుంది, తర్వాత Swiggyకి, రైడర్‌కి."
+        },
+        {
+          "id": "s14.8",
+          "problem": "The line 'వచ్చే వీడియోలో — తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్' is incomplete. It should end with a verb or be a full sentence like 'వచ్చే వీడియోలో తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్ అనేది చూద్దాం.'",
+          "rewrite": "వచ్చే వీడియోలో తెలంగాణలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్ అనేది చూద్దాం."
+        }
+      ]
+    }
+  ]
+}

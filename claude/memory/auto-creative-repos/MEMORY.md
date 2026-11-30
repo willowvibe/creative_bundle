@@ -1,8 +1,12 @@
 - [Repos share bundle](repos-share-bundle.md) — five creative repos + Claude skills/memory/docs in the private creative_bundle repo at /mnt/data2/git_repos/creative_bundle
 - [Cheapag fallback](cheapag-fallback-claude-subagent.md) — on cheapag FAIL ask once (hook-enforced), owner picks Sonnet subagent; env-only FAIL → land + test in main tree
 - [Explainer playbook order](explainer-playbook-order.md) — build explainers stage by stage per video-editor/docs/EXPLAINER_PLAYBOOK.md; Flow stills, ElevenLabs voice
-- [DeveeKitchen slate (trend scan)](deveekitchen-slate-trend-scan.md) — slate from 2026-11-26 outlier scan; Andhra map Short done, Telangana next, account not set up
+- [DeveeKitchen slate (trend scan)](deveekitchen-slate-trend-scan.md) — slate + live state: tiffin sched 6 Dec, Andhra Short awaiting drag, Swiggy biryani long paused at gate 4
+- [DeveeKitchen video skill](deveekitchen-video-skill.md) — load skill deveekitchen-video for any DK video; longs 3–5 min, open with ~10 s stock video + hook beats
 - [DeveeKitchen Shorts style](deveekitchen-shorts-style.md) — photo cards, zoom per district, no burned captions, map below the card
-- [Sarvam second read](sarvam-second-read-indian-languages.md) — Indian-language narration/dialogue gets a Sarvam read before TTS; explainer adapter still to build
+- [Sarvam second read](sarvam-second-read-indian-languages.md) — Indian-language narration/dialogue gets a Sarvam read before TTS; explainers: video-editor scripts/narration_check.py
 - [DeveeKitchen AI image policy](deveekitchen-ai-image-policy.md) — AI food/people only as illustrated historical scenes; present stays real
-- [Isometric charts stage 1](isometric-charts-stage1.md) — waffle/extruded/stacked/iso waterfall in ve (4a80031); tiffin re-cut; stage 2 board+camera not started
+- [Isometric charts stage 1](isometric-charts-stage1.md) — waffle/extruded/stacked/iso waterfall in ve (4a80031); tiffin re-cut approved by owner 2026-11-30 (scheduled 6 Dec); stage 2 board+camera not started
+- [Python Decoder plan](python-decoder-channel-plan.md) — weekly Sat long videos + 2 Shorts series; scheduled IDs; CC60 #1 CLAUDE.md Short next
+- [Python Decoder Shorts no avatar](python-decoder-shorts-no-avatar.md) — screen only, code ~1.4×, headline top, captions burned
+- [Shorts hook pass](shorts-hook-pass.md) — every Short: hook-writer mechanisms + vidIQ wording, gain-first hook, payoff on screen

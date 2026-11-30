@@ -1,0 +1,11 @@
+Same prompt, same repo. The bottom one is done in six seconds. The top one hits two failing tests. The only difference? One line in Claude dot M D.
+
+Without it, Claude runs plain pytest. My API only works on the office VPN, so two tests time out. It digs through the code for the offline switch, then runs everything again. Twenty-two seconds, four tool calls.
+
+So I add one line: run the tests offline, with this flag.
+
+Same prompt. One command. Three passed.
+
+Claude reads this file every session. Put in your test command, your build steps, and the mistakes it keeps making. Or type slash init, and it writes one for you. It even found my offline switch.
+
+Follow for part two.

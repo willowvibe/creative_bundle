@@ -1,0 +1,21 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+Uses `uv` (Python >=3.12, hatchling build, pytest in the `dev` dependency group).
+
+```bash
+WEATHER_OFFLINE=1 uv run pytest                                   # full suite
+WEATHER_OFFLINE=1 uv run pytest tests/test_weather.py::test_fetch_pune   # single test
+```
+
+**Always set `WEATHER_OFFLINE=1` when running tests.** Without it, `fetch_temp` tries to reach the real API host (`10.255.255.1:443`), which is only reachable on the office VPN — tests will hang for the 2s timeout and then fail.
+
+## Architecture
+
+All code lives in `src/weather/__init__.py` (src layout; imported as `weather`).
+
+- `c_to_f` — pure Celsius→Fahrenheit conversion.
+- `fetch_temp(city)` — returns current temperature in °C. When `WEATHER_OFFLINE=1`, it returns hardcoded fixtures (`pune` → 24.0, `goa` → 30.0, case-insensitive lookup); any other city raises `KeyError`. The online path is a stub: it only opens a socket to the VPN host and then raises `RuntimeError`. Tests in `tests/test_weather.py` depend on these fixture values, so update both together.

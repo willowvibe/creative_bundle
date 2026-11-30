@@ -72,13 +72,17 @@ text/graphs → animations → stills/stock → audio → captions → rest):
 - **Indian-language second read (Sarvam), before the voice is bought.** For Telugu, Tamil, Hindi and
   other Indian-language narration or dialogue, run a blind Sarvam read of every spoken line as a bridge
   between the draft and the owner's read: it flags lines that sound bookish, clipped or translated.
-  The tool today is `../drama-studio/scripts/dialogue_check.py` (sarvam-105b, 3 runs, keep lines flagged
-  in ≥ 2; needs `SARVAM_API`). It reads a drama episode's `shots.json`, so for an explainer `script.md`
-  it needs a small adapter that sends each scene's `narration` as lines (not built yet; skipped on the
-  tiffin video and the Andhra map Short). Its rewrites are hints only; the owner's read stays the gate.
+  For an explainer: `uv run python scripts/narration_check.py <video>/script.md` (sarvam-105b, every
+  narration sentence, 3 runs, keep flags in ≥ 2; needs `SARVAM_API`; writes `<video>/review/narration_check.md`).
+  Drama dialogue: `../drama-studio/scripts/dialogue_check.py`. First real run (Swiggy biryani, 2026-11-30):
+  80 sentences, 13 flagged, 11 worth fixing — mostly fragments with no verb that read fine but sound abrupt
+  spoken; 2 rewrites were identical to the original. Rewrites are hints; log what you applied under the
+  report; the owner's read stays the gate. Outside reviews (another AI, a friend) get the same read.
+- **Length from word count:** Telugu narration runs ≈ 88 words a minute (tiffin: 737 words = 8:22), so a
+  3–5 min video is ≈ 265–440 words.
 
-**Check:** the owner reads the Telugu script (after the Sarvam second read, once it exists for
-explainers); every spoken number appears in `tally.py` output.
+**Check:** the owner reads the Telugu script after the Sarvam second read; every spoken number appears in
+`tally.py` output.
 
 ## 3. On-screen calculations
 
@@ -88,11 +92,21 @@ explainers); every spoken number appears in `tally.py` output.
   when the amount is spoken → tally counts 1.0 s later → the ± pill when the count ends. Write the
   narration so the expression's numbers are said before the result (within 6 s).
 - Two rows with the same amount are fine: each is matched where it is said, in order.
+- **No `%` in `expr`:** the evaluator reads numbers and `× ÷ + −` only, so `₹289 × 5%` evaluates to 1,445.
+  Write `₹289 × 0.05` and put the percent in the label.
+- **The tally is one cash box for the whole video,** whatever its label: a scene's in-tally rows must add
+  up to the move from the previous scene's value. When the story changes whose money it follows (your bill
+  → the hotel's share), show the deductions as rows rather than jumping the chip.
+- **Prices as a menu shows them:** round a modelled price to the whole rupee in `tally.py` (₹288.60 → ₹289)
+  so per-row rounding on screen adds up; otherwise the cards miss by a rupee.
 - Drop the tally chip once the story leaves the single centre (city comparison), so it never
   contradicts other numbers on screen.
 
-**Check:** `ve explain` preflight passes the arithmetic checks; read each calc card aloud with its
-narration line.
+**Check:** `ve explain` preflight passes the arithmetic checks (or, for free, `load_explainer_script`);
+read each calc card aloud with its narration line.
+- **Render the charts before buying the voice.** The script loader does not catch render-time errors: an
+  `extruded`/`isometric` `bar_compare` rejects values below zero (use a `waterfall` that ends below zero).
+  Call `render_typographic` on every `typographic` scene once (`chart_check.py` in skill `deveekitchen-video`).
 
 ## 4. Geography
 
@@ -152,6 +166,9 @@ narration line.
   setting: vada with fork and knife, a Gujarati puja shop, a North Indian market arch, western
   meal-prep boxes, bakery bags, a resort ceiling, a Hindi sugarcane cart, a checkered bistro.
 - **Hook pacing:** in the first 20 s cut about every 3 s (five shots in scene 1).
+- **DeveeKitchen visual hook (owner, 2026-11-30):** the first ≈10 s are real **stock video** (moving
+  `.mp4` shots, not stills, no AI), 3–4 shots, with the hook text overlay on top (stage 11). Charts start
+  after it. Shorts squeeze the same idea into the first 2–3 s. Full rules: skill `deveekitchen-video`.
 - **Free stills: Google Flow through Claude in Chrome** (Image, Nano Banana, 0 credits, 16:9, two
   variants). Procedure and gotchas:
   - one prompt at a time; a second prompt typed while one is running is dropped;
@@ -206,6 +223,8 @@ narration line.
 
 - **Hook:** `hook: {headline, sub, seconds}` on scene 1, a question with the headline number
   ("రోజుకి ₹12,000 వస్తుంది…" / "మిగిలేది ఎంత?"), gone by 3.5 s. No new scene.
+  DeveeKitchen from 2026-11-30: keep it up over the ≈10 s stock-video open with timed `beats:`
+  (up to 4, cap 12 s; syntax in `STOCK_EXPLAINERS.md`), each beat on the word that says it.
 - **End screen:** the last `big_stat` with `align: top` and a viewer question
   ("ఇడ్లీ ప్లేట్ ఎంత?" / "మీ ఊరిలో? కామెంట్‌లో చెప్పండి"); the lower 60% stays clear for YouTube
   end-screen cards for the last 10–15 s.

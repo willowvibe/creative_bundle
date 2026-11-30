@@ -12,4 +12,8 @@ From now on, Telugu/Tamil/Hindi and other Indian-language narration or dialogue 
 
 **Why:** On 2026-11-29 the owner noticed the Andhra map Short skipped it ("in future we need this as a bridge for indian language dialogues"); it was fine this time, but they want it standard.
 
-**How to apply:** For drama episodes use `drama-studio/scripts/dialogue_check.py` (3 runs, keep ≥2 votes, `SARVAM_API`). For `ve explain` scripts an adapter that sends each scene's `narration` is still needed — offer to build it (delegate to cheapag) the next time an Indian-language explainer reaches stage 2, then run it. Rewrites are hints; the owner's read is the gate. Documented in `video-editor/docs/EXPLAINER_PLAYBOOK.md` stage 2 and the video-editor skill. Related: [[explainer-playbook-order]], [[deveekitchen-shorts-style]].
+**How to apply:** Drama episodes: `drama-studio/scripts/dialogue_check.py` (3 runs, keep ≥2 votes, `SARVAM_API`).
+`ve explain` scripts: `video-editor/scripts/narration_check.py <script.md>` (built 2026-11-30, commit 4e771c0;
+writes `<video>/review/narration_check.md`). First run (Swiggy biryani): 13 of 80 sentences flagged, 11 real —
+mostly verbless fragments; skip rewrites identical to the original. Outside AI reviews the owner pastes also go
+through it. Rewrites are hints; the owner's read is the gate. Related: [[explainer-playbook-order]], [[deveekitchen-shorts-style]].

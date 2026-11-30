@@ -13,7 +13,7 @@ On 2026-11-30 the isometric 2.5D look (reference Short g3DwvpaRajA, Coal India I
 video-editor `4a80031`: `layout: waffle`, `bar_compare` `style: extruded|stacked`, and `waterfall`
 `style: isometric`. It is CSS-only and goes in the left half beside a calc card. The tiffin teardown
 (video-projects `45511f7`) was the first user. It was re-rendered at 8:22 with captions off (sidecar)
-and passed QA 27/27. The owner had not watched it as of 2026-11-30.
+and passed QA 27/27. The owner approved it on 2026-11-30 ("tiffin video was good"); scheduled 6 Dec 18:00 IST (URoi5s_zDH4).
 
 **Why:** the owner picked "Stage 1 first". Stage 2 (persistent `board:` with camera pans across consecutive
 scenes, ~4–5 days, needs a chunk-boundary test) waits until stage 1 videos prove the look.
