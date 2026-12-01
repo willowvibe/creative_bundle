@@ -5,6 +5,7 @@
 - [DeveeKitchen video skill](deveekitchen-video-skill.md) — load skill deveekitchen-video for any DK video; longs 3–5 min, open with ~10 s stock video + hook beats
 - [DeveeKitchen Shorts style](deveekitchen-shorts-style.md) — photo cards, zoom per district, no burned captions, map below the card
 - [Sarvam second read](sarvam-second-read-indian-languages.md) — Indian-language narration/dialogue gets a Sarvam read before TTS; explainers: video-editor scripts/narration_check.py
+- [agy second QA](agy-second-qa.md) — agy via Multi-CLI QAs every stage and every version; basic issues fixed, improvements discussed; Andhra fixes pending
 - [DeveeKitchen AI image policy](deveekitchen-ai-image-policy.md) — AI food/people only as illustrated historical scenes; present stays real
 - [Isometric charts stage 1](isometric-charts-stage1.md) — waffle/extruded/stacked/iso waterfall in ve (4a80031); tiffin re-cut approved by owner 2026-11-30 (scheduled 6 Dec); stage 2 board+camera not started
 - [Python Decoder plan](python-decoder-channel-plan.md) — weekly Sat long videos + 2 Shorts series; scheduled IDs; CC60 #1 CLAUDE.md Short next

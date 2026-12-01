@@ -6,6 +6,7 @@ chai-stall-pilot-1), but each scene's own clip has a measured length.
 
 from __future__ import annotations
 
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -130,6 +131,28 @@ def test_joined_narration_is_the_clips_plus_the_pauses(tmp_path: Path) -> None:
     assert durations == pytest.approx([1.0, 2.0], abs=0.03)
     total = probe_media(out).duration_ms() / 1000.0
     assert total == pytest.approx(3.0 + SCENE_GAP_SECONDS, abs=0.06)
+
+
+def test_mp3_clip_lengths_are_decoded_lengths_so_scene_offsets_do_not_drift(tmp_path: Path) -> None:
+    """An MP3 header length includes encoder padding; offsets must use what decodes."""
+    from video_editor_ffmpeg.probe import probe_media
+
+    clips = []
+    for name, seconds in (("a", 1.3), ("b", 2.1), ("c", 1.7)):
+        wav = _tone(tmp_path / f"{name}.wav", seconds)
+        mp3 = tmp_path / f"{name}.mp3"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "libmp3lame", "-b:a", "128k", str(mp3)],
+            check=True,
+        )
+        clips.append(mp3)
+    out = tmp_path / "narration.wav"
+
+    durations = join_scene_narration(clips, out)
+
+    total = probe_media(out).duration_ms() / 1000.0
+    # Joined track = decoded clips + gaps, to within a couple of samples' rounding.
+    assert total == pytest.approx(sum(durations) + 2 * SCENE_GAP_SECONDS, abs=0.005)
 
 
 @pytest.mark.parametrize(

@@ -132,8 +132,14 @@ def test_definition_renders_term_and_gloss():
 
 def test_sequence_renders_steps_and_a_connector():
     result = render({"layout": "sequence", "steps": ["Find", "Watch", "Fix"]})
-    assert result.markup.count("typo-step") == 3
-    assert "typo-connector" in result.markup
+    assert result.markup.count('class="typo-step"') == 3
+    # One short connector segment per later step, inside its dot: none above step 1.
+    steps = re.findall(r'class="typo-step"[^>]*>(.*?)</div>', result.markup)
+    assert "typo-connector" not in steps[0]
+    assert all('<span class="typo-connector"></span>' in step for step in steps[1:])
+    assert "typo-connector-row { display: none; }" in result.css
+    first_step = result.markup.index('class="typo-step"')
+    assert result.markup.find('class="typo-connector"') > first_step
 
 
 def test_array_lights_the_requested_cells_in_order():
@@ -1260,8 +1266,7 @@ def test_extruded_bars_move_to_the_left_half_beside_a_calc_card():
     calc = [{"label": "Gas", "expr": "₹100 ÷ 5", "amount": 20}]
     beside = render({**BARS, "calc": calc})
     assert (
-        ".typo-1 .typo-iso { --cw: min(50cqw, calc(86cqh * var(--r))); right: 50%; }"
-        in beside.css
+        ".typo-1 .typo-iso { --cw: min(50cqw, calc(86cqh * var(--r))); right: 50%; }" in beside.css
     )
     plain = render(BARS)
     assert "right: 50%" not in plain.css

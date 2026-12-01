@@ -1,0 +1,95 @@
+[
+ {
+  "file": "footage/s1_0.mp4",
+  "lib": "pixabay",
+  "id": 136534,
+  "author": "armansabir",
+  "page": "https://pixabay.com/videos/id-136534/",
+  "dur": 29,
+  "line": "Scene 1 · Swiggyలో ఒక చికెన్ బిర్యానీ (dum handi)"
+ },
+ {
+  "file": "footage/s1_1.mp4",
+  "lib": "pexels",
+  "id": 34803551,
+  "author": "Ahila devi Manoharan",
+  "page": "https://www.pexels.com/video/delicious-chicken-biryani-served-on-banana-leaf-34803551/",
+  "dur": 6,
+  "line": "Scene 1 · మీరు కట్టేది ₹351 (biryani plate)"
+ },
+ {
+  "file": "footage/s1_2.mp4",
+  "lib": "pexels",
+  "id": 14513394,
+  "author": "Towfiqu barbhuiya",
+  "page": "https://www.pexels.com/video/hand-scrolling-cellphone-screen-14513394/",
+  "dur": 9,
+  "line": "Scene 1 · హోటల్‌కి ఎంత, Swiggyకి ఎంత (hands scrolling phone)"
+ },
+ {
+  "file": "footage/s1_3.mp4",
+  "lib": "pexels",
+  "id": 37051014,
+  "author": "Shanto Debnath",
+  "page": "https://www.pexels.com/video/street-food-cooking-in-outdoor-market-37051014/",
+  "dur": 6,
+  "line": "Scene 1 · యజమానికి మిగిలేది ఎంత (cook stirring a big pot)",
+  "status": "replaced 2026-12-01: previous clip showed ANGKAS jersey (agy v4)"
+ },
+ {
+  "file": "footage/s4_0.mp4",
+  "lib": "pexels",
+  "id": 7567654,
+  "author": "Ivan S",
+  "page": "https://www.pexels.com/video/man-using-cellphone-while-drinking-coffee-7567654/",
+  "dur": 10,
+  "line": "Scene 4 · ఇప్పుడు మీ బిల్లు (man checking phone)"
+ },
+ {
+  "file": "footage/s4_1.mp4",
+  "lib": "pexels",
+  "id": 36147818,
+  "author": "Suhail Insights",
+  "page": "https://www.pexels.com/video/colorful-street-food-vendor-at-busy-market-36147818/",
+  "dur": 7,
+  "line": "Scene 4 · ప్లాట్‌ఫామ్ ఫీజు, డెలివరీ ఫీజు (stall with QR payment)",
+  "status": "owner approved 2026-11-30 despite BALAJI/PhonePe text (stall QR payment)"
+ },
+ {
+  "file": "footage/s5_0.mp4",
+  "lib": "pexels",
+  "id": 29875902,
+  "author": "Piyal Gupta",
+  "page": "https://www.pexels.com/video/street-food-vendor-cooking-delicious-samosas-29875902/",
+  "dur": 19,
+  "line": "Scene 5 · మొత్తం హోటల్‌కి వెళ్లదు (food stall cooks)"
+ },
+ {
+  "file": "footage/s5_1.mp4",
+  "lib": "pexels",
+  "id": 34242290,
+  "author": "Sojib Omar",
+  "page": "https://www.pexels.com/video/chef-preparing-traditional-biryani-dish-34242290/",
+  "dur": 11,
+  "line": "Scene 5 · హోటల్ చేతికి వచ్చేది ₹207 (biryani rice in a deg)"
+ },
+ {
+  "file": "footage/s7_0.mp4",
+  "lib": "pexels",
+  "id": 3967256,
+  "author": "K",
+  "page": "https://www.pexels.com/video/a-boiling-soup-on-a-big-cooking-pot-3967256/",
+  "dur": 12,
+  "line": "Scene 7 · వంటవాళ్ల జీతాలు (kitchen, big pot)"
+ },
+ {
+  "file": "footage/s7_1.png",
+  "lib": "own",
+  "id": "s7_1_parcel_toon.html",
+  "author": "hand-drawn SVG (channel)",
+  "page": "-",
+  "dur": "still",
+  "line": "Scene 7 · బాక్స్, కప్పులు, కవర్ (toon: box + 2 cups + bag)",
+  "status": "owner asked for icons/toons 2026-11-30"
+ }
+]

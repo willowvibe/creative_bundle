@@ -37,6 +37,76 @@ text/graphs → animations → stills/stock → audio → captions → rest):
   and screen space; adding a hook scene later renumbers every scene id and re-buys all narration.
 - **Music and SFX stay late**: they never change timing.
 
+## Second QA at every stage: agy through Multi-CLI (owner rule, 2026-11-30)
+
+Every stage's check gets a second reviewer: Antigravity (`agy`, Gemini) called through the **Multi-CLI**
+MCP server (`Ask-Antigravity`). It reads files, looks at images and watches video with sound. Sarvam
+still does the line-by-line Indian-language read first (stage 2); agy reviews the whole thing after it.
+The first runs earned their keep: 5/5 real script problems on the Swiggy biryani script, a stray divider
+line in the scheduled tiffin cut, and two late photo cards in the Andhra Short (2026-11-30).
+
+**How to call it**
+
+1. Once per session: `List-Antigravity-Models`, then a tiny read-only prompt to `Ask-Antigravity`; it
+   must answer. On failure: `claude mcp list | grep Multi-CLI`; on 401, `systemctl --user restart
+   multicli` (needed after any `multicli service install/refresh`, which rotates the token; never run
+   `multicli service install --help`, it reinstalls).
+2. `Ask-Antigravity` with `model: gemini-4-hydrogen-high`, `sandbox: false`, `changeMode: false`.
+   Reference files by **absolute** `@/path` (it does not run in your cwd). For video, copy the file to a
+   scratch folder first. Say in the brief: read-only, already approved, do the review now, edit nothing.
+3. Ask it to **describe what it sees first** (a few timestamps or frames), then list real problems only,
+   as JSON: `{"verdict":"pass"|"fix","items":[{"where","what_i_see","problem","severity"}]}`
+   (schemas: `agy_script_schema.json`, `agy_visual_schema.json` in the `deveekitchen-video` skill).
+4. A call takes ~1–5 min (script ≈ 2.5 min, 50-s video ≈ 4 min); run it while you do other work.
+5. Fallback only if Multi-CLI fails: `agy -p "<brief>" --model gemini-4-hydrogen-high --sandbox --mode
+   plan --output-format json --json-schema <schema> --print-timeout 480s` (use `--mode auto` on a
+   scratch copy for video: plan mode waits for approval and times out).
+
+**What to send at each stage**
+
+| # | Send | Ask it to check |
+|---|---|---|
+| 1 | research notes + model file and its output | sources per claim, arithmetic, numbers that contradict each other |
+| 2 | `script.md` after the Sarvam read | spoken vs on-screen amounts, grammar/case, idiom, claims the model does not back |
+| 3 | script + `tally.py` output | every `calc` row and tally move against the model, rounding |
+| 4–6 | test renders / frames of map, layout and animation scenes | wrong district, collisions, text cut off or under the Shorts UI, elements before their cue |
+| 7 | contact sheet of pinned shots and stills | shot fits the line, repeats, watermarks, AI look, wrong food/place |
+| 8–9 | per-scene narration (+ mix if ready) | mispronounced words and numbers, music over voice, loud SFX |
+| 10 | caption file / burned frames + the audio | cue timing vs voice, line breaks, orphan tokens, Telugu spelling |
+| 11 | hook frames, end card, title/thumbnail options | hook by 1 s, end-screen zone clear, title matches the video |
+| 12 | the share MP4 (scratch copy) | the frame-review checklist below, with timestamps |
+
+**Every version, not just every stage (owner, 2026-12-01).** Each rendered version (v1, v2, …) gets its own agy
+pass on its share copy; a version is never shipped on the strength of the previous version's review. **Basic
+issues** — an element early/late against its word, caption or audio drift, clipped or overlapping text, a wrong or
+non-adding number, a black/frozen frame — are fixed and re-rendered before moving on.
+**Improvements** (engagement, style, pacing) are listed for the owner, who decides; implement only what is approved.
+
+**Standard render brief** (paste, then add the version's known/accepted items so agy doesn't repeat them):
+
+> Read-only QA of `<share mp4>` (+ `<script.md>`, `<.te.srt>`, `<previous review>`). Already approved, no plan,
+> edit nothing. First describe what you see and hear at 4–6 timestamps. Then: (a) did each fix from the previous
+> review land (timestamp)? (b) real problems only, every scene: **visual drift** — any chart item, card, tally,
+> overlay or shot that appears before or long after its spoken word; **caption drift** — SRT cues vs the voice,
+> cumulative lateness, cues in silence; wrong number spoken vs shown, numbers that don't add up; clipped,
+> cut-off or overlapping text; watermarks (readable brands in stock are fine — don't flag); Telugu errors on screen or in the SRT; audio level
+> jumps, clicks, doubled SFX; black/frozen frames; abrupt start/end; claims research.md doesn't back.
+> JSON: `{"verdict","items":[{"where","what_i_see","problem","severity"}]}`.
+
+**Brands:** a readable brand or logo in licensed stock video/photos is acceptable (owner, 2026-12-01); still reject
+watermarks/preview overlays, wrong setting and wrong food.
+
+Measure agy's timing claims before fixing (silencedetect / word times / a frame at the cue): on the Swiggy video it
+was right about the SRT drift and the Swiggy step, wrong that a scene 8 sentence was "a different voice".
+
+**Rules**
+
+- **Verify every finding** on frames, audio (`silencedetect`, word times) or the file before fixing; agy
+  misjudges too (a mid-video slide called the end screen; a "silence" that was 0.14 s).
+- Save the checked list to `<video>/review/agy_<stage>.md` with a CONFIRMED / wrong / not checked column.
+- Wording changes it suggests go through Sarvam before they reach the script.
+- It does not replace the owner gates (script approval, final cut watched with sound).
+
 ---
 
 ## 1. Research and the number model
@@ -81,13 +151,20 @@ text/graphs → animations → stills/stock → audio → captions → rest):
 - **Length from word count:** Telugu narration runs ≈ 88 words a minute (tiffin: 737 words = 8:22), so a
   3–5 min video is ≈ 265–440 words.
 
-**Check:** the owner reads the Telugu script after the Sarvam second read; every spoken number appears in
-`tally.py` output.
+**Check:** Sarvam second read, then the agy review (Multi-CLI, see "Second QA at every stage"), then the
+owner reads the Telugu script; every spoken number appears in `tally.py` output.
 
 ## 3. On-screen calculations
 
 - `calc` rows: `expr` is evaluated and must equal `amount`; `in_tally: false` for helper rows; the
-  scene's `tally` must move by exactly the in-tally rows. Quote any `expr` with a comma.
+  scene's `tally` must move by exactly the in-tally rows. Quote any `expr` **or `label`** with a comma (an
+  unquoted "Delivery fee (incl. GST, est.)" split the YAML entry).
+- **Labels in English** (owner, 2026-12-01): calc rows, chart labels, tally, progress, sequence steps, sub-lines
+  and small tags are English; Telugu only for the hook, big_stat headlines, punchline pills/stamps and the end
+  card (its CTA sub-line too). Keep every `cue:` on the spoken Telugu word.
+- The calc card is one grid (08645df): label / expression / "=" / amount columns line up across rows, so the
+  card is as wide as its widest label plus widest expression. Keep labels short (the number goes in the
+  expression: "GST on commission", not "GST on commission 18%"); `text_overflow` fails a card past the edge.
 - **Order on screen is fixed by the renderer:** expression when its first number is spoken → result
   when the amount is spoken → tally counts 1.0 s later → the ± pill when the count ends. Write the
   narration so the expression's numbers are said before the result (within 6 s).
@@ -142,6 +219,14 @@ read each calc card aloud with its narration line.
   the waterfall builds left to right.
 - **No blank openings:** every chart scene shows something by 0.6 s (the renderer enforces 0.4 s).
 - Text on screen is short: a label, a number, a unit template (`₹{v}/రోజు`, `₹{v} L`). No sentences.
+- **Text animations (`beats:`, docs `STOCK_EXPLAINERS.md` → Cue-tied text beats)** on static stretches and
+  punchlines. What worked on the Swiggy pilot (agy's ranking): a `counter` for a striking change
+  ("₹2 → ₹17.58"), sequence `focus: true` + `highlight:` for the key numbers, a pill for the payoff number
+  ("≈ ₹12 మాత్రమే"), tags revealing a big_stat's facts one by one. A `stamp` is strongest used once.
+  - On a chart scene, beats shrink the chart to make room; when the beats sit in an empty corner set
+    `beats_overlay: true` (94dba5b) and check a frame — a bottom tag had shrunk a waterfall to ~55%.
+  - Over an illustration, use `place: bottom_right`/`bottom_left` on empty space; `under_calc` landed on the art.
+  - Move facts from a big_stat `sub` into tags rather than showing both.
 - Cost scenes carry the `progress:` checklist (front-matter list, scene label) so viewers see how far
   through the costs they are.
 
@@ -241,8 +326,38 @@ read each calc card aloud with its narration line.
   - labels don't collide; the map fills its plate;
   - every shot fits the setting; no shot repeats a prop in the next scene;
   - end card clear of the end-screen zone; hook visible by 1 s.
+- **agy review of the share MP4** through Multi-CLI (see "Second QA at every stage"), before the owner
+  watches it; verify each finding on frames and audio.
 - **Outside review:** send the share copy, then **verify every claim on frames before fixing.** In
   the tiffin review, 5 claims were wrong (a "₹16" typo that read ₹15, a "superscript 6" that
   was the ో vowel sign, bar proportions that were right, a mid-count frame, a tally that already
   left before the city scenes). Fix the rest; say which you did not and why.
 - Copy `final.mp4` to `videos/<date>/<slug>/<slug>.mp4`; keep older cuts named for what was wrong.
+- **Lessons from the Swiggy biryani video (2026-11-30 → 12-01):**
+  - The **tally chip counts from the last scene that declared a tally**, and in a typographic scene (no calc) it
+    jumps 0.3 s after the cut. A tally on a bar_compare/waterfall reveal scene shows the answer at the cut and its
+    delta is measured against an unrelated earlier scene: leave the tally off such scenes. A label is shown from
+    the cut while the number still shows the old value, so pick labels true for both (e.g. "మిగిలింది").
+  - **A cue word spoken twice in a scene fires on the first** ("Swiggy" in "Swiggyకి సుమారు ₹113" fired the
+    −₹63 step 6 s early; "యాప్" in sentence 1 fired bullet 4). Cue a word unique to the right sentence ("మిగతా",
+    "ఆర్డర్లలో"). Every chart item needs a cue that is actually spoken, or it shows at the start (QA `cues`).
+  - **`safe_area` does not catch clipped text**: check the end card headline and every calc row on a full-res
+    frame (long labels wrap and clip). A `text_overflow` gate is planned (`docs/plans/2026-11-30-cue-text-animations.md`).
+  - **Real spend** is in `/mnt/data2/video-editor-data/outputs/projects.db` → `cost_lines` (`status` cached vs
+    success); the QA `cost` line compares estimate with estimate. Re-renders on the same job id buy only changed
+    narration scenes.
+  - Per-scene word times (cues and SRT) drifted ~0.035 s per scene, +0.45 s by scene 14, because MP3 header lengths
+    include encoder padding; fixed in f47b388 (decoded lengths). Re-render older per-scene videos to fix their SRT.
+  - `hook:` beats are a fixed dark card at 38% height, timed in seconds, ≤ 12 s: fine over footage, wrong over
+    big_stat headlines, illustrations or the end-screen zone.
+  - A chart's first item shows 0.4 s after the cut by design ("no empty opening"); only its value label waits
+    for its cue. Bars reveal in listed order, so an item cued earlier than the one before it pulls that one in.
+  - The big_stat rule sat on Telugu descenders ("కోట్లు") until 15185d7; check headlines with ్ల/్ట-type
+    subscripts on a frame.
+  - Versions on one job id cost $0 unless narration changes (v2–v11 of this video: $0.0335 total, one line).
+
+**agy QA, practical notes:** a long brief over a 5-min video timed out once (15 min); "keep it efficient: sample
+frames around these timestamps" plus a short do-not-flag list finished in ~4 min. agy was wrong 3 times in 12
+reviews ("different voice", "% not underlined", a 0.14 s "silence"), so crop or measure before fixing.
+Final cuts live in `creative_repos/video-projects/videos/<date>/<slug>/` (mp4s gitignored); the
+`creative_bundle` snapshot never carries renders.

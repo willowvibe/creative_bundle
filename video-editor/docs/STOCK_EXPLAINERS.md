@@ -25,7 +25,10 @@ narration: ...
 - **Vision check.** A model (the router's `critique` task, Gemini Flash, about
   $0.0005 a frame) checks each clip's middle frame. Does it show the query?
   Is a brand or logo readable? The stock licences forbid recognisable
-  trademarks. A rejected clip makes the scene try again. Libraries take turns
+  trademarks. A rejected clip makes the scene try again. (Owner rule
+  2026-12-01: readable brands in stock are acceptable for this channel, so
+  hand-picked `file:` shots with brands are fine; the automatic judge still
+  rejects them — making that check optional is a follow-up.) Libraries take turns
   (Pexels, Pixabay, Pexels #2, ...), with up to 3 picks each
   (`MAX_TRIES_PER_LIBRARY`). Each retry passes `exclude_ids` (clips rejected for
   this shot plus clips already used), so the search moves down its result list
@@ -231,6 +234,90 @@ progress: "గ్యాస్ · LPG"
 - **Checklist.** A scene with `progress:` shows the front-matter list under the
   tally: earlier steps ticked, the current one highlighted, later ones grey. The
   label must be one of the list's labels.
+
+## Cue-tied text beats
+
+The hook card is timed in seconds and sits in one fixed place. To make a line
+land *on a word* anywhere in a typographic (not ledger) or footage scene, use a
+scene-level `beats:` list (up to 6). It adds no narration, so it costs nothing
+and does not renumber scenes; only scenes that use it re-render.
+
+```yaml
+## Scene 2
+visual: typographic
+layout: big_stat
+headline: ₹351
+beats:
+  - {text: "₹40 కూపన్ · చివర్లో", cue: "కూపన్", sub: "చెక్అవుట్ దగ్గర"}
+  - {text: "₹2 → ₹17.58", cue: "పదిహేడు", style: counter}
+## Scene 9
+visual: footage
+beats:
+  - {text: "₹63 లోపే", cue: "లోపే", style: tag}
+  - {text: "₹24 < ₹50", cue: "మాత్రమే", style: tag}
+  - {text: "≈ ₹12 మాత్రమే", cue: "పన్నెండు", until: "చివరికి"}
+  - {text: "నష్టం", cue: "నష్టం", style: stamp, place: bottom_right}
+```
+
+- **Timing.** `cue` is a spoken phrase. Beats resolve in listed order, each
+  after the previous beat's word, so a word said twice cues the second beat on
+  its second occurrence. A beat shows until its `until` phrase, the next beat
+  in the same place, or the scene's end. Consecutive `tag` beats in one place
+  sit in a row and stay together until the next non-tag beat there.
+- **Styles.** `pill` (cream and ink, default), `tag` (small, several in a row),
+  `stamp` (ink red, slight tilt, short pop), `counter` (`text: "₹2 → ₹17.58"`
+  steps the number up over 1 s). Motion is a calm fade with an 8 px rise.
+- **Places.** `below_headline` (the big_stat default) sits in a fixed slot under
+  the headline and sub, inside the big_stat itself. `bottom_left` /
+  `bottom_right` sit above the captions. `under_calc` (the footage default when
+  the scene has a `calc`) sits under the calc card. `top_band` stays in the top
+  40%, under or beside the tally and left of the calc card; on a big_stat it
+  needs `align: top` (the end card) and joins the headline block. Every place
+  stays inside the safe area, clear of the tally chip, progress strip, calc card
+  and big_stat headline; on a typographic scene the chart or headline is
+  confined above (or below) the beats. That can shrink a chart a lot (a waterfall
+  went to ~55% for one small tag): when the beats sit in empty space, set the
+  scene key `beats_overlay: true` to keep the chart full size, then check a frame. In the film's last 20 s beats keep to
+  the left half (YouTube end screen) and stack rather than overlap. A beat with
+  no room is dropped with a warning, never a crash.
+- **Checked.** Malformed beats fail when the script is read. The `cues` QA gate
+  fails a beat cue the scene never speaks (or speaks only before the previous
+  beat: `(out of order)`) and an unspoken `until`.
+
+## Cue order and repeated cue words
+
+A chart or sequence matches each item's cue to the phrase's *first* spoken
+occurrence. When the narration says a cue word before its item (the waterfall's
+"Swiggy" step fired on the first "Swiggy", 6 s early), add `cue_order: ordered`
+to the scene: each item's phrase is then searched after the previous item's
+word. It is opt-in because some scripts list items in a different order from
+the narration (Swiggy scene 10 speaks bar 2 first). Under `ordered`, an item
+that only resolves out of order fails the `cues` gate. The `advisories` check
+lists every cue phrase a scene speaks more than once (`scene_10: 'Swiggy' x2`):
+use a longer phrase or `cue_order: ordered`.
+
+## Sequence focus and highlights
+
+```yaml
+layout: sequence
+focus: true
+steps:
+  - {label: "ఆర్డర్లలో 60% వాటా", cue: "ఆర్డర్లు", highlight: ["60%"]}
+  - {label: "లాభంలో 28% మాత్రమే", cue: "లాభం", highlight: ["28%"]}
+  - చివరికి మిగిలేది తక్కువ
+```
+
+`focus: true` greys each step once the next one lands; `highlight` underlines
+substrings of a step's label as it lands (each must appear in the label). The
+connector between dots never hangs above step 1.
+
+## Text overflow gate
+
+`text_overflow` probes every scene just before its end (when every calc row and
+chart item has landed) with `hyperframes inspect` and fails on text that wraps
+and clips inside its box or runs off the canvas, naming the scene and the text.
+It catches what `safe_area` cannot: a full-canvas typographic layer passes the
+safe area while its nowrap headline runs off the right edge.
 
 ## Closing ledger
 

@@ -36,7 +36,13 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from video_editor_core.cues import declared_cue, find_cue, resolve_cues
+from video_editor_core.cues import (
+    declared_cue,
+    find_cue,
+    is_ordered,
+    resolve_cues,
+    resolve_cues_ordered,
+)
 from video_editor_core.designs import DesignTokens
 from video_editor_core.fonts import font_stack
 from video_editor_core.icons import IconError, icon_svg
@@ -101,6 +107,8 @@ class _Item:
     count_sums: tuple[float, ...] = ()
     count_unit: str = ""
     count_places: int = 0
+    #: Sequence ``focus: true``: this step dims once the next item lands.
+    dims: bool = False
 
 
 #: A word run for the readability floor, matching the craft check's tokeniser
@@ -415,6 +423,24 @@ def _definition(
     )
 
 
+def _highlighted(label: str, highlight: Any) -> str:
+    """``label`` escaped, with each ``highlight`` substring wrapped for the underline sweep."""
+    out = html.escape(label)
+    if highlight is None:
+        return out
+    if isinstance(highlight, str) or not isinstance(highlight, Sequence):
+        raise SceneRenderError("a sequence step's `highlight` must be a list of substrings")
+    for raw in highlight:
+        part = str(raw or "").strip()
+        if not part or part not in label:
+            raise SceneRenderError(
+                f"sequence `highlight` {raw!r} is not part of the step label {label!r}"
+            )
+        escaped = html.escape(part)
+        out = out.replace(escaped, f'<span class="typo-hl">{escaped}</span>', 1)
+    return out
+
+
 def _sequence(
     props: Mapping[str, Any],
     scene: Mapping[str, Any],
@@ -426,7 +452,10 @@ def _sequence(
     steps = props.get("steps")
     if not isinstance(steps, list) or not 3 <= len(steps) <= 5:
         raise SceneRenderError("sequence needs `steps` with 3-5 entries")
-    entries: list[tuple[str, str]] = []
+    focus = props.get("focus", False)
+    if not isinstance(focus, bool):
+        raise SceneRenderError(f"sequence `focus` must be true or false, got {focus!r}")
+    entries: list[tuple[str, str, str]] = []
     for raw in steps:
         if isinstance(raw, Mapping):
             text = str(raw.get("label") or "").strip()
@@ -434,24 +463,62 @@ def _sequence(
             # display wording is a paraphrase of the narration, or opt out
             # with ``cue: false`` when the voice never says it.
             cue = declared_cue(raw.get("cue"), text)
+            label = _highlighted(text, raw.get("highlight")) if text else ""
         else:
             text = str(raw or "").strip()
             cue = text
+            label = html.escape(text)
         if not text:
             raise SceneRenderError("sequence steps must be non-empty")
-        entries.append((text, cue))
-    items = [_Item('<div class="typo-connector"></div>', class_name="typo-connector-row")]
-    for order, (label, cue) in enumerate(entries, start=1):
+        entries.append((text, cue, label))
+    # The connector is drawn as one short segment above each later step's dot,
+    # so it arrives with that step and never hangs above step 1. The old
+    # connector row stays as an undisplayed first item: it keeps ``item_N`` cue
+    # keys and the reveal stagger (which counts items) of existing scripts.
+    items = [_Item('<span class="typo-connector-slot"></span>', class_name="typo-connector-row")]
+    for order, (_text, cue, label) in enumerate(entries, start=1):
+        connector = '<span class="typo-connector"></span>' if order > 1 else ""
+        body = (
+            f'<span class="typo-dot">{connector}</span>'
+            f'<span class="typo-label">{order}. {label}</span>'
+        )
+        if focus:
+            body = f'<span class="typo-step-body">{body}</span>'
         items.append(
             _Item(
-                f'<span class="typo-dot"></span>'
-                f'<span class="typo-label">{order}. {html.escape(label)}</span>',
+                body,
                 cue=cue,
-                class_name="typo-step",
+                class_name="typo-step is-focus" if focus else "typo-step",
                 opening=order == 1,
+                dims=focus,
             )
         )
-    return items, ""
+    return items, _sequence_css(index, width, entry) if focus or _has_highlight(steps) else ""
+
+
+def _has_highlight(steps: Sequence[Any]) -> bool:
+    return any(isinstance(step, Mapping) and step.get("highlight") for step in steps)
+
+
+def _sequence_css(index: int, width: int, entry: float) -> str:
+    """Focus dimming and highlight sweep; neither animates ``opacity``.
+
+    ``.typo-step`` already runs the ``tp_entry`` opacity reveal, and HyperFrames
+    drops a child opacity animation inside it, so the dim is a ``filter`` on an
+    inner wrapper and the underline is a ``background-size`` sweep.
+    """
+    return f"""
+      @keyframes tp_dim_{index} {{ from {{ filter: none; }}
+        to {{ filter: grayscale(1) opacity(0.4); }} }}
+      @keyframes tp_hl_{index} {{ from {{ background-size: 0% 0.14em; }}
+        to {{ background-size: 100% 0.14em; }} }}
+      .typo-{index} .typo-step-body {{ display: flex; align-items: center; gap: inherit;
+        animation: tp_dim_{index} 0.35s ease-out var(--n, 9999s) both; }}
+      .typo-{index} .typo-hl {{ background-image: linear-gradient(currentColor, currentColor);
+        background-repeat: no-repeat; background-position: 0 96%;
+        background-size: 0% 0.14em;
+        animation: tp_hl_{index} 0.5s ease-out calc(var(--d, 0s) + {entry:.3f}s) both; }}
+    """
 
 
 def _array(
@@ -2201,7 +2268,7 @@ def _base_css(index: int, design: DesignTokens, duration: float, width: int, ent
         height: {int(40 * u)}px; margin: 0 {int(10 * u)}px 0 0; vertical-align: middle;
         animation-name: tp_icon_{index}; }}
       .typo-{index} .typo-rule {{ display: block; height: {max(2, int(3 * u))}px;
-        margin: {int(14 * u)}px auto 0; background: {palette.accent};
+        margin: {int(46 * u)}px auto 0; background: {palette.accent};
         animation: tp_rule_{index} {duration:.3f}s linear both; }}
       .typo-{index} .typo-unit {{ font-family: {display}; font-weight: 500;
         font-size: {int(48 * u)}px; color: {palette.accent}; margin-left: {int(10 * u)}px; }}
@@ -2232,17 +2299,19 @@ def _base_css(index: int, design: DesignTokens, duration: float, width: int, ent
       .typo-{index} .typo-bar-value {{ font-family: {display};
         font-weight: {design.type.display_weight}; font-size: {int(44 * u)}px;
         white-space: nowrap; }}
-      .typo-{index} .typo-connector-row {{ opacity: 0;
-        animation: tp_entry_{index} {entry:.3f}s ease-out both; flex: none; }}
-      .typo-{index} .typo-connector {{ width: {max(2, int(4 * u))}px;
-        height: {int(180 * u)}px; background: {palette.muted}; }}
+      .typo-{index} .typo-connector-row {{ display: none; }}
+      .typo-{index} .typo-connector {{ position: absolute; left: 50%;
+        width: {max(2, int(4 * u))}px; margin-left: -{max(1, int(2 * u))}px;
+        bottom: calc(100% + {int(6 * u)}px); height: {int(34 * u)}px;
+        background: {palette.muted}; }}
       .typo-{index} .typo-step {{ opacity: 0;
         animation: tp_entry_{index} {entry:.3f}s ease-out both; width: 100%;
         display: flex; align-items: center; gap: {int(26 * u)}px;
         font-family: {body}; font-size: {int(42 * u)}px; color: {palette.ink}; }}
       .typo-{index} .typo-label {{ text-align: left; }}
       .typo-{index} .typo-dot {{ width: {int(26 * u)}px; height: {int(26 * u)}px;
-        border-radius: 50%; background: {palette.accent}; flex: none; }}
+        border-radius: 50%; background: {palette.accent}; flex: none;
+        position: relative; }}
       .typo-{index} .typo-grid-row {{ opacity: 0;
         animation: tp_entry_{index} {entry:.3f}s ease-out both; width: 100%; }}
       .typo-{index} .typo-grid {{ display: grid; gap: {int(14 * u)}px; width: 100%; }}
@@ -2377,6 +2446,26 @@ def _cue_map(items: Sequence[_Item]) -> dict[str, str]:
     return {f"item_{position}": item.cue for position, item in enumerate(items) if item.cue}
 
 
+def resolve_item_times(
+    scene: Mapping[str, Any],
+    cues: Mapping[str, str],
+    words: Sequence[Mapping[str, Any]] | None,
+) -> dict[str, float]:
+    """Resolve the layout's ``{item_N: phrase}`` map the way the renderer does.
+
+    A scene-level ``cue_order: ordered`` searches each item's phrase after the
+    previous item's time (:func:`resolve_cues_ordered`); the default takes each
+    phrase's first spoken occurrence. QA calls this too, so an ordered cue that
+    only resolves out of order fails the gate instead of falling back silently.
+    """
+    if not (words and cues):
+        return {}
+    props = scene.get("props") or {}
+    if is_ordered(props.get("cue_order")):
+        return resolve_cues_ordered(words, cues, lead=0.0)
+    return resolve_cues(words, cues, lead=0.0)
+
+
 def scene_cues(
     scene: Mapping[str, Any],
     *,
@@ -2462,9 +2551,9 @@ def _delay_style(item: _Item, item_html: str, delay: float, following: float | N
     the inherited ``--d`` custom property so one resolved cue drives them all.
     """
     style = f"animation-delay:{delay:.3f}s"
-    if "typo-icon" in item_html or "typo-chart" in item.class_name:
+    if "typo-icon" in item_html or "typo-chart" in item.class_name or "typo-hl" in item_html:
         style += f";--d:{delay:.3f}s"
-    if following is not None and "typo-chart" in item.class_name:
+    if following is not None and ("typo-chart" in item.class_name or item.dims):
         # The next layer's reveal, for a piece that hands over to it (a line
         # chart's dot hides as the following dot starts sliding).
         style += f";--n:{following:.3f}s"
@@ -2479,17 +2568,21 @@ def render_typographic(
     duration: float,
     width: int = 1080,
     words: Sequence[Mapping[str, Any]] | None = None,
+    extra_stage_html: str = "",
 ) -> SceneRender:
-    """Render ``scene`` for the compiler; ``index`` scopes every selector."""
+    """Render ``scene`` for the compiler; ``index`` scopes every selector.
+
+    ``extra_stage_html`` is appended inside the stage after the layout's items
+    (a big_stat's text-beat slot); it carries its own static wrapper and is
+    not one of the cued items, so it never shifts their stagger.
+    """
     index = int(index)
     entry = _entry_seconds(design)
     items, extra_css, seconds = _layout_items(
         scene, index=index, duration=duration, width=width, entry=entry
     )
     cues = _cue_map(items)
-    times: Mapping[str, float] = (
-        resolve_cues(words or [], cues, lead=0.0) if (words and cues) else {}
-    )
+    times = resolve_item_times(scene, cues, words)
 
     stagger = min(0.40, max(0.10, (seconds - entry) / max(len(items), 1) / 2.5))
     latest = max(0.0, seconds - entry)
@@ -2543,7 +2636,9 @@ def render_typographic(
             items, rendered, delays, [*delays[1:], None], strict=True
         )
     )
-    markup = f'<div class="typo-{index}"><div class="typo-stage">{body}</div></div>'
+    markup = (
+        f'<div class="typo-{index}"><div class="typo-stage">{body}{extra_stage_html}</div></div>'
+    )
     # A bar that grows inside a row still hidden by its own reveal would already
     # be full when the row appears; every bar starts growing with its row.
     bar_css = "".join(

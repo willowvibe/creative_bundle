@@ -113,6 +113,27 @@ def _word_text(word: Mapping[str, Any]) -> str:
     return str(word.get("word", word.get("text", "")))
 
 
+def _cue_starts(
+    words: Iterable[Mapping[str, Any]], phrase: str, *, prefix: bool = True
+) -> list[float]:
+    """Start time of every spoken occurrence of ``phrase``, in spoken order."""
+    targets = [t for t, _ in _canonical([(n, 0.0) for n in map(_norm, phrase.split()) if n])]
+    if not targets:
+        return []
+    tokens = _canonical(
+        [(text, float(w.get("start", 0.0))) for w in words if (text := _norm(_word_text(w)))]
+    )
+    starts: list[float] = []
+    for i in range(len(tokens) - len(targets) + 1):
+        window = tokens[i : i + len(targets)]
+        if all(
+            spoken.startswith(target) if prefix and not target.isdigit() else spoken == target
+            for (spoken, _), target in zip(window, targets, strict=True)
+        ):
+            starts.append(tokens[i][1])
+    return starts
+
+
 def find_cue(
     words: Iterable[Mapping[str, Any]],
     phrase: str,
@@ -129,23 +150,34 @@ def find_cue(
     so ``"orbit"`` also hits "orbits"; numeric tokens always match exactly.
     Returns ``None`` when the phrase is never spoken in the window.
     """
-    targets = [t for t, _ in _canonical([(n, 0.0) for n in map(_norm, phrase.split()) if n])]
-    if not targets:
-        return None
-    tokens = _canonical(
-        [(text, float(w.get("start", 0.0))) for w in words if (text := _norm(_word_text(w)))]
-    )
-    for i in range(len(tokens) - len(targets) + 1):
-        start = tokens[i][1]
+    for start in _cue_starts(words, phrase, prefix=prefix):
         if start < after - 1e-6 or (before is not None and start >= before):
             continue
-        window = tokens[i : i + len(targets)]
-        if all(
-            spoken.startswith(target) if prefix and not target.isdigit() else spoken == target
-            for (spoken, _), target in zip(window, targets, strict=True)
-        ):
-            return start
+        return start
     return None
+
+
+def cue_count(words: Iterable[Mapping[str, Any]], phrase: str) -> int:
+    """How many times ``phrase`` is spoken (same matching as :func:`find_cue`)."""
+    return len(_cue_starts(words, phrase))
+
+
+#: ``cue_order`` values a scene may declare. ``free`` (the default) resolves
+#: each cue to its phrase's first spoken occurrence; ``ordered`` searches each
+#: item's phrase after the previous item's resolved time.
+CUE_ORDERS = frozenset({"free", "ordered"})
+
+
+def cue_order_error(value: Any) -> str | None:
+    """Why ``value`` is not a valid ``cue_order``, or ``None`` when it is."""
+    if value is None or (isinstance(value, str) and value.strip() in CUE_ORDERS):
+        return None
+    return f"`cue_order` must be one of {sorted(CUE_ORDERS)}, got {value!r}"
+
+
+def is_ordered(value: Any) -> bool:
+    """True when a scene's ``cue_order`` asks for ordered matching."""
+    return isinstance(value, str) and value.strip() == "ordered"
 
 
 def declared_cue(value: Any, fallback: str) -> str:
@@ -200,6 +232,56 @@ def resolve_cues(
         if missing:
             raise CueMismatchError(missing)
     return resolved
+
+
+def resolve_cues_ordered(
+    words: Iterable[Mapping[str, Any]],
+    cues: Mapping[str, str],
+    *,
+    after: float = 0.0,
+    before: float | None = None,
+    lead: float = 0.08,
+) -> dict[str, float]:
+    """Like :func:`resolve_cues`, but each phrase is searched after the previous one.
+
+    ``cues`` is read in its own (insertion) order. The cursor starts at
+    ``after`` (the scene start) and moves just past each phrase that resolves,
+    so a word spoken twice ("Swiggy ... Swiggy") cues the second item on its
+    second occurrence. A phrase that is not spoken after the cursor is left
+    out and leaves the cursor where it was; callers fall back as they do for
+    :func:`resolve_cues`. Opt-in only: a script that lists items in a
+    different order from the narration must keep free matching.
+    """
+    word_list = list(words)
+    resolved: dict[str, float] = {}
+    cursor = after
+    for key, phrase in cues.items():
+        t = find_cue(word_list, phrase, after=cursor, before=before)
+        if t is None:
+            continue
+        resolved[key] = max(after, t - lead)
+        cursor = t + 1e-3
+    return resolved
+
+
+def repeated_cues(words: Iterable[Mapping[str, Any]], phrases: Iterable[str]) -> list[str]:
+    """Each distinct phrase spoken more than once, as ``'phrase' x N``.
+
+    Free matching takes the first occurrence, so a repeated cue word may fire
+    early (the Swiggy waterfall's "Swiggy" step fired 6 s early). QA reports
+    these as an advisory, never a failure.
+    """
+    word_list = list(words)
+    out: list[str] = []
+    seen: set[str] = set()
+    for phrase in phrases:
+        if not phrase or phrase in seen:
+            continue
+        seen.add(phrase)
+        count = cue_count(word_list, phrase)
+        if count > 1:
+            out.append(f"{phrase!r} x{count}")
+    return out
 
 
 def spotlight_layer(

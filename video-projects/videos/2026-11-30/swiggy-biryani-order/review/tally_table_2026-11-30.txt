@@ -1,0 +1,39 @@
+| Line | ₹ |
+|---|---:|
+| F8 Dine-in price | 260.00 |
+| F7 App mark-up (11%) | 29.00 |
+| App price | 289.00 |
+| F2 Food GST (5%) | 14.45 |
+| F1 Platform fee (incl. GST) | 17.58 |
+| F16 Delivery fee (incl. GST) | 30.00 |
+| **Customer pays** | 351.03 |
+| F4 Commission (22%) | 63.58 |
+| F5 GST on commission (18%) | 11.44 |
+| F6 Collection fee (2%) | 5.78 |
+| F5 GST on collection fee (18%) | 1.04 |
+| **Restaurant payout** | 207.16 |
+| Food cost (ingredients + gas) | 114.20 |
+| Packaging | 14.00 |
+| Fixed per plate | 55.33 |
+| **Owner keeps, app** | 23.62 |
+| **Owner keeps, dine-in** | 90.47 |
+| Government (all GST) | 31.05 |
+| F14 Rider | 50.00 |
+| Swiggy gross (ex-GST) | 112.83 |
+| F15 Swiggy profit (3.4% of customer pays) | 11.94 |
+| Owner keeps with ₹40 coupon | -5.05 |
+| App contribution (ex fixed) | 78.96 |
+| Dine-in contribution (ex fixed) | 145.80 |
+| Weighted contribution per plate (60/40) | 105.69 |
+| Break-even plates/day | 130.88 |
+| Kept per day (150 app + 100 dine-in) | 12,589.95 |
+| Kept per month (×30) | 377,698.40 |
+| Fixed costs per month | 415,000.00 |
+| Fixed: rent/month | 100,000.00 |
+| Fixed: staff/month | 200,000.00 |
+| Fixed: power/water/month | 40,000.00 |
+| Fixed: ads+misc/month | 35,000.00 |
+| Fixed: owner's time/month | 40,000.00 |
+| Owner keeps, app @ 18% commission | 37.26 |
+| Owner keeps, app @ 22% commission | 23.62 |
+| Owner keeps, app @ 25% commission | 13.39 |

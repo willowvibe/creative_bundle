@@ -1,0 +1,770 @@
+19:17:32 [hook] session-start: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:17:32 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:17:32 [force] bypassing cooldown + min msgs
+19:17:32 [extract] session 6c56a0d9-8abf-4e61-91b5-62529190a612
+19:17:32 [hook] run-consolidation: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:17:32 [rotate] archived 3 logs → logs-2026-11.tar.gz
+19:17:32 [consolidation] start
+19:17:32 [extract] 3 exchanges (1 human)
+19:17:32 [haiku] calling (branch: main)
+19:17:41 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:17:44 [tokens] tokens: 2+16273cache→465out ($0.007700)
+19:17:44 [write] appended: ## 19:17 | main
+19:17:44 [write] position → 36
+19:17:44 [ndc] now.md → today-2026-11-30.md
+19:17:44 [ndc] running (PID 34238)
+19:17:45 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:17:45 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:17:45 [cooldown] 13s < 120s, skip
+19:17:50 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:17:50 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:17:50 [cooldown] 18s < 120s, skip
+19:17:55 [ndc] tokens: 2+16273cache→1312out ($0.006534)
+19:17:55 [ndc] 912→856b (-6%)
+19:17:58 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:17:58 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:17:58 [cooldown] 26s < 120s, skip
+19:18:02 [consolidation] tokens: 2+16273cache→5419out ($0.009664)
+19:18:03 [consolidation] done: 1 files consolidated
+19:18:16 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:18:17 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:18:17 [cooldown] 45s < 120s, skip
+19:18:23 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:18:23 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:18:23 [cooldown] 51s < 120s, skip
+19:18:27 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:18:27 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:18:27 [cooldown] 55s < 120s, skip
+19:28:16 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:16 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:16 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+19:28:16 [extract] 12 exchanges (2 human)
+19:28:16 [extract] 2 human msgs < 3, skip
+19:28:18 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:18 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:18 [cooldown] 2s < 120s, skip
+19:28:22 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:22 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:22 [cooldown] 6s < 120s, skip
+19:28:25 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:25 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:25 [cooldown] 9s < 120s, skip
+19:28:33 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:33 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:33 [cooldown] 17s < 120s, skip
+19:28:33 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:33 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:33 [cooldown] 17s < 120s, skip
+19:28:37 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:37 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:37 [cooldown] 21s < 120s, skip
+19:28:37 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:37 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:28:37 [cooldown] 21s < 120s, skip
+19:33:35 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:33:35 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:33:35 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+19:33:35 [extract] 21 exchanges (2 human)
+19:33:35 [extract] 2 human msgs < 3, skip
+19:33:50 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:33:50 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:33:50 [cooldown] 15s < 120s, skip
+19:33:57 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:33:57 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:33:57 [cooldown] 22s < 120s, skip
+19:34:01 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:34:01 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:34:01 [cooldown] 26s < 120s, skip
+19:34:22 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:34:22 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:34:22 [cooldown] 47s < 120s, skip
+19:34:26 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:34:27 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:34:27 [cooldown] 52s < 120s, skip
+19:34:31 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:34:31 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:34:31 [cooldown] 56s < 120s, skip
+19:35:25 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:35:25 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:35:25 [cooldown] 110s < 120s, skip
+19:35:27 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:35:27 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:35:27 [cooldown] 112s < 120s, skip
+19:35:31 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:35:31 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:35:31 [cooldown] 116s < 120s, skip
+19:35:37 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:35:37 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:35:37 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+19:35:37 [extract] 36 exchanges (4 human)
+19:35:37 [haiku] calling (branch: main)
+19:35:42 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:35:44 [tokens] tokens: 2+16273cache→203out ($0.006873)
+19:35:44 [write] appended: ## 19:35 | main
+19:35:44 [write] position → 307
+19:36:07 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:36:10 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:36:28 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:36:39 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:36:42 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:36:42 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:36:42 [cooldown] 65s < 120s, skip
+19:46:49 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:46:49 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:46:49 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+19:46:49 [extract] 9 exchanges (1 human)
+19:46:49 [extract] 1 human msgs < 3, skip
+19:46:50 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:46:50 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:46:50 [cooldown] 1s < 120s, skip
+19:46:54 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:46:54 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:46:54 [cooldown] 5s < 120s, skip
+19:47:01 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:47:02 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:47:02 [cooldown] 13s < 120s, skip
+19:47:02 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:47:03 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:47:03 [cooldown] 14s < 120s, skip
+19:47:27 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:47:27 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:47:27 [cooldown] 38s < 120s, skip
+19:47:31 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:47:32 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:47:32 [cooldown] 43s < 120s, skip
+19:47:35 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:47:35 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:47:35 [cooldown] 46s < 120s, skip
+19:47:40 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:47:40 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:47:40 [cooldown] 51s < 120s, skip
+19:48:03 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:48:04 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:48:04 [cooldown] 75s < 120s, skip
+19:48:20 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:48:20 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:48:20 [cooldown] 91s < 120s, skip
+19:48:24 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:48:24 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:48:24 [cooldown] 95s < 120s, skip
+19:48:26 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:48:26 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:48:26 [cooldown] 97s < 120s, skip
+19:51:26 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:51:26 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:51:26 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+19:51:26 [extract] 28 exchanges (1 human)
+19:51:26 [extract] 1 human msgs < 3, skip
+19:51:42 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:51:42 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:51:42 [cooldown] 16s < 120s, skip
+19:51:57 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:51:57 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:51:57 [cooldown] 31s < 120s, skip
+19:52:10 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:52:10 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:52:10 [cooldown] 44s < 120s, skip
+19:52:15 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:52:15 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:52:15 [cooldown] 49s < 120s, skip
+19:52:21 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:52:22 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:52:22 [cooldown] 56s < 120s, skip
+19:52:25 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:52:25 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:52:25 [cooldown] 59s < 120s, skip
+19:52:31 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:52:31 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:52:31 [cooldown] 65s < 120s, skip
+19:52:45 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:52:45 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:52:45 [cooldown] 79s < 120s, skip
+19:54:41 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:41 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:41 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+19:54:41 [extract] 40 exchanges (1 human)
+19:54:41 [extract] 1 human msgs < 3, skip
+19:54:44 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:44 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:44 [cooldown] 3s < 120s, skip
+19:54:46 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:46 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:46 [cooldown] 5s < 120s, skip
+19:54:47 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:47 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:47 [cooldown] 6s < 120s, skip
+19:54:53 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:54 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:54 [cooldown] 13s < 120s, skip
+19:54:55 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:55 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:55 [cooldown] 14s < 120s, skip
+19:54:56 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:56 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:54:56 [cooldown] 15s < 120s, skip
+19:55:03 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:55:03 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:55:03 [cooldown] 22s < 120s, skip
+19:55:04 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:55:04 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:55:04 [cooldown] 23s < 120s, skip
+19:55:05 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:55:05 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:55:05 [cooldown] 24s < 120s, skip
+19:55:06 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:55:06 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:55:06 [cooldown] 25s < 120s, skip
+19:56:28 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:29 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:29 [cooldown] 108s < 120s, skip
+19:56:34 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:35 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:35 [cooldown] 114s < 120s, skip
+19:56:38 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:38 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:38 [cooldown] 117s < 120s, skip
+19:56:39 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:39 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:39 [cooldown] 118s < 120s, skip
+19:56:41 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:41 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:41 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+19:56:41 [extract] 56 exchanges (1 human)
+19:56:41 [extract] 1 human msgs < 3, skip
+19:56:51 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:51 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:51 [cooldown] 10s < 120s, skip
+19:56:53 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:53 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:56:53 [cooldown] 12s < 120s, skip
+19:58:56 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:58:56 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:58:56 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+19:58:56 [extract] 59 exchanges (1 human)
+19:58:56 [extract] 1 human msgs < 3, skip
+19:59:17 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:59:17 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:59:17 [cooldown] 21s < 120s, skip
+19:59:21 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:59:21 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:59:21 [cooldown] 25s < 120s, skip
+19:59:30 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:59:30 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+19:59:30 [cooldown] 34s < 120s, skip
+20:00:55 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:00:56 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:00:56 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+20:00:56 [extract] 63 exchanges (1 human)
+20:00:56 [extract] 1 human msgs < 3, skip
+20:02:47 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:02:47 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:02:47 [cooldown] 111s < 120s, skip
+20:02:51 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:02:51 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:02:51 [cooldown] 115s < 120s, skip
+20:02:52 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:02:53 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:02:53 [cooldown] 117s < 120s, skip
+20:02:54 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:02:54 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:02:54 [cooldown] 118s < 120s, skip
+20:02:55 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:02:56 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:02:56 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+20:02:56 [extract] 64 exchanges (1 human)
+20:02:56 [extract] 1 human msgs < 3, skip
+20:02:57 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:02:57 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:02:57 [cooldown] 1s < 120s, skip
+20:03:44 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:03:44 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:03:44 [cooldown] 48s < 120s, skip
+20:03:48 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:03:48 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:03:48 [cooldown] 52s < 120s, skip
+20:05:05 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:05:05 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:05:05 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+20:05:05 [extract] 73 exchanges (1 human)
+20:05:05 [extract] 1 human msgs < 3, skip
+20:05:31 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:05:31 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:05:31 [cooldown] 26s < 120s, skip
+20:05:36 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:05:36 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:05:36 [cooldown] 31s < 120s, skip
+20:05:46 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:05:46 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:05:46 [cooldown] 41s < 120s, skip
+20:05:51 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:05:51 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:05:51 [cooldown] 46s < 120s, skip
+20:28:05 [hook] session-start: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:30:53 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:30:53 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:30:53 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+20:30:53 [extract] 80 exchanges (2 human)
+20:30:53 [extract] 2 human msgs < 3, skip
+20:30:58 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:30:58 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:30:58 [cooldown] 5s < 120s, skip
+20:31:04 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:31:04 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:31:04 [cooldown] 11s < 120s, skip
+20:31:10 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:31:10 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:31:10 [cooldown] 17s < 120s, skip
+20:31:24 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:31:24 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:31:24 [cooldown] 31s < 120s, skip
+20:31:30 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:31:31 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:31:31 [cooldown] 38s < 120s, skip
+20:31:38 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:31:38 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:31:38 [cooldown] 45s < 120s, skip
+20:32:07 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:07 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:07 [cooldown] 74s < 120s, skip
+20:32:16 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:16 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:16 [cooldown] 83s < 120s, skip
+20:32:19 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:19 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:19 [cooldown] 86s < 120s, skip
+20:32:23 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:23 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:23 [cooldown] 90s < 120s, skip
+20:32:35 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:35 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:35 [cooldown] 102s < 120s, skip
+20:32:36 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:36 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:36 [cooldown] 103s < 120s, skip
+20:32:38 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:38 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:38 [cooldown] 105s < 120s, skip
+20:32:42 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:42 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:42 [cooldown] 109s < 120s, skip
+20:32:48 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:48 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:48 [cooldown] 115s < 120s, skip
+20:32:50 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:50 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:32:50 [cooldown] 117s < 120s, skip
+20:33:00 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:33:00 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:33:00 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+20:33:01 [extract] 100 exchanges (2 human)
+20:33:01 [extract] 2 human msgs < 3, skip
+20:33:26 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:33:26 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:33:26 [cooldown] 25s < 120s, skip
+20:33:29 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:33:29 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:33:29 [cooldown] 28s < 120s, skip
+20:35:09 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:35:09 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:35:10 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+20:35:10 [extract] 104 exchanges (2 human)
+20:35:10 [extract] 2 human msgs < 3, skip
+20:35:22 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:35:22 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:35:22 [cooldown] 12s < 120s, skip
+20:35:28 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:35:28 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:35:28 [cooldown] 18s < 120s, skip
+20:57:28 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:57:28 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:57:28 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+20:57:28 [extract] 108 exchanges (3 human)
+20:57:28 [haiku] calling (branch: main)
+20:57:29 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:57:35 [tokens] tokens: 2+0cache→161out ($0.011442)
+20:57:35 [write] appended: ## 20:57 | main
+20:57:35 [write] position → 1091
+20:57:35 [ndc] now.md → today-2026-11-30.md
+20:57:35 [ndc] running (PID 222259)
+20:57:44 [ndc] tokens: 2+16273cache→1253out ($0.006402)
+20:57:44 [ndc] 874→690b (-21%)
+20:57:44 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:57:50 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+20:57:56 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:08:39 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:08:39 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:08:39 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+21:08:39 [extract] 9 exchanges (1 human)
+21:08:39 [extract] 1 human msgs < 3, skip
+21:09:29 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:09:29 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:09:29 [cooldown] 50s < 120s, skip
+21:09:41 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:09:41 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:09:41 [cooldown] 62s < 120s, skip
+21:10:02 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:02 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:02 [cooldown] 83s < 120s, skip
+21:10:06 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:06 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:06 [cooldown] 87s < 120s, skip
+21:10:07 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:07 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:07 [cooldown] 88s < 120s, skip
+21:10:20 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:20 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:20 [cooldown] 101s < 120s, skip
+21:10:21 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:21 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:21 [cooldown] 102s < 120s, skip
+21:10:38 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:39 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:39 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+21:10:39 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:39 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:39 [extract] 20 exchanges (1 human)
+21:10:39 [extract] 1 human msgs < 3, skip
+21:10:39 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:39 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:39 [lock] locked by PID 259113, skipping
+21:10:39 [cooldown] 0s < 120s, skip
+21:10:55 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:55 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:10:55 [cooldown] 16s < 120s, skip
+21:17:48 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:17:48 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:17:48 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+21:17:48 [extract] 22 exchanges (1 human)
+21:17:48 [extract] 1 human msgs < 3, skip
+21:18:57 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:18:57 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:18:57 [cooldown] 69s < 120s, skip
+21:19:29 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:19:29 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:19:29 [cooldown] 101s < 120s, skip
+21:19:51 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:19:51 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:19:51 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+21:19:51 [extract] 25 exchanges (1 human)
+21:19:51 [extract] 1 human msgs < 3, skip
+21:20:08 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:20:08 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:20:08 [cooldown] 17s < 120s, skip
+21:20:25 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:20:25 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:20:25 [cooldown] 34s < 120s, skip
+21:20:32 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:20:32 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:20:32 [cooldown] 41s < 120s, skip
+21:20:37 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:20:37 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:20:37 [cooldown] 46s < 120s, skip
+21:33:10 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:33:10 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:33:10 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+21:33:10 [extract] 32 exchanges (2 human)
+21:33:10 [extract] 2 human msgs < 3, skip
+21:33:18 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:33:18 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:33:18 [cooldown] 8s < 120s, skip
+21:33:25 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:33:25 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:33:25 [cooldown] 15s < 120s, skip
+21:33:29 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:33:29 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:33:29 [cooldown] 19s < 120s, skip
+21:43:20 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:43:20 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:43:20 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+21:43:20 [extract] 39 exchanges (3 human)
+21:43:21 [haiku] calling (branch: main)
+21:43:27 [tokens] tokens: 2+16273cache→205out ($0.006887)
+21:43:27 [write] appended: ## 21:43 | main
+21:43:27 [write] position → 1371
+21:43:30 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:43:35 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:43:41 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:43:51 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:44:04 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:44:20 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:44:25 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:44:25 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:44:25 [cooldown] 65s < 120s, skip
+21:44:26 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:44:26 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:44:26 [cooldown] 66s < 120s, skip
+21:45:01 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:45:01 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:45:01 [cooldown] 101s < 120s, skip
+21:45:01 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:45:01 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:45:01 [cooldown] 101s < 120s, skip
+21:58:14 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:58:15 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:58:15 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+21:58:15 [extract] 11 exchanges (0 human)
+21:58:15 [extract] 0 human msgs < 3, skip
+21:58:34 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:58:34 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:58:34 [cooldown] 19s < 120s, skip
+21:58:34 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:58:34 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:58:34 [cooldown] 19s < 120s, skip
+21:58:49 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:58:50 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:58:50 [cooldown] 35s < 120s, skip
+21:58:55 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:58:55 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+21:58:56 [cooldown] 40s < 120s, skip
+22:06:27 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:06:28 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:06:28 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+22:06:28 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:06:28 [extract] 19 exchanges (1 human)
+22:06:28 [extract] 1 human msgs < 3, skip
+22:06:28 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:06:28 [cooldown] 0s < 120s, skip
+22:07:09 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:07:10 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:07:10 [cooldown] 42s < 120s, skip
+22:07:17 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:07:17 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:07:17 [cooldown] 49s < 120s, skip
+22:07:26 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:07:26 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:07:26 [cooldown] 58s < 120s, skip
+22:23:44 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:23:44 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:23:44 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+22:23:44 [extract] 26 exchanges (2 human)
+22:23:44 [extract] 2 human msgs < 3, skip
+22:31:19 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:31:19 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:31:19 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+22:31:19 [extract] 27 exchanges (2 human)
+22:31:19 [extract] 2 human msgs < 3, skip
+22:31:33 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:31:33 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:31:33 [cooldown] 14s < 120s, skip
+22:31:33 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:31:33 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:31:33 [cooldown] 14s < 120s, skip
+22:31:42 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:31:43 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:31:43 [cooldown] 24s < 120s, skip
+22:31:43 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:31:43 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:31:43 [cooldown] 24s < 120s, skip
+22:33:37 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:33:37 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:33:37 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+22:33:37 [extract] 32 exchanges (2 human)
+22:33:37 [extract] 2 human msgs < 3, skip
+22:34:50 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:34:50 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:34:50 [cooldown] 73s < 120s, skip
+22:35:10 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:35:10 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:35:10 [cooldown] 93s < 120s, skip
+22:35:16 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:35:16 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:35:16 [cooldown] 99s < 120s, skip
+22:58:50 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:58:50 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:58:51 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+22:58:51 [extract] 37 exchanges (3 human)
+22:58:51 [haiku] calling (branch: main)
+22:58:52 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:58:57 [tokens] tokens: 2+0cache→202out ($0.010076)
+22:58:57 [write] appended: ## 22:58 | main
+22:58:57 [write] position → 1665
+22:58:57 [ndc] now.md → today-2026-11-30.md
+22:58:57 [ndc] running (PID 428071)
+22:59:08 [ndc] tokens: 2+16273cache→1529out ($0.006631)
+22:59:08 [ndc] 910→813b (-10%)
+22:59:14 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:59:14 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:59:20 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:59:27 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+22:59:34 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:00:27 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:00:27 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:00:27 [cooldown] 96s < 120s, skip
+23:03:24 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:03:24 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:03:24 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+23:03:24 [extract] 12 exchanges (0 human)
+23:03:24 [extract] 0 human msgs < 3, skip
+23:04:09 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:04:09 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:04:09 [cooldown] 45s < 120s, skip
+23:04:14 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:04:14 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:04:14 [cooldown] 50s < 120s, skip
+23:07:08 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:07:08 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:07:08 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+23:07:08 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:07:08 [extract] 18 exchanges (1 human)
+23:07:08 [extract] 1 human msgs < 3, skip
+23:07:08 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:07:08 [cooldown] 0s < 120s, skip
+23:07:42 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:07:42 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:07:42 [cooldown] 34s < 120s, skip
+23:07:49 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:07:49 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:07:49 [cooldown] 41s < 120s, skip
+23:08:00 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:00 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:00 [cooldown] 52s < 120s, skip
+23:08:04 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:04 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:04 [cooldown] 56s < 120s, skip
+23:08:14 [hook] session-start: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:14 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:14 [force] bypassing cooldown + min msgs
+23:08:14 [extract] session 3687d097-402c-4cfa-a9b7-e55a708e936c
+23:08:14 [extract] 90 exchanges (8 human)
+23:08:14 [haiku] calling (branch: main)
+23:08:22 [tokens] tokens: 2+16273cache→183out ($0.008616)
+23:08:22 [write] appended: ## 23:08 | main
+23:08:22 [write] position → 634
+23:08:23 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:23 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:23 [cooldown] 9s < 120s, skip
+23:08:25 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:25 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:25 [cooldown] 11s < 120s, skip
+23:08:31 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:31 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:31 [cooldown] 17s < 120s, skip
+23:08:34 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:34 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:34 [cooldown] 20s < 120s, skip
+23:08:39 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:39 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:39 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:39 [cooldown] 25s < 120s, skip
+23:08:51 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:51 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:51 [cooldown] 37s < 120s, skip
+23:08:54 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:54 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:54 [cooldown] 40s < 120s, skip
+23:08:59 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:59 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:08:59 [cooldown] 45s < 120s, skip
+23:09:06 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:09:06 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:09:06 [cooldown] 52s < 120s, skip
+23:09:15 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:09:15 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:09:16 [cooldown] 62s < 120s, skip
+23:09:19 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:09:19 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:09:19 [cooldown] 65s < 120s, skip
+23:09:32 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:09:33 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:09:33 [cooldown] 79s < 120s, skip
+23:09:52 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:09:52 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:09:52 [cooldown] 98s < 120s, skip
+23:10:00 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:10:00 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:10:00 [cooldown] 106s < 120s, skip
+23:10:21 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:10:21 [hook] save-session: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:10:21 [extract] session 9ce2483c-9fac-46d9-94f3-3d0905d32c7e
+23:10:21 [extract] 245 exchanges (14 human)
+23:10:21 [haiku] calling (branch: main)
+23:10:27 [tokens] tokens: 2+16273cache→146out ($0.012270)
+23:10:27 [write] appended: ## 23:10 | main
+23:10:27 [write] position → 1846
+23:10:49 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:11:23 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:11:33 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:12:27 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:12:35 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:12:41 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:12:41 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:12:45 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:12:48 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:12:53 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:12:57 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:13:00 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:13:03 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:13:08 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:13:19 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:13:29 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:13:46 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:13:49 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:13:56 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:14:00 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:14:05 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:14:41 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:15:15 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:15:35 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:15:40 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:15:44 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:15:58 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:16:06 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:16:23 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:16:37 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:16:40 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:16:48 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:16:48 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:16:53 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:16:53 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:16:58 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:18:05 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:18:32 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:19:39 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:21:06 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:21:34 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:21:44 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:21:48 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:21:54 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:21:59 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:22:11 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:22:25 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:23:26 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:23:32 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:23:48 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:24:00 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:24:06 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:24:24 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:24:30 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:24:52 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:25:03 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:25:22 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:25:42 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:25:46 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:25:48 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:26:02 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:26:02 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:26:30 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:26:44 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:27:07 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:27:10 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:27:23 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:27:42 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:27:55 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:27:59 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:28:10 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:28:10 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:28:15 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:28:18 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:28:35 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:29:55 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:30:07 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:30:20 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:32:27 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:32:37 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:32:44 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:32:55 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:36:11 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:36:23 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:36:29 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:36:29 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember
+23:36:58 [hook] post-tool: PROJECT_DIR=/mnt/data2/git_repos/creative_repos/video-editor PIPELINE_DIR=/home/harish/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/mnt/data2/git_repos/creative_repos/video-editor/.remember

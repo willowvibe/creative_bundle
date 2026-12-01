@@ -29,24 +29,24 @@ Rules behind each line: skill `deveekitchen-video` (section in brackets). Nothin
 - [x] Close: one-line answer + comment question + next video
 
 ## 4 Screen plan [§3, §4]
-- [ ] First ≈10 s: 3–4 real stock video shots + `hook.beats`
-- [ ] Every present-day shot is licensed stock video / archive / Commons, pinned as `file:`, no watermark
-- [ ] Shots fit the setting (South Indian, steel plates, no cutlery, no foreign signage); no repeats
-- [ ] Contact sheet (shot vs narration line) saved
-- [ ] AI shots: illustrated, past scenes only, prompts written, one locked style; no deities/idols/temple interiors
+- [x] First ≈10 s: 3–4 real stock video shots + `hook.beats`
+- [x] Every present-day shot is licensed stock video / archive / Commons, pinned as `file:`, no watermark
+- [x] Shots fit the setting (South Indian, steel plates, no cutlery, no foreign signage); no repeats
+- [x] Contact sheet (shot vs narration line) saved
+- n/a — no AI shots (s7_1 is a hand-drawn toon). AI shots: illustrated, past scenes only, prompts written, one locked style; no deities/idols/temple interiors
 
 ## 5 Owner read [§2]
 - [x] Sarvam second read run, hints applied or rejected (13 flagged, 11 applied; `review/narration_check.md`)
 - [x] Owner approved the script (2026-11-30, "Yes, start the shot plan")
 
 ## 6 Build [§4, §5]
-- [ ] Voice bought (ElevenLabs, owner's voice); `character_count` before/after recorded
-- [ ] AI images generated, **visible watermarks removed** (crop/inpaint), checked at 100%, labelled AI చిత్రం
-- [ ] Music bed + UI sounds; captions sidecar (no burned captions)
-- [ ] Render passes QA
+- [x] Voice bought (ElevenLabs, owner's voice); `character_count` before/after recorded
+- n/a — no AI images. AI images generated, **visible watermarks removed** (crop/inpaint), checked at 100%, labelled AI చిత్రం
+- [x] Music bed + UI sounds; captions sidecar (no burned captions)
+- [x] Render passes QA (all but duration; owner kept 5:17, 2026-11-30)
 
 ## 7 Review [EXPLAINER_PLAYBOOK §12]
-- [ ] Frame review checklist done
+- [x] Frame review checklist done
 - [ ] Owner watched the cut end to end with sound; `research.md` signed
 
 ## 8 Package and ship [§6–§9]

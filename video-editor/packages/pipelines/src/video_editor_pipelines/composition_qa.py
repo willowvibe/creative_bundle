@@ -7,6 +7,7 @@ measured is a failing check, never a silent pass.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import math
 import re
@@ -22,16 +23,22 @@ from video_editor_core.composite_scenes import (
     composite_scene_cues,
 )
 from video_editor_core.composition import Composition, quantise
-from video_editor_core.cues import find_cue
+from video_editor_core.cues import find_cue, is_ordered, repeated_cues
 from video_editor_core.glyphs import load_glyph_manifest, undeclared_glyphs
 from video_editor_core.hyperframes_cli import (
     HyperFramesCheckError,
     check_project,
+    inspect_project,
     snapshot_project,
 )
 from video_editor_core.look_bans import look_ban_findings
 from video_editor_core.safe_area import composition_safe_area_violations
-from video_editor_core.typographic_scenes import SceneRenderError, scene_cues
+from video_editor_core.text_beats import beat_cue_problems, scene_beats
+from video_editor_core.typographic_scenes import (
+    SceneRenderError,
+    resolve_item_times,
+    scene_cues,
+)
 from video_editor_ffmpeg.run import RENDER_TIMEOUT_SECONDS, run_ffmpeg
 from video_editor_maps.scenes import (
     MapSceneError,
@@ -54,6 +61,14 @@ MIN_FRAME_STDDEV = 6.0
 MIN_FRAME_DIFF = 0.5
 #: How far apart the two parallax samples sit inside a scene.
 PARALLAX_SAMPLE_SECONDS = 0.4
+#: The overflow probe looks this long before each scene's end, when every calc
+#: row and chart item has landed (calc rows start at ``max-height: 0`` with
+#: overflow hidden, so a probe at the scene start would see nothing to clip).
+OVERFLOW_PROBE_LEAD = 0.1
+#: ``hyperframes inspect`` codes that mean authored copy is clipped by its box
+#: or runs off the canvas. ``container_overflow`` (a box, not text) is the
+#: stage's own camera drift and is ignored.
+TEXT_OVERFLOW_CODES = frozenset({"text_box_overflow", "canvas_overflow"})
 
 
 @dataclass(frozen=True)
@@ -177,13 +192,44 @@ def layer_texts(composition: Composition) -> list[str]:
     return texts
 
 
+def _scene_cue_map(scene: dict[str, Any]) -> tuple[dict[str, str], str]:
+    """The cue map the renderer acts on for ``scene``, or ``({}, problem)``.
+
+    A layout without cue words (none, or a ledger) maps to ``({}, "")``. A map
+    that cannot be built is reported, never skipped.
+    """
+    props = scene.get("props") or {}
+    if scene.get("type") == "map":
+        try:
+            return map_scene_cues(scene), ""
+        except (MapSceneError, TypeError, ValueError) as exc:
+            return {}, f"map cues unreadable: {exc}"
+    if scene.get("type") == "composite":
+        try:
+            return composite_scene_cues(scene), ""
+        except (CompositeSceneError, TypeError, ValueError) as exc:
+            return {}, f"composite cues unreadable: {exc}"
+    layout = props.get("layout")
+    if not layout or layout == "ledger":
+        # A ledger reveals its rows on a timed stagger, not on cue words.
+        return {}, ""
+    try:
+        return scene_cues(scene), ""
+    except (SceneRenderError, TypeError, ValueError) as exc:
+        # A cue map that cannot be built is an unmeasured cue, so it is a
+        # problem, never a silent pass.
+        return {}, f"layout {layout!r} cues unreadable: {exc}"
+
+
 def cue_problems(plan: dict[str, Any]) -> list[str]:
     """Cues that name a phrase their own scene never speaks.
 
     Every cue the renderer resolves is checked: a scene's declared ``cue`` and,
     for a scene that names a layout, the layout's own cue map (big-stat cue,
     bar labels, definition term and sequence steps). A layout whose cues cannot
-    be built fails closed rather than being skipped.
+    be built fails closed rather than being skipped. Under ``cue_order:
+    ordered`` the layout's cues resolve with the renderer's own cursor, so a
+    phrase spoken only before the previous item fails as ``(out of order)``.
     """
     problems: list[str] = []
     for scene in plan.get("scenes", []) or []:
@@ -198,30 +244,31 @@ def cue_problems(plan: dict[str, Any]) -> list[str]:
                 problems.append(f"{scene_id}: {cue!r}")
             reported.add(str(cue))
 
-        if scene.get("type") == "map":
+        if props.get("beats"):
             try:
-                cues = map_scene_cues(scene)
-            except (MapSceneError, TypeError, ValueError) as exc:
-                problems.append(f"{scene_id}: map cues unreadable: {exc}")
-                continue
-        elif scene.get("type") == "composite":
-            try:
-                cues = composite_scene_cues(scene)
-            except (CompositeSceneError, TypeError, ValueError) as exc:
-                problems.append(f"{scene_id}: composite cues unreadable: {exc}")
-                continue
-        else:
-            layout = props.get("layout")
-            if not layout or layout == "ledger":
-                # A ledger reveals its rows on a timed stagger, not on cue words.
-                continue
-            try:
-                cues = scene_cues(scene)
-            except (SceneRenderError, TypeError, ValueError) as exc:
-                # A cue map that cannot be built is an unmeasured cue, so it is a
-                # problem, never a silent pass.
-                problems.append(f"{scene_id}: layout {layout!r} cues unreadable: {exc}")
-                continue
+                beats = scene_beats(scene)
+            except ValueError as exc:
+                problems.append(f"{scene_id}: beats unreadable: {exc}")
+            else:
+                problems.extend(f"{scene_id}: {p}" for p in beat_cue_problems(beats, words))
+
+        cues, unreadable = _scene_cue_map(scene)
+        if unreadable:
+            problems.append(f"{scene_id}: {unreadable}")
+            continue
+        ordered = (
+            scene.get("type") not in {"map", "composite"}
+            and is_ordered(props.get("cue_order"))
+            and bool(cues)
+        )
+        if ordered:
+            times = resolve_item_times(scene, cues, words) if words else {}
+            for key, phrase in cues.items():
+                if key in times:
+                    continue
+                spoken = find_cue(words, phrase, after=0.0) is not None
+                problems.append(f"{scene_id}: {phrase!r}" + (" (out of order)" if spoken else ""))
+            continue
         for phrase in cues.values():
             if phrase in reported:
                 continue
@@ -229,6 +276,31 @@ def cue_problems(plan: dict[str, Any]) -> list[str]:
             if find_cue(words, phrase, after=0.0) is None:
                 problems.append(f"{scene_id}: {phrase!r}")
     return problems
+
+
+def repeated_cue_advisories(plan: dict[str, Any] | None) -> list[str]:
+    """Cue phrases a scene speaks more than once, as ``scene: 'phrase' xN``.
+
+    Free matching takes the first occurrence, so such a cue may fire early;
+    ``cue_order: ordered`` or a longer phrase fixes it. Advisory only.
+    """
+    out: list[str] = []
+    for scene in (plan or {}).get("scenes", []) or []:
+        if not isinstance(scene, dict):
+            continue
+        props = scene.get("props") or {}
+        words = props.get("word_times") or []
+        if not words:
+            continue
+        cues, _unreadable = _scene_cue_map(scene)
+        phrases = [str(props["cue"])] if props.get("cue") else []
+        phrases.extend(cues.values())
+        if props.get("beats"):
+            # cue_problems reports unreadable beats; the advisory skips them.
+            with contextlib.suppress(ValueError):
+                phrases.extend(beat.cue for beat in scene_beats(scene))
+        out.extend(f"{scene.get('id')}: {entry}" for entry in repeated_cues(words, phrases))
+    return out
 
 
 def _gray_bytes(path: Path) -> bytes:
@@ -584,6 +656,9 @@ def _measure_advisories(
         parts.append("dropped zooms: " + "; ".join(dropped))
     if silenced:
         parts.append("silenced cues: " + "; ".join(silenced))
+    repeated = repeated_cue_advisories(plan)
+    if repeated:
+        parts.append("repeated cue phrases: " + "; ".join(repeated))
     return QaCheck("advisories", True, " | ".join(parts) if parts else "none")
 
 
@@ -724,12 +799,85 @@ def gather_composition_qa(
                 flourish_count=flourish_count,
             )
         ),
+        _text_overflow_check(composition_dir, resolved, cli_path),
         _map_motion_check(plan, resolved),
         _map_markers_check(plan),
         _advisories_check(plan, composition_dir, resolved),
         _look_ban_check(resolved, strict_look=strict_look, expect_depth=expect_depth),
         *([_end_screen_check(resolved)] if end_screen else []),
     ]
+
+
+def overflow_probe_times(composition: Composition) -> list[tuple[str, float]]:
+    """``(scene id, time)`` for one probe per scene, ``OVERFLOW_PROBE_LEAD`` before its end."""
+    probes: list[tuple[str, float]] = []
+    for scene in composition.scenes:
+        if scene.end <= scene.start:
+            continue
+        probes.append((scene.id, round(max(scene.start, scene.end - OVERFLOW_PROBE_LEAD), 3)))
+    return probes
+
+
+def text_overflow_problems(
+    report: dict[str, Any], probes: Sequence[tuple[str, float]]
+) -> list[str]:
+    """Clipped or off-canvas text in an inspect ``report``, as ``scene: 'text' (code Npx)``.
+
+    Each issue is attributed to the scene whose probe time is nearest its
+    sample time. One line per scene and text, keeping the largest overflow.
+    """
+    issues = report.get("issues")
+    if not isinstance(issues, list):
+        raise ValueError("inspect report has no issues list")
+    if not probes:
+        return []
+    worst: dict[tuple[str, str], tuple[str, float]] = {}
+    for issue in issues:
+        if not isinstance(issue, dict) or issue.get("code") not in TEXT_OVERFLOW_CODES:
+            continue
+        text = " ".join(str(issue.get("text") or "").split())
+        if not text:
+            continue
+        times = issue.get("times") or [issue.get("time")]
+        overflow = issue.get("overflow") or {}
+        amount = max(
+            (float(v) for v in overflow.values() if isinstance(v, int | float)), default=0.0
+        )
+        for raw_time in times:
+            try:
+                when = float(raw_time)
+            except (TypeError, ValueError):
+                continue
+            scene_id = min(probes, key=lambda probe: abs(probe[1] - when))[0]
+            key = (scene_id, text)
+            if key not in worst or amount > worst[key][1]:
+                worst[key] = (str(issue["code"]), amount)
+    return [
+        f"{scene_id}: {text[:48]!r} ({code} {amount:.0f}px)"
+        for (scene_id, text), (code, amount) in worst.items()
+    ]
+
+
+def _text_overflow_check(composition_dir: Path, composition: Composition, cli_path: str) -> QaCheck:
+    """FAIL on text that wraps and clips or leaves the canvas once its scene has landed.
+
+    ``safe_area`` measures layer rects; a full-canvas typographic layer passes it
+    while its headline runs off the edge. This probes the rendered DOM instead.
+    """
+    probes = overflow_probe_times(composition)
+    if not probes:
+        return QaCheck("text_overflow", True, "no scenes to probe")
+    try:
+        report = inspect_project(
+            composition_dir, at=[time for _id, time in probes], cli_path=cli_path
+        )
+        problems = text_overflow_problems(report, probes)
+    except Exception as exc:  # noqa: BLE001 - an unmeasured gate fails
+        logger.warning("composition_gate_text_overflow_failed", error=str(exc))
+        return QaCheck("text_overflow", False, f"text overflow could not be measured: {exc}")
+    if problems:
+        return QaCheck("text_overflow", False, "; ".join(problems))
+    return QaCheck("text_overflow", True, f"no clipped text at {len(probes)} scene end(s)")
 
 
 def _end_screen_check(composition: Composition, *, seconds: float = 20.0) -> QaCheck:

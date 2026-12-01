@@ -182,28 +182,28 @@ def _tone(row: CalcRow) -> str:
 def _row_markup(
     row: CalcRow, css_class: str, delay: float, result_at: float | None = None
 ) -> str:
+    """One row: label, expression, ``=`` and amount, each in its own shared column.
+
+    The card is one grid and every row a ``subgrid``, so the ``=`` and amount
+    columns line up across rows (they drifted row by row before, Swiggy v9).
+    """
+    label = f'<span class="{css_class}-label">{html.escape(row.label)}</span>'
     expr = (
         f'<span class="{css_class}-expr">{html.escape(row.expr)}</span>' if row.expr else ""
     )
+    equals = f'<span class="{css_class}-eq">=</span>' if row.expr else ""
     amount = (
         f'<span class="{css_class}-amount {_tone(row)}">'
         f"{html.escape(format_amount(row))}</span>"
     )
     if result_at is None or math.isclose(result_at, delay, abs_tol=1e-9):
-        expr_with_eq = (
-            f'<span class="{css_class}-expr">{html.escape(row.expr)} =</span>'
-            if row.expr
-            else ""
-        )
         return (
             f'<div class="{css_class}-row" style="animation-delay: {delay:.2f}s">'
-            f'<span class="{css_class}-label">{html.escape(row.label)}</span>{expr_with_eq}'
-            f"{amount}</div>"
+            f"{label}{expr}{equals}{amount}</div>"
         )
-    equals = f'<span class="{css_class}-eq">=</span>' if row.expr else ""
     return (
         f'<div class="{css_class}-row" style="animation-delay: {delay:.2f}s">'
-        f'<span class="{css_class}-label">{html.escape(row.label)}</span>{expr}'
+        f"{label}{expr}"
         f'<span class="{css_class}-result" style="animation-delay: {result_at:.2f}s">'
         f"{equals}{amount}</span></div>"
     )
@@ -257,34 +257,40 @@ def render_calc_card(
     row_height = 64 * unit
     row_gap = 10 * unit
     css = (
-        f"      {selector} {{ display: inline-flex; flex-direction: column; opacity: 0;\n"
+        f"      {selector} {{ display: inline-grid; opacity: 0;\n"
+        "        grid-template-columns: max-content max-content max-content max-content;\n"
+        f"        column-gap: {16 * unit:.0f}px;\n"
         f"        padding: {16 * unit:.0f}px {24 * unit:.0f}px; border-radius: {14 * unit:.0f}px;\n"
         "        background: rgba(12, 14, 18, 0.80); color: #fff;\n"
         f"        font-family: {font_stack(None)};\n"
         f"        box-shadow: 0 {4 * unit:.0f}px {18 * unit:.0f}px rgba(0, 0, 0, 0.35); }}\n"
         f"      @keyframes calc_card_{index} {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}\n"
-        f"      {selector} .calc-row {{ display: grid; grid-template-columns: auto auto auto;\n"
-        f"        column-gap: {16 * unit:.0f}px; align-items: baseline; overflow: hidden;\n"
+        f"      {selector} .calc-row {{ display: grid; grid-column: 1 / -1;\n"
+        "        grid-template-columns: subgrid; align-items: baseline; overflow: hidden;\n"
         f"        animation: calc_grow_{index} {ROW_ENTRY_SECONDS}s ease-out both; }}\n"
         f"      @keyframes calc_grow_{index} {{\n"
         "        from { opacity: 0; max-height: 0; margin-top: 0; transform: translateY(8px); }\n"
         f"        to {{ opacity: 1; max-height: {row_height:.0f}px; margin-top: {row_gap:.0f}px;\n"
         "          transform: none; } }\n"
         f"      {selector} .calc-row:first-child {{ margin-top: 0 !important; }}\n"
-        f"      {selector} .calc-result {{ display: inline-flex; align-items: baseline;\n"
-        f"        column-gap: {16 * unit:.0f}px;\n"
-        f"        animation: calc_result_{index} {ROW_ENTRY_SECONDS}s ease-out both; }}\n"
+        # The result wrapper has no box (``display: contents``) so its ``=`` and
+        # amount sit in the shared columns; they take its delay and reveal.
+        f"      {selector} .calc-result {{ display: contents; }}\n"
+        f"      {selector} .calc-result > * {{ animation: calc_result_{index} {ROW_ENTRY_SECONDS}s\n"
+        "        ease-out both; animation-delay: inherit; }\n"
         # No opacity here: HyperFrames drops a child with its own opacity
         # animation inside the animated, clipped row (chai-stall pilot).
         f"      @keyframes calc_result_{index} {{ from {{ visibility: hidden;\n"
         "        transform: translateY(6px); } to { visibility: visible; transform: none; } }\n"
-        f"      {selector} .calc-label {{ font-size: {34 * unit:.0f}px; font-weight: 600; }}\n"
-        f"      {selector} .calc-expr {{ font-size: {32 * unit:.0f}px;\n"
+        f"      {selector} .calc-label {{ grid-column: 1; justify-self: start;\n"
+        f"        font-size: {34 * unit:.0f}px; font-weight: 600; }}\n"
+        f"      {selector} .calc-expr {{ grid-column: 2; justify-self: end; font-size: {32 * unit:.0f}px;\n"
         "        color: rgba(255, 255, 255, 0.82);\n"
         "        font-variant-numeric: tabular-nums; }\n"
-        f"      {selector} .calc-eq {{ font-size: {32 * unit:.0f}px;\n"
+        f"      {selector} .calc-eq {{ grid-column: 3; font-size: {32 * unit:.0f}px;\n"
         "        color: rgba(255, 255, 255, 0.82); }\n"
-        f"      {selector} .calc-amount {{ font-size: {42 * unit:.0f}px; font-weight: 800;\n"
+        f"      {selector} .calc-amount {{ grid-column: 4; justify-self: end;\n"
+        f"        font-size: {42 * unit:.0f}px; font-weight: 800;\n"
         "        text-align: right; font-variant-numeric: tabular-nums; }\n"
         f"      {selector} .calc-neg {{ color: #ff6b5e; }}\n"
         f"      {selector} .calc-pos {{ color: #5fe08a; }}\n"

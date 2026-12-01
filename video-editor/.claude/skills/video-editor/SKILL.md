@@ -85,6 +85,21 @@ the output root.
 - **Indian-language lines get a Sarvam second read before the voice is bought** (Telugu, Tamil, Hindi…):
   `../drama-studio/scripts/dialogue_check.py` for drama `shots.json`; `scripts/narration_check.py <script.md>`
   for explainer narration (see `docs/EXPLAINER_PLAYBOOK.md` stage 2). Flags are hints, the owner's read is the gate.
+- **Second QA at every stage: agy through Multi-CLI** (`Ask-Antigravity`, `gemini-4-hydrogen-high`): research,
+  script (after Sarvam), calcs, test frames, shots, voice, captions, packaging and the final share MP4.
+  Absolute `@/paths`, "read-only, already approved", describe-first, JSON verdict; verify every finding;
+  save to `<video>/review/agy_<stage>.md`. Stage table and fallback: `docs/EXPLAINER_PLAYBOOK.md`.
+  **Every render version gets its own agy pass** (standard brief in the playbook: always asks visual + caption
+  drift vs the voice). Fix basic issues before moving on; list improvements for the owner to decide.
+  Readable brands in stock video/photos are fine (owner, 2026-12-01); watermarks are not.
+- **Text animations:** scene `beats:` (pill/tag/stamp/counter on a spoken cue), sequence `focus:` +
+  `highlight:`, opt-in `cue_order: ordered`; `beats_overlay: true` keeps a chart full size when beats sit in
+  empty space. Docs `docs/STOCK_EXPLAINERS.md` → Cue-tied text beats; lessons in the playbook stages 5 and 12.
+- **On-screen language (DeveeKitchen):** labels, calc rows, tally, tags in English; Telugu only for the hook,
+  headlines, punchline pills/stamps and end card. Quote YAML labels that contain commas.
+- **Tally/cue/spend pitfalls:** tally chip counts from the last scene with a tally (keep it off reveal scenes);
+  a cue word spoken twice fires on the first (cue a unique word); `safe_area` misses clipped text (check calc rows
+  and end card on a full-res frame); real spend = `outputs/projects.db` `cost_lines`, not the QA cost line.
 - **Telugu and other non-Latin narration:**
   - Use `narration_mode: per_scene`; Whisper skips synthetic Telugu.
   - Spell numbers for the voice with `pronunciations`.

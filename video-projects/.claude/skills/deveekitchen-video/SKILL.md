@@ -147,6 +147,8 @@ the yellow sub-line (same look as the thumbnail and `hook:` card).
 ### Good stock video (all present-day shots)
 
 - **Video before stills**: moving shots wherever the scene is present-day; stills only when no clip exists.
+- **Readable brands/logos in stock video or photos are fine** (owner, 2026-12-01): don't reject a fitting shot for a
+  shop sign, jersey, bag or QR stand; still reject watermarks, wrong setting and wrong food.
 - Sources: Pexels/Pixabay (free licence, no watermark), the channel's own archive, Wikimedia Commons with
   credit. Never a watermarked preview (Shutterstock, Storyblocks, iStock comps) and never a clip ripped from
   another YouTube channel.
@@ -224,6 +226,64 @@ the yellow sub-line (same look as the thumbnail and `hook:` card).
 - `publish.yaml` (`video_id`, `publish_at`), `publish-log.json`, `research.md` sign-off (`verified_by`,
   `verified_on`) after the owner watches the cut end to end with sound.
 - Update the channel kit's pipeline table and change log; commit in `video-projects`.
+
+## Second QA: agy through Multi-CLI, at every stage (owner rule, 2026-11-30)
+
+Sarvam reads the Telugu line by line; `agy` (Antigravity, Gemini) then reviews the whole thing and looks at
+pictures, audio and video. **Use it at every stage's check**: research/model, script (after Sarvam, before
+the owner's read), calculations, map/layout test frames, shot contact sheet, narration, captions, hook/end
+card/packaging, and the final share MP4. What to send at each stage, the call and the rules:
+`../video-editor/docs/EXPLAINER_PLAYBOOK.md` → "Second QA at every stage".
+
+**Call it through Multi-CLI** (MCP server `Multi-CLI`, local service `127.0.0.1:37420`):
+
+1. Once per session: `List-Antigravity-Models`, then a tiny read-only prompt to `Ask-Antigravity`; it must
+   answer. On failure `claude mcp list | grep Multi-CLI`; on 401 `systemctl --user restart multicli` (needed
+   after any `multicli service install/refresh`, which rotates the token). Never run
+   `multicli service install --help`: it reinstalls instead of printing help.
+2. `Ask-Antigravity`, `model: gemini-4-hydrogen-high`, `sandbox: false`, `changeMode: false`. Files by
+   **absolute** `@/path`; video copied to a scratch folder first. Brief: read-only, already approved, do the
+   review now, edit nothing; describe what you see first (timestamps); real problems only; JSON per
+   `agy_script_schema.json` / `agy_visual_schema.json` (this folder), pasted into the prompt.
+3. Verify every finding (frames, `silencedetect`, the file) and save the checked list to
+   `<video>/review/agy_<stage>.md` with a CONFIRMED / wrong / not checked column.
+
+**Every render version too (owner, 2026-12-01):** v1, v2, … and the final share copy each get their own agy pass
+with the playbook's standard render brief, which always asks about **visual drift** (anything on screen early or
+late against its word) and **caption drift** (SRT vs voice). **Basic issues** are fixed and re-rendered before moving
+on; **improvements** (engagement, text animation, pacing) are listed for the owner, implemented only if approved.
+
+Fallback only if Multi-CLI fails: `agy -p "<brief>" --model gemini-4-hydrogen-high --sandbox --mode plan
+--output-format json --json-schema <schema.json> --print-timeout 480s`, run from the folder with the files;
+for video use `--mode auto` on a scratch copy (plan mode waits for approval and times out).
+
+Track record (2026-11-30): script 5/5 real (a spoken "నాలుగు లక్షలు" against ₹4,15,000 on screen,
+"రూపాయలు" vs "రూపాయల" before a noun, GST hidden in fees, EBITDA called profit); tiffin frames: a stray divider
+line at 7:55 of the scheduled cut, but a mid-video slide misjudged as the end screen; Andhra Short video via
+Multi-CLI (~4 min): cards 10 and 3 late by 0.6 s / 0.4 s, a watermarked kaja photo and two caption cues
+confirmed, one "silence" claim wrong (`videos/2026-11-26/district-food-map/review/`). Swiggy biryani (2026-11-30 →
+12-01): shots 3 rounds (Zomato logo, selfie, same actor twice, studio bag, western boxes, ANGKAS jersey caught),
+render v1 5 timing issues + tally spoilers, v2 the early Swiggy step, v3 a clipped calc label, v4 the SRT/cue
+drift (+0.45 s, engine fix f47b388); wrong once (a "different voice" that measured the same). Reviews in
+`videos/2026-11-30/swiggy-biryani-order/review/`.
+
+**On-screen language (owner, 2026-12-01):** calc rows, chart labels, tally, progress, sequence steps, sub-lines
+and small tags in **English**; **Telugu** only for the hook, big_stat headlines, punchline pills/stamps and the end
+card. Narration and CC stay Telugu. Cues stay on the spoken Telugu word.
+
+**Text animations (Swiggy v11 pilot):** add `beats:` on static stretches and punchlines — tags revealing a
+big_stat's facts, a counter for a striking change, the payoff number as a pill, one stamp for the twist, sequence
+`focus` + `highlight` for the key numbers; `beats_overlay: true` on chart scenes when the beats sit in an empty
+corner; on the toon, beats on empty space (`bottom_right`). agy ranked the counter, the focus/highlight and the
+₹12 pill highest and called the stamp slightly gimmicky. Final cut at `videos/<date>/<slug>/<slug>.mp4` in
+`creative_repos/video-projects` (never in `creative_bundle`; the app's file pane can't open it from a
+video-editor session).
+
+**Long-video lessons (Swiggy):** keep the tally chip off reveal scenes (it counts from the last tally and shows the
+answer at the cut); cue words that are spoken once per scene; check calc rows and the end-card headline on a
+full-res frame (`safe_area` misses clipping); no clean free stock for Indian UPI payment or biryani parcel boxes —
+the owner accepted a branded QR stall and asked for a hand-drawn toon (`footage/s7_1_parcel_toon.html`, SVG → PNG
+with headless Chrome) instead of AI; real spend is in `outputs/projects.db` `cost_lines`.
 
 ## Outside reviews
 

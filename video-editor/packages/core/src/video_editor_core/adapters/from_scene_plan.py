@@ -12,6 +12,8 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+import structlog
+
 from video_editor_core.calc_card import (
     MIN_ROW_HOLD_SECONDS,
     CalcRow,
@@ -45,12 +47,20 @@ from video_editor_core.tally_chip import (
     parse_tally,
     render_tally,
 )
+from video_editor_core.text_beats import (
+    END_SCREEN_SECONDS,
+    BeatPlan,
+    plan_scene_beats,
+    stage_css,
+)
 from video_editor_core.typographic_scenes import SceneRenderError, render_typographic
 
 DEFAULT_FPS = 30
 
 #: The coin clink sits this far under the narration.
 COIN_GAIN = 10 ** (-4 / 20)
+logger = structlog.get_logger(__name__)
+
 #: Own mixer track range for tally coins (narration 150, music 200, tts 100+n).
 COIN_TRACK_BASE = 400
 #: Longest the coin cue plays; the bundled WAVs run about 0.45 s.
@@ -69,6 +79,8 @@ POP_MAX_SECONDS = 0.12
 #: One mixer track per pop so close-together cards never share a slot.
 POP_TRACK_BASE = 600
 POP_TRACKS_PER_SCENE = 20
+#: Own visual track range for text-beat overlays (one per place, up to four).
+BEAT_TRACK_BASE = 5000
 #: A swish lands just after the cut, not on top of it.
 SWOOSH_LEAD_SECONDS = 0.05
 #: The fallback for a big stat whose own reveal time cannot be read.
@@ -84,6 +96,7 @@ def from_scene_plan(plan: dict[str, Any], *, fps: int = DEFAULT_FPS) -> Composit
     scenes: list[CompositionScene] = []
     audio: list[AudioCue] = []
     cursor = 0.0
+    total_seconds = _planned_seconds(raw_scenes, fps)
     previous_tally: int | None = None
     previous_typographic = False
     tally_sound = plan.get("tally_sound", True) is not False
@@ -94,7 +107,10 @@ def from_scene_plan(plan: dict[str, Any], *, fps: int = DEFAULT_FPS) -> Composit
             continue
         start = quantise(cursor, fps)
         end = quantise(cursor + duration, fps)
-        layers = _scene_layers(scene, index, start, end, duration, width, height, design, fps)
+        beat_plan = _beat_plan(scene, index, start, end, width, height, total_seconds)
+        layers = _scene_layers(
+            scene, index, start, end, duration, width, height, design, fps, beat_plan
+        )
         layers += _hook_layers(
             scene, index, LayerTime(start=start, end=end), layers, width, height, fps
         )
@@ -115,6 +131,7 @@ def from_scene_plan(plan: dict[str, Any], *, fps: int = DEFAULT_FPS) -> Composit
         layers += _progress_layers(
             scene, index, LayerTime(start=start, end=end), layers, width, height
         )
+        layers += _beat_layers(beat_plan, index, start, end, layers, fps)
         scenes.append(
             CompositionScene(id=_scene_id(scene, index), start=start, end=end, layers=layers)
         )
@@ -347,11 +364,7 @@ def _hook_layers(
 
     layers: list[CompositionLayer] = []
     for position, beat in enumerate(hook.beats):
-        beat_end = (
-            hook.beats[position + 1].at
-            if position + 1 < len(hook.beats)
-            else hook.seconds
-        )
+        beat_end = hook.beats[position + 1].at if position + 1 < len(hook.beats) else hook.seconds
         start = quantise(window.start + beat.at, fps)
         end = quantise(window.start + beat_end, fps)
         if window.end is not None:
@@ -373,6 +386,80 @@ def _hook_layers(
                 content=LayerContent(text=markup),
                 style={"extra_css": css},
                 track=index * 10 + 7,
+                z=z,
+            )
+        )
+    return layers
+
+
+def _planned_seconds(scenes: list[dict[str, Any]], fps: int) -> float:
+    """The film's quantised length, known before any scene is laid out."""
+    cursor = 0.0
+    for scene in scenes:
+        try:
+            duration = float(scene.get("duration_seconds", 0.0))
+        except (TypeError, ValueError):
+            continue
+        if duration > 0:
+            cursor += duration
+    return quantise(cursor, fps)
+
+
+def _beat_plan(
+    scene: Mapping[str, Any],
+    index: int,
+    start: float,
+    end: float,
+    width: int,
+    height: int,
+    total_seconds: float,
+) -> BeatPlan:
+    """Lay out the scene's cue-tied ``beats`` (empty when it has none)."""
+    props = scene.get("props") or {}
+    if not props.get("beats"):
+        return BeatPlan()
+    window_open = total_seconds - END_SCREEN_SECONDS
+    plan = plan_scene_beats(
+        scene,
+        index=index,
+        seconds=end - start,
+        width=width,
+        height=height,
+        words=_clip_relative_words(props.get("word_times"), start),
+        end_window_from=(window_open - start) if window_open < end else None,
+    )
+    for reason in plan.dropped:
+        logger.warning("text_beat_dropped", scene=scene.get("id", index), reason=reason)
+    return plan
+
+
+def _beat_layers(
+    plan: BeatPlan,
+    index: int,
+    start: float,
+    end: float,
+    below: list[CompositionLayer],
+    fps: int = DEFAULT_FPS,
+) -> list[CompositionLayer]:
+    """One overlay layer per beat place, above the scene and its cards."""
+    layers: list[CompositionLayer] = []
+    z = max((layer.z for layer in below), default=0) + 1
+    for position, overlay in enumerate(plan.overlays):
+        layer_start = quantise(start + overlay.start, fps)
+        layer_end = min(end, quantise(start + overlay.end, fps))
+        if layer_end <= layer_start:
+            continue
+        x, y, w, h = overlay.rect
+        layers.append(
+            CompositionLayer(
+                id=f"scene_{index}_beats_{position}",
+                kind="html",
+                preset="beats",
+                rect=Rect(x=x, y=y, width=w, height=h),
+                time=LayerTime(start=layer_start, end=layer_end),
+                content=LayerContent(text=overlay.markup),
+                style={"extra_css": overlay.css},
+                track=BEAT_TRACK_BASE + index * 10 + position,
                 z=z,
             )
         )
@@ -725,6 +812,7 @@ def _scene_layers(
     height: int,
     design: DesignTokens | None,
     fps: int = DEFAULT_FPS,
+    beat_plan: BeatPlan | None = None,
 ) -> list[CompositionLayer]:
     # The scene's window is the one the caller already quantised from the
     # running cursor. Re-deriving it here as ``quantise(start + duration)``
@@ -777,6 +865,17 @@ def _scene_layers(
             duration=duration,
             width=width,
             words=_clip_relative_words(props.get("word_times"), start),
+            extra_stage_html=beat_plan.slot_html if beat_plan else "",
+        )
+        beat_css = (
+            beat_plan.slot_css
+            + stage_css(
+                index,
+                beat_plan,
+                align_top=str(props.get("align") or "").strip().lower() == "top",
+            )
+            if beat_plan
+            else ""
         )
         layers.append(
             CompositionLayer(
@@ -786,7 +885,7 @@ def _scene_layers(
                 rect=_full_canvas(width, height),
                 time=window,
                 content=LayerContent(text=rendered.markup),
-                style={"background": design.palette.bg, "extra_css": rendered.css},
+                style={"background": design.palette.bg, "extra_css": rendered.css + beat_css},
                 track=index,
             )
         )

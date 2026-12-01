@@ -18,8 +18,8 @@ Channel kit (About/keywords/playlists/layout/upload defaults/banner) is `video-p
 
 State 2026-11-30 (evening): tiffin long scheduled 6 Dec 18:00 IST (`URoi5s_zDH4`, counter thumbnail); Andhra
 Short upload dialog open, waiting for the owner to drag `ap-food-short.mp4` (plan: Thu 3 Dec 18:30 IST);
-Swiggy ₹351 biryani-order long (`videos/2026-11-30/swiggy-biryani-order/`) **paused by the owner at gate 4**
-(script approved; resume by pinning stock video). Pipeline table in the channel kit is current.
+Swiggy ₹351 biryani-order long (`videos/2026-11-30/swiggy-biryani-order/`) **rendered** (v11 final 2026-12-01, text animations + English labels, 5:16, agy pass, $0.448; not uploaded — thumbnail, publish.yaml, research F3/F5/F13/F16 open). Pipeline table in the channel kit is current. Open decision: agy found a stray vertical divider line at 7:55 (the "three numbers" `sequence`
+slide) of the scheduled tiffin cut; fixing means re-render + new upload/link before 6 Dec — owner not asked yet.
 
 **Why:** the owner wants picks backed by what is currently breaking out, not only explainers.
 **How to apply:** for new channel ideas, rerun `video-projects/docs/research/yt_trend_scan.py` (key in `research-engine/.env`) and rank by outlier ratio before proposing. Build map Shorts with `video-editor/docs/MAP_SHORTS.md`. Related: [[explainer-playbook-order]], [[deveekitchen-shorts-style]].

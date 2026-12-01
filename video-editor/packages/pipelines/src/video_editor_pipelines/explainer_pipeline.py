@@ -976,6 +976,19 @@ def _billed_seconds(result: AssetResult) -> float | None:
     return None
 
 
+_JOIN_RATE = 44100
+
+
+def _decoded_seconds(clip: Path) -> float:
+    """Length of ``clip`` as the join decodes it (44.1 kHz mono samples / rate)."""
+    result = run_ffmpeg(
+        ["ffmpeg", "-v", "error", "-i", str(clip), "-ac", "1", "-ar", str(_JOIN_RATE), "-f", "s16le", "-"],
+        timeout=RENDER_TIMEOUT_SECONDS,
+        text=False,
+    )
+    return len(result.stdout) / 2 / _JOIN_RATE
+
+
 def join_scene_narration(
     clips: Sequence[Path], output: Path, *, gap: float = SCENE_GAP_SECONDS
 ) -> list[float]:
@@ -987,14 +1000,18 @@ def join_scene_narration(
     """
     if not clips:
         raise ValueError("no narration clips to join")
-    durations = [probe_media(clip).duration_ms() / 1000.0 for clip in clips]
+    # Measure what the join actually decodes, not the container header: an MP3's
+    # header length includes encoder padding (~0.03 s per ElevenLabs clip), so
+    # header lengths drifted every later scene's words, cues and SRT ~0.45 s late
+    # over 14 scenes (Swiggy biryani, 2026-12-01).
+    durations = [_decoded_seconds(clip) for clip in clips]
     inputs: list[str] = []
     chains: list[str] = []
     labels: list[str] = []
     for index, clip in enumerate(clips):
         inputs += ["-i", str(clip)]
         pad = f",apad=pad_dur={gap:.3f}" if index < len(clips) - 1 else ""
-        chains.append(f"[{index}:a]aresample=44100,aformat=channel_layouts=mono{pad}[a{index}]")
+        chains.append(f"[{index}:a]aresample={_JOIN_RATE},aformat=channel_layouts=mono{pad}[a{index}]")
         labels.append(f"[a{index}]")
     graph = ";".join(chains) + ";" + "".join(labels) + f"concat=n={len(clips)}:v=0:a=1[out]"
     output.parent.mkdir(parents=True, exist_ok=True)

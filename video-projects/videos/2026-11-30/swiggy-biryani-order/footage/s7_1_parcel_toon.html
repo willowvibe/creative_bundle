@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- s7_1: owner asked for icons/toons (2026-11-30); no clean stock of Indian parcel boxes.
+     Render: chrome --headless --screenshot=s7_1.png --window-size=1920,1080 s7_1_parcel_toon.html -->
+<style>
+  @font-face { font-family: "NotoTe"; src: local("Noto Sans Telugu"), local("NotoSansTelugu-Bold"); }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+  body { background: radial-gradient(circle at 30% 60%, #fbf3e4 0%, #f3e6cf 70%, #ead9bb 100%);
+         font-family: "Noto Sans Telugu", "NotoTe", sans-serif; }
+  svg { position: absolute; left: 0; top: 0; }
+  .lab { font-weight: 800; font-size: 54px; fill: #3a2414; }
+</style></head>
+<body>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="3" fill="#e2cfae"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#dots)" opacity="0.55"/>
+  <!-- counter top -->
+  <rect x="0" y="800" width="1920" height="280" fill="#c98b4e" stroke="#3a2414" stroke-width="8"/>
+  <rect x="0" y="800" width="1920" height="36" fill="#dda466"/>
+
+  <g stroke="#3a2414" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ===== biryani box (kraft, open lid) ===== -->
+    <g transform="translate(150,0)">
+      <!-- steam -->
+      <path d="M150 360 q-30 -40 0 -80 q30 -40 0 -80" fill="none" stroke="#a89a8a" stroke-width="10" opacity="0.8"/>
+      <path d="M235 350 q-30 -40 0 -80 q30 -40 0 -80" fill="none" stroke="#a89a8a" stroke-width="10" opacity="0.8"/>
+      <path d="M320 360 q-30 -40 0 -80 q30 -40 0 -80" fill="none" stroke="#a89a8a" stroke-width="10" opacity="0.8"/>
+      <!-- lid -->
+      <path d="M40 470 L90 330 L380 330 L430 470 Z" fill="#d9a86a"/>
+      <!-- biryani mound -->
+      <path d="M60 480 Q235 340 410 480 Z" fill="#e8a33a"/>
+      <circle cx="170" cy="445" r="16" fill="#8a4a1c"/><circle cx="260" cy="420" r="18" fill="#8a4a1c"/>
+      <circle cx="320" cy="455" r="13" fill="#5e8f3a"/><circle cx="215" cy="465" r="11" fill="#f6efe0"/>
+      <!-- box body -->
+      <path d="M40 480 L430 480 L400 800 L70 800 Z" fill="#c8915a"/>
+      <path d="M95 560 L375 560" stroke-width="7" opacity="0.5"/>
+      <!-- face -->
+      <circle cx="185" cy="640" r="12" fill="#3a2414"/><circle cx="285" cy="640" r="12" fill="#3a2414"/>
+      <path d="M200 690 q35 30 70 0" fill="none"/>
+      <circle cx="150" cy="680" r="16" fill="#e98a7a" stroke="none" opacity="0.7"/>
+      <circle cx="320" cy="680" r="16" fill="#e98a7a" stroke="none" opacity="0.7"/>
+    </g>
+
+    <!-- ===== two cups (salan, raita) ===== -->
+    <g transform="translate(640,0)">
+      <!-- salan cup -->
+      <path d="M0 600 L170 600 L150 800 L20 800 Z" fill="#fdfaf3"/>
+      <ellipse cx="85" cy="600" rx="85" ry="22" fill="#d9541e"/>
+      <ellipse cx="85" cy="585" rx="95" ry="20" fill="#e8eef2" opacity="0.85"/>
+      <circle cx="62" cy="700" r="9" fill="#3a2414"/><circle cx="108" cy="700" r="9" fill="#3a2414"/>
+      <path d="M70 735 q15 14 30 0" fill="none" stroke-width="7"/>
+      <!-- raita cup -->
+      <path d="M210 620 L370 620 L352 800 L228 800 Z" fill="#fdfaf3"/>
+      <ellipse cx="290" cy="620" rx="80" ry="20" fill="#f4f1e6"/>
+      <circle cx="268" cy="618" r="6" fill="#5e8f3a" stroke="none"/><circle cx="305" cy="624" r="5" fill="#5e8f3a" stroke="none"/>
+      <ellipse cx="290" cy="606" rx="90" ry="18" fill="#e8eef2" opacity="0.85"/>
+      <circle cx="268" cy="715" r="9" fill="#3a2414"/><circle cx="312" cy="715" r="9" fill="#3a2414"/>
+      <path d="M276 750 q14 12 28 0" fill="none" stroke-width="7"/>
+    </g>
+
+    <!-- ===== carry bag (cover) ===== -->
+    <g transform="translate(1090,0)">
+      <!-- two loop handles -->
+      <path d="M70 520 q0 -90 45 -90 q45 0 45 90" fill="none" stroke-width="12"/>
+      <path d="M140 520 q0 -90 45 -90 q45 0 45 90" fill="none" stroke-width="12"/>
+      <!-- bag body with side gussets -->
+      <path d="M20 520 L280 520 L300 800 L0 800 Z" fill="#f2f2ee"/>
+      <path d="M20 520 L50 600 L40 800" fill="none" stroke-width="6" opacity="0.55"/>
+      <path d="M280 520 L250 600 L260 800" fill="none" stroke-width="6" opacity="0.55"/>
+      <!-- folded top edge -->
+      <path d="M20 520 L280 520 L276 556 L24 556 Z" fill="#e2e2dc"/>
+      <circle cx="115" cy="650" r="11" fill="#3a2414"/><circle cx="185" cy="650" r="11" fill="#3a2414"/>
+      <path d="M125 695 q25 22 50 0" fill="none"/>
+    </g>
+  </g>
+
+  <!-- labels -->
+  <g class="lab" text-anchor="middle">
+    <text x="385" y="900" class="lab">బాక్స్</text>
+    <text x="805" y="900" class="lab">కప్పులు</text>
+    <text x="1240" y="900" class="lab">కవర్</text>
+  </g>
+  <g fill="#3a2414" font-size="64" font-weight="900" text-anchor="middle">
+    <text x="570" y="902">+</text><text x="1035" y="902">+</text>
+  </g>
+</svg>
+</body></html>

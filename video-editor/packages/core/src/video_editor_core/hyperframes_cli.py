@@ -110,6 +110,10 @@ class HyperFramesCheckError(Exception):
         super().__init__("HyperFrames check failed: " + "; ".join(messages))
 
 
+class HyperFramesInspectError(Exception):
+    """``hyperframes inspect`` could not produce a layout report."""
+
+
 class HyperFramesAudioError(Exception):
     """Raised when ``hyperframes audio`` cannot measure a file."""
 
@@ -216,8 +220,10 @@ def render_project(
     gpu_enabled = bool(profile_env)
     caller_workers = (extra_args or {}).get("workers")
     gpu_workers = (
-        str(caller_workers) if caller_workers is not None else _gpu_workers()
-    ) if gpu_enabled else None
+        (str(caller_workers) if caller_workers is not None else _gpu_workers())
+        if gpu_enabled
+        else None
+    )
     logger.info(
         "hyperframes_render_project",
         cmd=" ".join(cmd),
@@ -444,3 +450,56 @@ def snapshot_project(
     if not shots:
         raise RenderSegmentError(f"HyperFrames snapshot wrote no PNGs to {run_dir}")
     return shots
+
+
+def inspect_project(
+    project_dir: Path | str,
+    *,
+    at: Sequence[float],
+    cli_path: str = "hyperframes",
+    tolerance: float = 1.0,
+    max_issues: int = 500,
+    timeout: int = DEFAULT_TIMEOUT,
+) -> dict[str, Any]:
+    """Run ``hyperframes inspect --json`` at exact times and return its report.
+
+    The CLI seeks the composition to each time in headless Chrome and reports
+    text that overflows its container box or the canvas (rects compared with a
+    ``tolerance`` in px). Whatever the exit code, a report that does not parse
+    raises ``HyperFramesInspectError`` so a caller can fail closed.
+    """
+    if not at:
+        raise HyperFramesInspectError("no probe times given")
+    cli_path = resolve_hyperframes_cli(cli_path)
+    cmd = [
+        cli_path,
+        "inspect",
+        str(Path(project_dir).resolve()),
+        "--json",
+        "--at",
+        ",".join(f"{float(t):g}" for t in at),
+        "--tolerance",
+        f"{tolerance:g}",
+        "--max-issues",
+        str(max_issues),
+        "--no-collapse-static",
+    ]
+    logger.info("hyperframes_inspect", cmd=" ".join(cmd))
+    try:
+        result = run_subprocess(cmd, check=False, timeout=timeout, env=_gpu_browser_env())
+    except CommandError as exc:
+        raise HyperFramesInspectError(f"inspect failed: {exc}") from exc
+    stdout = str(result.stdout or "")
+    start = stdout.find("{")
+    try:
+        report = json.loads(stdout[start:]) if start >= 0 else None
+    except json.JSONDecodeError:
+        report = None
+    if not isinstance(report, dict) or not isinstance(report.get("issues"), list):
+        raise HyperFramesInspectError(
+            f"inspect gave no JSON report (exit {result.returncode}): "
+            f"{(result.stderr or stdout or '')[-500:]}"
+        )
+    if report.get("truncated"):
+        raise HyperFramesInspectError(f"inspect report truncated at {max_issues} issues")
+    return report

@@ -29,9 +29,11 @@ from typing import Any
 
 import yaml
 from video_editor_core.calc_card import ledger_total_error, parse_calc
+from video_editor_core.cues import cue_order_error
 from video_editor_core.hook_card import parse_hook
 from video_editor_core.progress_strip import parse_progress_labels
 from video_editor_core.tally_chip import money, parse_tally
+from video_editor_core.text_beats import parse_beats
 from video_editor_core.typographic_scenes import (
     bar_style_error,
     big_stat_align_error,
@@ -565,6 +567,18 @@ def _scene_from(
     try:
         parse_tally(data.get("tally"))
         parse_hook(data.get("hook"))
+        error = cue_order_error(data.get("cue_order"))
+        if error:
+            raise ValueError(error)
+        if "beats_overlay" in data and not isinstance(data["beats_overlay"], bool):
+            raise ValueError("`beats_overlay` must be true or false")
+        parse_beats(
+            data.get("beats"),
+            visual=visual,
+            layout=layout,
+            has_calc=bool(data.get("calc")),
+            align=str(data.get("align") or "").strip().lower(),
+        )
         if data.get("calc"):
             parse_calc(data["calc"])
         if visual == "typographic" and layout == "ledger":

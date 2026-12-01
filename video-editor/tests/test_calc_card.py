@@ -222,7 +222,24 @@ def test_hidden_rows_take_no_space_so_the_card_grows_row_by_row() -> None:
         [CalcRow("x", "", -1), CalcRow("y", "", -2)], index=2, width=1920, reveal_at=[1.0, 3.0]
     )
     assert "max-height: 0" in css
-    assert not re.search(r"\.calc-2 \{[^}]*gap:", css)
+    # A row gap would reserve space for hidden rows; the shared column gap is horizontal only.
+    assert not re.search(r"\.calc-2 \{[^}]*(?<!column-)gap:", css)
+
+
+def test_rows_share_one_grid_so_columns_line_up() -> None:
+    markup, css = render_calc_card(
+        [CalcRow("Plate cost", "₹114", -114), CalcRow("Rent, wages, power", "₹4,15,000 ÷ 7,500", -55)],
+        index=3,
+        width=1920,
+        reveal_at=[(1.0, 1.5), (3.0, 3.5)],
+    )
+    assert "grid-template-columns: max-content max-content max-content max-content" in css
+    assert "grid-template-columns: subgrid" in css
+    # = and amount are separate cells in fixed columns, revealed by the result wrapper.
+    assert re.search(r"\.calc-3 \.calc-eq \{ grid-column: 3;", css)
+    assert re.search(r"\.calc-3 \.calc-amount \{ grid-column: 4;", css)
+    assert "display: contents" in css
+    assert markup.count('class="calc-eq"') == 2
 
 
 def test_the_expression_is_dimmed_by_colour_not_opacity() -> None:

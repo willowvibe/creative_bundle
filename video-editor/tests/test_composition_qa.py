@@ -283,6 +283,7 @@ def _stub_externals(monkeypatch, *, snapshot=None, check=None, stddev=None, diff
     )
     monkeypatch.setattr(composition_qa, "frame_stddev", stddev or (lambda path: 40.0))
     monkeypatch.setattr(composition_qa, "frame_difference", diff or (lambda a, b: 4.0))
+    monkeypatch.setattr(composition_qa, "inspect_project", lambda *a, **k: {"issues": []})
 
 
 def test_gather_composition_qa_returns_the_ten_checks_for_a_clean_build(
@@ -302,6 +303,7 @@ def test_gather_composition_qa_returns_the_ten_checks_for_a_clean_build(
         "visual",
         "layers",
         "flourishes",
+        "text_overflow",
         "map_motion",
         "map_markers",
         "advisories",
