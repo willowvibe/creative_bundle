@@ -108,6 +108,7 @@ from video_editor_pipelines.explainer_timing import (
     SCENE_GAP_SECONDS,
     SceneTiming,
     align_words,
+    clip_pauses,
     derive_scene_timings,
     per_scene_timings,
     sentence_cuts_check,
@@ -227,6 +228,22 @@ class _PriceGroup:
 # ---------------------------------------------------------------------------
 # Request building
 # ---------------------------------------------------------------------------
+
+
+#: The bed fades in over the first and out over the last seconds of the video.
+MUSIC_FADE_IN_SECONDS = 0.5
+MUSIC_FADE_OUT_SECONDS = 1.5
+#: ``mix_background_music``'s stock bed level; front matter ``music_gain_db`` is added to it.
+MUSIC_BASE_GAIN_DB = -14.0
+
+
+def music_mix_options(script: ExplainerScript) -> dict[str, float]:
+    """Keyword arguments for ``mix_background_music``: bed level and fades."""
+    return {
+        "music_gain_db": MUSIC_BASE_GAIN_DB + script.music_gain_db,
+        "fade_in": MUSIC_FADE_IN_SECONDS,
+        "fade_out": MUSIC_FADE_OUT_SECONDS,
+    }
 
 
 def music_duration_seconds(plan: dict[str, Any]) -> int:
@@ -982,7 +999,20 @@ _JOIN_RATE = 44100
 def _decoded_seconds(clip: Path) -> float:
     """Length of ``clip`` as the join decodes it (44.1 kHz mono samples / rate)."""
     result = run_ffmpeg(
-        ["ffmpeg", "-v", "error", "-i", str(clip), "-ac", "1", "-ar", str(_JOIN_RATE), "-f", "s16le", "-"],
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-i",
+            str(clip),
+            "-ac",
+            "1",
+            "-ar",
+            str(_JOIN_RATE),
+            "-f",
+            "s16le",
+            "-",
+        ],
         timeout=RENDER_TIMEOUT_SECONDS,
         text=False,
     )
@@ -1011,7 +1041,9 @@ def join_scene_narration(
     for index, clip in enumerate(clips):
         inputs += ["-i", str(clip)]
         pad = f",apad=pad_dur={gap:.3f}" if index < len(clips) - 1 else ""
-        chains.append(f"[{index}:a]aresample={_JOIN_RATE},aformat=channel_layouts=mono{pad}[a{index}]")
+        chains.append(
+            f"[{index}:a]aresample={_JOIN_RATE},aformat=channel_layouts=mono{pad}[a{index}]"
+        )
         labels.append(f"[a{index}]")
     graph = ";".join(chains) + ";" + "".join(labels) + f"concat=n={len(clips)}:v=0:a=1[out]"
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -1325,6 +1357,12 @@ def run_explainer_job(
             scene_clips.append(Path(clip.local_path))
         narration_path = ctx.work_dir / "narration_joined.mp3"
         durations = join_scene_narration(scene_clips, narration_path)
+        try:
+            scene_pauses: list[list[tuple[float, float]]] | None = [
+                clip_pauses(clip) for clip in scene_clips
+            ]
+        except Exception:  # noqa: BLE001 - pauses only refine word times; never fail the build
+            scene_pauses = None
         plan["narration_path"] = str(narration_path)
     else:
         narration = next((result for result in results if result.asset_id == "job_narration"), None)
@@ -1348,6 +1386,7 @@ def run_explainer_job(
             gap=SCENE_GAP_SECONDS,
             ids=scene_ids,
             spoken=script.spoken,
+            pauses=scene_pauses,
         )
         transcript: dict[str, Any] = {"words": words}
         (ctx.work_dir / "narration_words.json").write_text(
@@ -1375,7 +1414,7 @@ def run_explainer_job(
             initial_prompt=script.title or None,
             vad_filter=False,
         )
-        words = align_words(narrations, transcript["words"])
+        words = align_words(narrations, transcript["words"], spoken=script.spoken)
         spread_pinned_tail(words, audio_end)
         timings = derive_scene_timings(narrations, words, ids=scene_ids)
         timings = reconcile_final_tail(timings, audio_end)
@@ -1395,7 +1434,12 @@ def run_explainer_job(
         render_plan_path, ctx.work_dir / "rendered.mp4", ctx.work_dir / "composition"
     )
     mixed = (
-        mix_background_music(rendered, music_path, ctx.work_dir / "mixed.mp4")
+        mix_background_music(
+            rendered,
+            music_path,
+            ctx.work_dir / "mixed.mp4",
+            **music_mix_options(script),
+        )
         if music_path is not None
         else rendered
     )

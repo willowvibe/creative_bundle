@@ -1,0 +1,48 @@
+{
+  "name": "dk_banana_leaf",
+  "palette": {
+    "bg": "#D5E5DF",
+    "ink": "#2A1E16",
+    "accent": "#E0283F",
+    "muted": "#7A6A55"
+  },
+  "type": {
+    "display": "Montserrat",
+    "body": "Inter",
+    "display_weight": 700
+  },
+  "theme": "light",
+  "motion": {
+    "tempo": 1.0,
+    "entry": "rise",
+    "drift": 1.03
+  },
+  "layers": {
+    "map": {
+      "paper": "#D5E5DF",
+      "paper_light": "#E3EEEA",
+      "paper_edge": "#BCD3CB",
+      "rings": "#E6D7B8",
+      "graticule": "#E6D7B8",
+      "ghost_fill": "#F3EAD6",
+      "ghost_stroke": "#B8925A",
+      "highlight": "#F3EAD6",
+      "highlight_stroke": "#8A6A3C",
+      "pin": "#E0283F",
+      "pin_ring": "#FFFDF7",
+      "ink": "#2A1E16",
+      "muted": "#7A6A55",
+      "label": "#2A1E16",
+      "card_fill": "#FFFDF8",
+      "card_border": "#E3D3B5",
+      "eyebrow": "#E0283F",
+      "gold_ink": "#B8862F",
+      "rule": "#E0283F",
+      "route": "#E0283F",
+      "vehicle": "#2F7D4F",
+      "km_bg": "rgba(255,253,247,0.92)",
+      "km_ink": "#2A1E16",
+      "glow": "#F2B84B"
+    }
+  }
+}

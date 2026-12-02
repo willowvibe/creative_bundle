@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" overflow="visible">
+<g class="sk-key">
+<path d="M8 58V22l13 8v-8l13 8v-8l13 8v28z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/>
+<rect x="46" y="18" width="10" height="40" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/>
+<circle cx="52" cy="11" r="4.5" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/><circle cx="58" cy="10" r="3.8" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/><circle cx="55" cy="7.5" r="3.5" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/>
+</g>
+<g class="sk-art">
+<path d="M8 58V22l13 8v-8l13 8v-8l13 8v28z" fill="#B8442C"/>
+<path d="M8 58V22l13 8v-8l13 8v-8l13 8" fill="none" stroke="#8F3A28" stroke-width="2" stroke-linejoin="round"/>
+<rect x="46" y="18" width="10" height="40" fill="#8F3A28"/>
+<rect x="46" y="28" width="10" height="4" fill="#F4EDE3"/>
+<rect x="44.5" y="16" width="13" height="4" rx="1.5" fill="#5B5E66"/>
+<rect x="12" y="38" width="7" height="7" rx="1" fill="#FFD34D"/><rect x="25" y="38" width="7" height="7" rx="1" fill="#FFD34D"/><rect x="38" y="38" width="7" height="7" rx="1" fill="#FFD34D"/>
+<rect x="22" y="48" width="12" height="10" rx="1.5" fill="#5B3A2A"/>
+<g fill="#D9DEE6"><circle cx="52" cy="11" r="4.5"/><circle cx="58" cy="10" r="3.8"/><circle cx="55" cy="7.5" r="3.5"/></g>
+</g>
+</svg>

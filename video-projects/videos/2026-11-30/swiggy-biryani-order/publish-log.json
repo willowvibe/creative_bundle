@@ -1,0 +1,20 @@
+{
+  "youtube": {
+    "account": "deveekitchen",
+    "id": "GU13QeY3S2g",
+    "url": "https://youtu.be/GU13QeY3S2g",
+    "via": "browser",
+    "published_at": "2026-12-20T12:30:00+00:00",
+    "history": [
+      {
+        "action": "publish",
+        "at": "2026-12-01T12:00:00+00:00",
+        "changed": ["publish"],
+        "warnings": [
+          "v11 uploaded by hand in Studio via Claude in Chrome (file dragged by owner); scheduled 2026-12-20 18:00 IST (owner: max 2 economics longs a month); title/description with 'Restaurant or Swiggy — who makes more?', 14 chapters, paper cut-out thumbnail C, tags, Food Explained playlist, Telugu, Howto & Style, not for kids, altered content Yes, ads on, ad suitability None of the above (submitted), te captions published, end screen imported from -P7WiDK3RiE (4:56-5:16). Studio checks were still running at scheduling (re-check before 20 Dec). pinned_comment still to post after it goes public"
+        ]
+      }
+    ],
+    "caption_hashes": {}
+  }
+}

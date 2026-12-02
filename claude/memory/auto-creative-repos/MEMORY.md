@@ -1,9 +1,9 @@
 - [Repos share bundle](repos-share-bundle.md) — five creative repos + Claude skills/memory/docs in the private creative_bundle repo at /mnt/data2/git_repos/creative_bundle
 - [Cheapag fallback](cheapag-fallback-claude-subagent.md) — on cheapag FAIL ask once (hook-enforced), owner picks Sonnet subagent; env-only FAIL → land + test in main tree
 - [Explainer playbook order](explainer-playbook-order.md) — build explainers stage by stage per video-editor/docs/EXPLAINER_PLAYBOOK.md; Flow stills, ElevenLabs voice
-- [DeveeKitchen slate (trend scan)](deveekitchen-slate-trend-scan.md) — slate + live state: tiffin sched 6 Dec, Andhra Short awaiting drag, Swiggy biryani long paused at gate 4
+- [DeveeKitchen slate (trend scan)](deveekitchen-slate-trend-scan.md) — slate + live state: tiffin 6 Dec, Swiggy 20 Dec, tea stall ₹15 split packaged for 3 Jan; tea stall + AP/TG Shorts await owner's Studio upload
 - [DeveeKitchen video skill](deveekitchen-video-skill.md) — load skill deveekitchen-video for any DK video; longs 3–5 min, open with ~10 s stock video + hook beats
-- [DeveeKitchen Shorts style](deveekitchen-shorts-style.md) — photo cards, zoom per district, no burned captions, map below the card
+- [DeveeKitchen Shorts style](deveekitchen-shorts-style.md) — Spice night map palette (never all-green), real-food hook, photo cards, zoom per district, no burned captions
 - [Sarvam second read](sarvam-second-read-indian-languages.md) — Indian-language narration/dialogue gets a Sarvam read before TTS; explainers: video-editor scripts/narration_check.py
 - [agy second QA](agy-second-qa.md) — agy via Multi-CLI QAs every stage and every version; basic issues fixed, improvements discussed; Andhra fixes pending
 - [DeveeKitchen AI image policy](deveekitchen-ai-image-policy.md) — AI food/people only as illustrated historical scenes; present stays real
@@ -11,3 +11,8 @@
 - [Python Decoder plan](python-decoder-channel-plan.md) — weekly Sat long videos + 2 Shorts series; scheduled IDs; CC60 #1 CLAUDE.md Short next
 - [Python Decoder Shorts no avatar](python-decoder-shorts-no-avatar.md) — screen only, code ~1.4×, headline top, captions burned
 - [Shorts hook pass](shorts-hook-pass.md) — every Short: hook-writer mechanisms + vidIQ wording, gain-first hook, payoff on screen
+- [Catchy question titles](deveekitchen-catchy-question-titles.md) — DK thumbs + titles lead with one viewer question ("who makes more?"), number as sub-line
+- [Two economics longs a month](deveekitchen-two-economics-a-month.md) — max 2 money teardown longs/month; Dec = tiffin 6th + biryani 20th
+- [DeveeKitchen reuse Shorts](deveekitchen-reuse-shorts.md) — new type from own videos; tiffin vs biryani head-to-head Short after 20 Dec (target Tue 22 Dec)
+- [Spoken Telugu + conversation hook](deveekitchen-spoken-telugu-conversation-hook.md) — DK narration is everyday spoken Telugu (English words ok), first-person story hook start/end/mid; plain icon charts (no line charts, icon per cost); tea stall long first
+- [Sticker icons on all explainers](sticker-icons-all-explainers.md) — IMPORTANT: icon_style: sticker + motion on every explainer; icon per cost/actor; people as people

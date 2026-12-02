@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import difflib
 import math
+import re
 import unicodedata
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -57,6 +58,62 @@ MIN_NEXT_LEAD_SECONDS = 0.04
 #: measured to go on.
 SECONDS_PER_ESTIMATED_WORD = 0.38
 MIN_ESTIMATED_SCENE_SECONDS = 1.5
+
+
+#: ``silencedetect`` thresholds for TTS clips (no music bed): quieter than this
+#: for at least this long counts as a pause between phrases.
+PAUSE_NOISE_DB = -35
+PAUSE_MIN_SECONDS = 0.12
+#: A word ending in one of these closes a phrase, where the voice may pause.
+PHRASE_END_CHARS = ".?!,;"
+
+_SILENCE_START = re.compile(r"silence_start:\s*(-?[0-9.]+)")
+_SILENCE_END = re.compile(r"silence_end:\s*(-?[0-9.]+)")
+
+
+def parse_silencedetect(stderr: str) -> list[tuple[float, float]]:
+    """(start, end) of each closed silence in ffmpeg ``silencedetect`` stderr."""
+    pauses: list[tuple[float, float]] = []
+    start: float | None = None
+    for line in stderr.splitlines():
+        found_start = _SILENCE_START.search(line)
+        if found_start:
+            start = max(0.0, float(found_start.group(1)))
+            continue
+        found_end = _SILENCE_END.search(line)
+        if found_end and start is not None:
+            end = float(found_end.group(1))
+            if end > start:
+                pauses.append((round(start, 3), round(end, 3)))
+            start = None
+    return pauses
+
+
+def clip_pauses(
+    path: Any,
+    *,
+    noise_db: float = PAUSE_NOISE_DB,
+    min_seconds: float = PAUSE_MIN_SECONDS,
+) -> list[tuple[float, float]]:
+    """Pauses inside one narration clip, as (start, end) seconds into the clip."""
+    from video_editor_ffmpeg.run import RENDER_TIMEOUT_SECONDS, run_ffmpeg
+
+    result = run_ffmpeg(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-nostats",
+            "-i",
+            str(path),
+            "-af",
+            f"silencedetect=noise={noise_db}dB:d={min_seconds}",
+            "-f",
+            "null",
+            "-",
+        ],
+        timeout=RENDER_TIMEOUT_SECONDS,
+    )
+    return parse_silencedetect(result.stderr)
 
 
 @dataclass(frozen=True)
@@ -169,7 +226,7 @@ def _time_for_gap(
     window_end: float,
 ) -> dict[int, tuple[float, float]]:
     """Spread script words across a recognised time window, weighted by length."""
-    weights = [len(_norm(expected_words[idx][0])) for idx in gap_word_indices]
+    weights = [expected_words[idx][2] - expected_words[idx][1] for idx in gap_word_indices]
     total = sum(weights)
     if total == 0:
         return {}
@@ -186,15 +243,39 @@ def _time_for_gap(
 def align_words(
     narrations: Sequence[str],
     recognised: Sequence[Mapping[str, Any]],
+    spoken: Callable[[str], str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Time the display narration using the recognised word stream."""
+    """Time the display narration using the recognised word stream.
+
+    ``spoken`` maps display text to what the voice reads (the script's
+    ``pronunciations``). The recognised stream is the *spoken* form, so the
+    alignment runs over it: a short written token read as a long phrase ("33"
+    as "ముప్పై మూడు") owns the whole spoken span, and the next word starts where
+    its own spoken characters start. Output keeps the written words and their
+    written ``start_char``.
+    """
     expected_text = " ".join(narrations)
-    expected_norm = _norm(expected_text)
+    written_words = list(_words_with_spans(expected_text))
+    if spoken is None:
+        expected_words = written_words
+        written_starts = [start for _w, start, _e in written_words]
+    else:
+        expected_words = []
+        written_starts = []
+        cursor = 0
+        for word, start, _end in written_words:
+            width = len(_norm(spoken(word)))
+            expected_words.append((word, cursor, cursor + width))
+            written_starts.append(start)
+            cursor += width
+    expected_norm = (
+        _norm(expected_text)
+        if spoken is None
+        else "".join(_norm(spoken(w)) for w, _s, _e in written_words)
+    )
     recognised_norm = "".join(_norm(str(word.get("word", ""))) for word in recognised)
     blocks = _matching_blocks(expected_norm, recognised_norm)
     spans = _recognised_spans(recognised)
-
-    expected_words = list(_words_with_spans(expected_text))
 
     # Leading and interior expected gaps whose corresponding recognised gap
     # contains real characters: give the script words inside them timings
@@ -266,18 +347,24 @@ def align_words(
         )
 
     timed: list[dict[str, Any]] = []
-    for idx, (display_word, start_char, _end_char) in enumerate(expected_words):
+    for idx, (display_word, spoken_start, spoken_end_char) in enumerate(expected_words):
         if idx in override_timings:
             start, end = override_timings[idx]
         else:
-            mapped = _offset_to_time(start_char, blocks, spans)
+            mapped = _offset_to_time(spoken_start, blocks, spans)
             if mapped is None:
                 continue
             start, end = mapped
+            if spoken is not None and spoken_end_char - spoken_start > 1:
+                # A substituted word covers several recognised tokens: it ends
+                # where its last spoken character ends.
+                last = _offset_to_time(spoken_end_char - 1, blocks, spans)
+                if last is not None and last[1] > end:
+                    end = last[1]
         timed.append(
             {
                 "word": display_word,
-                "start_char": start_char,
+                "start_char": written_starts[idx],
                 "start": round(start, 3),
                 "end": round(end, 3),
             }
@@ -485,6 +572,107 @@ def sentence_cuts_check(timings: Sequence[SceneTiming]) -> CutCheck:
     )
 
 
+#: A phrase end further than this from every pause (vs. its proportional
+#: estimate) stays unmatched rather than dragging its words across the clip.
+PAUSE_MATCH_MAX_SECONDS = 1.5
+#: Cost of leaving a phrase end without a pause: a comma often has none, a
+#: sentence end nearly always has one, so skipping it is dearer.
+COMMA_SKIP_COST = 0.6
+SENTENCE_SKIP_COST = 1.4
+
+
+def _match_phrase_ends(
+    ends: Sequence[tuple[int, float, bool]],
+    pauses: Sequence[tuple[float, float]],
+) -> list[tuple[int, tuple[float, float]]]:
+    """Order-preserving, globally cheapest pairing of phrase ends with pauses.
+
+    ``ends`` is (word index, proportional time estimate, is sentence end).
+    Both sequences are in time order and a pairing may not cross, so one
+    comma without a pause cannot shift every later phrase onto the wrong
+    silence. Each pair costs |estimate - pause midpoint| and is rejected when
+    that exceeds ``PAUSE_MATCH_MAX_SECONDS``; an unmatched end costs
+    ``COMMA_SKIP_COST`` / ``SENTENCE_SKIP_COST``; unused pauses are free.
+    """
+    n, m = len(ends), len(pauses)
+    if n == 0 or m == 0:
+        return []
+    mids = [(p[0] + p[1]) / 2 for p in pauses]
+    skip = [SENTENCE_SKIP_COST if e[2] else COMMA_SKIP_COST for e in ends]
+    inf = float("inf")
+    # best[i][j]: cheapest cost for the first i ends using only the first j pauses
+    best = [[0.0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        best[i][0] = best[i - 1][0] + skip[i - 1]
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            options = [best[i - 1][j] + skip[i - 1], best[i][j - 1]]
+            distance = abs(ends[i - 1][1] - mids[j - 1])
+            if distance <= PAUSE_MATCH_MAX_SECONDS:
+                options.append(best[i - 1][j - 1] + distance)
+            best[i][j] = min(options)
+    matched: list[tuple[int, tuple[float, float]]] = []
+    i, j = n, m
+    while i > 0 and j > 0:
+        distance = abs(ends[i - 1][1] - mids[j - 1])
+        if (
+            distance <= PAUSE_MATCH_MAX_SECONDS
+            and best[i][j] == best[i - 1][j - 1] + distance
+            and best[i][j] != inf
+        ):
+            matched.append((ends[i - 1][0], pauses[j - 1]))
+            i, j = i - 1, j - 1
+        elif best[i][j] == best[i][j - 1]:
+            j -= 1
+        else:
+            i -= 1
+    matched.reverse()
+    return matched
+
+
+def _speech_stretches(
+    words: Sequence[str],
+    weights: Sequence[int],
+    length: float,
+    pauses: Sequence[tuple[float, float]],
+) -> list[tuple[int, int, float, float]]:
+    """(first word, last word, start, end) of each stretch of speech in a clip.
+
+    Without a matched pause that is the whole clip, i.e. the plain spread.
+    """
+    whole = [(0, len(words) - 1, 0.0, length)]
+    if not pauses or len(words) < 2:
+        return whole
+    boundaries = [
+        i
+        for i, word in enumerate(words[:-1])
+        if word.rstrip("\"')]}”’").endswith(tuple(PHRASE_END_CHARS))
+    ]
+    total = float(sum(weights))
+    usable = sorted(p for p in pauses if p[1] > 0.0 and p[0] < length)
+    matched = _match_phrase_ends(
+        [
+            (
+                boundary,
+                length * sum(weights[: boundary + 1]) / total,
+                words[boundary].rstrip("\"')]}”’")[-1] in ".?!",
+            )
+            for boundary in boundaries
+        ],
+        usable,
+    )
+    if not matched:
+        return whole
+    stretches: list[tuple[int, int, float, float]] = []
+    first, low = 0, 0.0
+    for boundary, (p_start, p_end) in matched:
+        high = min(max(p_start, low), length)
+        stretches.append((first, boundary, low, high))
+        first, low = boundary + 1, min(p_end, length)
+    stretches.append((first, len(words) - 1, low, max(low, length)))
+    return stretches
+
+
 def per_scene_timings(
     narrations: Sequence[str],
     durations: Sequence[float],
@@ -493,6 +681,7 @@ def per_scene_timings(
     lead: float = PER_SCENE_LEAD_SECONDS,
     ids: Sequence[str] | None = None,
     spoken: Callable[[str], str] | None = None,
+    pauses: Sequence[Sequence[tuple[float, float]]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[SceneTiming]]:
     """Words and scene timings for clips joined with ``gap`` seconds between them.
 
@@ -504,6 +693,12 @@ def per_scene_timings(
     ``spoken`` maps a display word to what the voice actually reads (numbers,
     currencies). When given, its normalised length is what weights the word, so
     a short "₹4,218" that is spoken as a long phrase does not finish too early.
+
+    ``pauses`` holds, per clip, the (start, end) of each detected silence. Phrase
+    boundaries (words ending in ``PHRASE_END_CHARS``) are matched in order to the
+    pause nearest their character-proportional position, and words are spread
+    only across the speech between pauses. A clip with no usable pause keeps
+    the plain character-count spread.
     """
     if len(narrations) != len(durations):
         raise ValueError(f"{len(narrations)} narrations for {len(durations)} clip lengths")
@@ -515,21 +710,31 @@ def per_scene_timings(
 
     words: list[dict[str, Any]] = []
     grouped: list[list[dict[str, Any]]] = []
-    for text, offset, length in zip(narrations, offsets, durations, strict=True):
+    for index, (text, offset, length) in enumerate(
+        zip(narrations, offsets, durations, strict=True)
+    ):
         spans = _words_with_spans(text) or [(text, 0, 1)]
         weights = [
             max(1, len(_norm(spoken(word))) if spoken is not None else end - start)
             for word, start, end in spans
         ]
-        total = float(sum(weights))
-        at = offset
+        stretches = _speech_stretches(
+            [word for word, _s, _e in spans],
+            weights,
+            float(length),
+            list(pauses[index]) if pauses is not None and index < len(pauses) else [],
+        )
         scene_words = []
-        for (word, _start, _end), weight in zip(spans, weights, strict=True):
-            end = at + float(length) * weight / total
-            entry = {"word": word, "start": round(at, 3), "end": round(end, 3)}
-            entry["spoken_end"] = entry["end"]
-            scene_words.append(entry)
-            at = end
+        for first, last, low, high in stretches:
+            at = offset + low
+            stretch_total = float(sum(weights[first : last + 1]))
+            for position in range(first, last + 1):
+                word = spans[position][0]
+                end = at + (high - low) * weights[position] / stretch_total
+                entry = {"word": word, "start": round(at, 3), "end": round(end, 3)}
+                entry["spoken_end"] = entry["end"]
+                scene_words.append(entry)
+                at = end
         scene_words[-1]["end"] = scene_words[-1]["spoken_end"] = round(offset + float(length), 3)
         grouped.append(scene_words)
         words.extend(scene_words)

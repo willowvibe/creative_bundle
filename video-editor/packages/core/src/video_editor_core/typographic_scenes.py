@@ -33,6 +33,7 @@ import html
 import math
 import re
 from collections.abc import Callable, Mapping, Sequence
+from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Any
 
@@ -45,7 +46,15 @@ from video_editor_core.cues import (
 )
 from video_editor_core.designs import DesignTokens
 from video_editor_core.fonts import font_stack
-from video_editor_core.icons import IconError, icon_svg
+from video_editor_core.icons import (
+    COIN_DELAY_SECONDS,
+    COIN_LAND_SECONDS,
+    IconError,
+    check_style,
+    icon_html,
+    icon_motion_css,
+    icon_sticker_css,
+)
 from video_editor_core.iso_svg import (
     COS30,
     Bounds,
@@ -254,15 +263,87 @@ def _word_markup(text: str) -> str:
     )
 
 
-def _icon_markup(props_or_bar: Mapping[str, Any], *, where: str) -> str:
+#: ``(icon_style, icon_motion)`` of the scene being laid out. The layouts share
+#: one signature, so the script's look reaches their icons through this.
+_ICON_MODE: ContextVar[tuple[str, bool]] = ContextVar("icon_mode", default=("line", False))
+#: Sticker icons are about 1.5x the line size: they carry their own keyline and shadow.
+STICKER_SCALE = 1.5
+
+
+def _icon_mode(icon_style: str = "line", icon_motion: bool | None = None) -> tuple[str, bool]:
+    """``(style, motion)``: motion defaults on for sticker, off for line."""
+    try:
+        style = check_style(icon_style)
+    except IconError as exc:
+        raise SceneRenderError(str(exc)) from exc
+    return style, (style == "sticker") if icon_motion is None else bool(icon_motion)
+
+
+def _sticker_class() -> str:
+    """``" is-sticker"`` while the scene uses sticker icons, else ``""``."""
+    return " is-sticker" if _ICON_MODE.get()[0] == "sticker" else ""
+
+
+def _icon_markup(
+    props_or_bar: Mapping[str, Any], *, where: str, pulse: bool = False, coin: bool = False
+) -> str:
     """The inline icon named by ``icon``, or ``""``; a bad name is a scene error."""
     name = str(props_or_bar.get("icon") or "").strip()
     if not name:
         return ""
+    style, motion = _ICON_MODE.get()
     try:
-        return icon_svg(name)
+        return icon_html(name, style, motion=motion, pulse=pulse, coin=coin)
     except IconError as exc:
         raise SceneRenderError(f"{where}: {exc}") from exc
+
+
+def _row_icon(entry: Any, *, where: str, pulse: bool = False, coin: bool = False) -> str:
+    """A row's ``icon`` as an inline ``typo-row-icon`` span, or ``""`` (bad name raises)."""
+    if not isinstance(entry, Mapping):
+        return ""
+    icon = _icon_markup(entry, where=where, pulse=pulse, coin=coin)
+    if not icon:
+        return ""
+    return f'<span class="typo-row-icon{_sticker_class()}">{icon}</span>'
+
+
+def icon_errors(props: Mapping[str, Any], layout: str, icon_style: str = "line") -> str | None:
+    """Why an ``icon`` name in a waterfall, sequence, big_stat or bar_compare is unknown.
+
+    Checked against the ``icon_style`` set. Lets the script loader reject a
+    typo before any render; the renderer raises the same message.
+    """
+    try:
+        token = _ICON_MODE.set(_icon_mode(icon_style, False))
+    except SceneRenderError as exc:
+        return str(exc)
+    try:
+        return _icon_errors(props, layout)
+    finally:
+        _ICON_MODE.reset(token)
+
+
+def _icon_errors(props: Mapping[str, Any], layout: str) -> str | None:
+    entries: list[tuple[str, Any]] = []
+    if layout == "big_stat":
+        entries.append(("big_stat", props))
+    elif layout == "bar_compare":
+        for position, bar in enumerate(props.get("bars") or [], start=1):
+            entries.append((f"bar_compare bar {position}", bar))
+    elif layout == "waterfall":
+        entries += [("waterfall `start`", props.get("start")), ("waterfall `end`", props.get("end"))]
+        for position, step in enumerate(props.get("steps") or [], start=1):
+            entries.append((f"waterfall step {position}", step))
+    elif layout == "sequence":
+        for position, step in enumerate(props.get("steps") or [], start=1):
+            entries.append((f"sequence step {position}", step))
+    for where, entry in entries:
+        try:
+            _row_icon(entry, where=where)
+        except SceneRenderError as exc:
+            return str(exc)
+    return None
 
 
 BIG_STAT_ALIGNS = ("center", "top")
@@ -326,7 +407,7 @@ def _big_stat(
     head += '<span class="typo-rule"></span>'
     icon = _icon_markup(props, where="big_stat")
     if icon:
-        head = f'<span class="typo-icon">{icon}</span>{head}'
+        head = f'<span class="typo-icon{_sticker_class()}">{icon}</span>{head}'
     items = [_Item(head, cue=cue, opening=True)]
     if sub:
         items.append(_Item(html.escape(sub), class_name="typo-line typo-sub"))
@@ -369,7 +450,7 @@ def _bar_compare(
         unit = html.escape(str(bar.get("unit") or ""))
         icon = _icon_markup(bar, where="bar_compare bar")
         if icon:
-            label = f'<span class="typo-icon typo-icon-bar">{icon}</span>{label}'
+            label = f'<span class="typo-icon typo-icon-bar{_sticker_class()}">{icon}</span>{label}'
         percent = max(4.0, 100.0 * value / largest)
         formatted = f"{value:g}"
         amount = unit.replace("{v}", formatted) if "{v}" in unit else f"{formatted}{unit}"
@@ -456,7 +537,8 @@ def _sequence(
     if not isinstance(focus, bool):
         raise SceneRenderError(f"sequence `focus` must be true or false, got {focus!r}")
     entries: list[tuple[str, str, str]] = []
-    for raw in steps:
+    for position, raw in enumerate(steps, start=1):
+        row_icon = _row_icon(raw, where=f"sequence step {position}")
         if isinstance(raw, Mapping):
             text = str(raw.get("label") or "").strip()
             # Like a bar, a step may name the spoken phrase separately when its
@@ -464,6 +546,7 @@ def _sequence(
             # with ``cue: false`` when the voice never says it.
             cue = declared_cue(raw.get("cue"), text)
             label = _highlighted(text, raw.get("highlight")) if text else ""
+            label = row_icon + label if text else ""
         else:
             text = str(raw or "").strip()
             cue = text
@@ -592,14 +675,21 @@ def _number(value: Any, where: str) -> float:
     return number
 
 
+def _decimals_option(value: Any, where: str) -> int:
+    """An explicit ``decimals:`` option: a whole number from 0 to 2."""
+    if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 2:
+        raise SceneRenderError(f"{where} `decimals` must be 0, 1 or 2, got {value!r}")
+    return value
+
+
 def _decimals(*values: Any) -> int:
-    """Decimal places the authored numbers use (at most 2)."""
+    """Decimal places the authored numbers use: 0, or 2 (paise) once any has a fraction."""
     places = 0
     for value in values:
         text = str(value).replace(",", "").strip()
         if "." in text and "e" not in text.lower():
             places = max(places, len(text.split(".", 1)[1].rstrip("0")))
-    return min(places, 2)
+    return 2 if places else 0
 
 
 def indian_number(value: float, decimals: int = 0) -> str:
@@ -701,6 +791,23 @@ def _waterfall(
         steps.append((label, value, declared_cue(raw.get("cue"), label)))
     end_raw = props.get("end")
     end_label, _ = _label_entry(end_raw, "waterfall `end`", need_value=False)
+    start_cue = declared_cue(props["start"].get("cue"), "")
+    end_cue = declared_cue(end_raw.get("cue"), "")
+    # An icon pulses when the narration says its cue; the end item's icon also
+    # catches a coin (``coin: false`` opts out).
+    row_icons = [
+        _row_icon(props["start"], where="waterfall `start`", pulse=bool(start_cue)),
+        *(
+            _row_icon(raw, where=f"waterfall step {n}", pulse=bool(steps[n - 1][2]))
+            for n, raw in enumerate(raw_steps, 1)
+        ),
+        _row_icon(
+            end_raw,
+            where="waterfall `end`",
+            pulse=bool(end_cue),
+            coin=end_raw.get("coin") is not False,
+        ),
+    ]
     mismatch = waterfall_end_error(props)
     if mismatch:
         raise SceneRenderError(mismatch)
@@ -710,6 +817,8 @@ def _waterfall(
         start_value if not isinstance(props["start"], Mapping) else props["start"].get("value"),
         *(raw.get("value") for raw in raw_steps),
     )
+    if props.get("decimals") is not None:
+        places = _decimals_option(props["decimals"], "waterfall")
 
     # Levels the running total passes through; every bar is a span between two.
     levels = [start_value]
@@ -721,11 +830,7 @@ def _waterfall(
     spans.append((0.0, levels[-1], "is-total"))
     labels = [start_label, *(label for label, _, _ in steps), end_label]
     shown = [start_value, *(value for _, value, _ in steps), levels[-1]]
-    cues = [
-        declared_cue(props["start"].get("cue"), ""),
-        *(cue for _, _, cue in steps),
-        declared_cue(end_raw.get("cue"), ""),
-    ]
+    cues = [start_cue, *(cue for _, _, cue in steps), end_cue]
 
     if _choice(props, "style", WATERFALL_STYLES) == "isometric":
         return _waterfall_iso(
@@ -738,9 +843,12 @@ def _waterfall(
             cues=cues,
             unit=unit,
             places=places,
+            row_icons=row_icons,
         )
 
     top, bottom = 14.0, 78.0
+    if any(row_icons):
+        top, bottom = 12.0, 68.0  # the icon sits between the bars and the label
     low = min(0.0, *levels)
     high = max(0.0, *levels)
     scale = (bottom - top) / ((high - low) or 1.0)
@@ -784,10 +892,18 @@ def _waterfall(
             f'bottom:{100.0 - y_top + 1.4:.2f}%;font-size:calc(var(--cw) * {label_size * 0.78:.4f})">'
             f"{html.escape(text)}</div>"
         )
+        icon_cw = min(slot * 0.6, 9.0) / 100.0
+        if _ICON_MODE.get()[0] == "sticker":
+            icon_cw = min(icon_cw * STICKER_SCALE, slot * 0.92 / 100.0)
+        size = f"calc(var(--cw) * {icon_cw:.4f})"
+        icon_style = f' style="width:{size};height:{size};--ico:{size}"'
+        icon_markup = re.sub(
+            r'(class="typo-row-icon[^"]*")', r"\g<1>" + icon_style, row_icons[position], count=1
+        )
         parts.append(
             f'<div class="typo-wf-label" style="left:{position * slot:.2f}%;width:{slot:.2f}%;'
             f'top:{bottom + 3.0:.2f}%;font-size:calc(var(--cw) * {label_size:.4f})">'
-            f"{html.escape(labels[position])}</div>"
+            f"{icon_markup}{html.escape(labels[position])}</div>"
         )
         items.append(_Item("".join(parts), cue=cues[position], class_name=_chart_class("wf")))
     return items, ""
@@ -1958,7 +2074,7 @@ def _bar_compare_iso(
         unit = html.escape(str(bar.get("unit") or ""))
         icon = _icon_markup(bar, where="bar_compare bar")
         if icon:
-            label = f'<span class="typo-icon typo-icon-bar">{icon}</span>{label}'
+            label = f'<span class="typo-icon typo-icon-bar{_sticker_class()}">{icon}</span>{label}'
         formatted = f"{value:g}"
         amount = unit.replace("{v}", formatted) if "{v}" in unit else f"{formatted}{unit}"
         cx = x + w / 2
@@ -2030,6 +2146,7 @@ def _waterfall_iso(
     cues: Sequence[str],
     unit: str,
     places: int,
+    row_icons: Sequence[str] = (),
 ) -> tuple[list[_Item], str]:
     error = waterfall_style_error(
         {
@@ -2110,7 +2227,8 @@ def _waterfall_iso(
             cx=x + w / 2,
             front_y=board_d,
             z_bottom=-depth,
-            label_html=html.escape(labels[position]),
+            label_html=(row_icons[position] if position < len(row_icons) else "")
+            + html.escape(labels[position]),
             slot_pct=slot_pct,
             size=size * 0.9,
         )
@@ -2222,6 +2340,38 @@ def _word_motion(markup: str, *, index: int, start: float, entry: float, seconds
     return re.sub(r'<span class="typo-word">', style, markup)
 
 
+def _icon_css(index: int, mode: tuple[str, bool], width: int) -> str:
+    """Sticker sizing and shadow, plus the icon animations when ``motion`` is on."""
+    style, motion = mode
+    if style == "line" and not motion:
+        return ""
+    u = _unit(width)
+    scope = f".typo-{index}"
+    css = ""
+    if style == "sticker":
+        big = int(140 * min(u, 1.4) * STICKER_SCALE)
+        bar = int(40 * u * STICKER_SCALE)
+        css += (
+            icon_sticker_css(scope)
+            + f"      {scope} .typo-row-icon.is-sticker {{ width: {1.15 * STICKER_SCALE:.2f}em;\n"
+            f"        height: {1.15 * STICKER_SCALE:.2f}em; --ico: {1.15 * STICKER_SCALE:.2f}em;\n"
+            "        vertical-align: -0.5em; }\n"
+            f"      {scope} .typo-step .typo-row-icon.is-sticker {{ margin-right: 0.2em; }}\n"
+            f"      {scope} .typo-iso-name .typo-row-icon.is-sticker {{ width: 2.8em; height: 2.8em;\n"
+            "        --ico: 2.8em; }\n"
+            f"      {scope} .typo-icon.is-sticker {{ width: {big}px; height: {big}px; --ico: {big}px; }}\n"
+            f"      {scope} .typo-icon-bar.is-sticker {{ width: {bar}px; height: {bar}px;\n"
+            f"        --ico: {bar}px; margin-right: {int(14 * u)}px; }}\n"
+        )
+    if motion:
+        # The shell animates the icon; the plain scale-in would double it.
+        css += (
+            f"      {scope} .typo-icon, {scope} .typo-icon-bar {{ animation: none; }}\n"
+            + icon_motion_css(scope, f"t{index}", ring_px=max(3.0, 4.0 * u))
+        )
+    return css
+
+
 def _base_css(index: int, design: DesignTokens, duration: float, width: int, entry: float) -> str:
     """The per-scene stylesheet; every selector is scoped to ``.typo-{index}``."""
     u = _unit(width)
@@ -2264,6 +2414,9 @@ def _base_css(index: int, design: DesignTokens, duration: float, width: int, ent
         color: {palette.accent};
         animation: tp_icon_{index} {entry * 1.6:.3f}s ease-out var(--d, 0s) both; }}
       .typo-{index} .typo-icon-svg {{ display: block; width: 100%; height: 100%; }}
+      .typo-{index} .typo-row-icon {{ display: inline-block; width: 1.15em; height: 1.15em;
+        margin-right: 0.3em; vertical-align: -0.2em; flex: none; }}
+      .typo-{index} .typo-step .typo-row-icon {{ margin-right: 0.35em; }}
       .typo-{index} .typo-icon-bar {{ display: inline-block; width: {int(40 * u)}px;
         height: {int(40 * u)}px; margin: 0 {int(10 * u)}px 0 0; vertical-align: middle;
         animation-name: tp_icon_{index}; }}
@@ -2355,6 +2508,9 @@ def _chart_css(index: int, design: DesignTokens, width: int, entry: float) -> st
         font-weight: {design.type.display_weight}; line-height: 1.1; white-space: nowrap; }}
       .typo-{index} .typo-wf-label {{ text-align: center; line-height: 1.2;
         overflow-wrap: anywhere; color: {palette.ink}; }}
+      .typo-{index} .typo-wf-label .typo-row-icon,
+      .typo-{index} .typo-iso-name .typo-row-icon {{ display: block; width: 1.9em; height: 1.9em;
+        margin: 0 auto 0.2em; }}
       @keyframes tp_dnsweep_{index} {{ from {{ stroke-dasharray: 0 1; }} }}
       .typo-{index} .typo-chart-dn {{ --r: 0.8; --cw: min(92cqw, 76cqh);
         {dn_vars} }}
@@ -2422,6 +2578,7 @@ def _layout_items(
     duration: float,
     width: int,
     entry: float,
+    icon_mode: tuple[str, bool] = ("line", False),
 ) -> tuple[list[_Item], str, float]:
     """Dispatch ``scene``'s layout and return its items, extra CSS and length.
 
@@ -2437,7 +2594,11 @@ def _layout_items(
             f"choose one of {sorted(_LAYOUTS)}"
         )
     seconds = _seconds(duration)
-    items, extra_css = layout_fn(props, scene, index, seconds, width, entry)
+    token = _ICON_MODE.set(icon_mode)
+    try:
+        items, extra_css = layout_fn(props, scene, index, seconds, width, entry)
+    finally:
+        _ICON_MODE.reset(token)
     return items, extra_css, seconds
 
 
@@ -2569,8 +2730,13 @@ def render_typographic(
     width: int = 1080,
     words: Sequence[Mapping[str, Any]] | None = None,
     extra_stage_html: str = "",
+    icon_style: str = "line",
+    icon_motion: bool | None = None,
 ) -> SceneRender:
     """Render ``scene`` for the compiler; ``index`` scopes every selector.
+
+    ``icon_style`` is ``line`` or ``sticker``; ``icon_motion`` (default: on for
+    sticker, off for line) animates the icons from the items' reveal times.
 
     ``extra_stage_html`` is appended inside the stage after the layout's items
     (a big_stat's text-beat slot); it carries its own static wrapper and is
@@ -2578,8 +2744,9 @@ def render_typographic(
     """
     index = int(index)
     entry = _entry_seconds(design)
+    mode = _icon_mode(icon_style, icon_motion)
     items, extra_css, seconds = _layout_items(
-        scene, index=index, duration=duration, width=width, entry=entry
+        scene, index=index, duration=duration, width=width, entry=entry, icon_mode=mode
     )
     cues = _cue_map(items)
     times = resolve_item_times(scene, cues, words)
@@ -2628,6 +2795,11 @@ def render_typographic(
             item_html = _word_motion(
                 item_html, index=index, start=delay, entry=entry, seconds=seconds
             )
+        if 'data-coin="1"' in item_html:
+            # The coin lands COIN_DELAY + fall seconds after the item appears;
+            # the audio adapter reads this moment to time the coin sound.
+            landing = delay + COIN_DELAY_SECONDS + COIN_LAND_SECONDS
+            item_html = item_html.replace('data-coin="1"', f'data-coin-at="{landing:.3f}"')
         rendered.append(item_html)
     body = "".join(
         f'<div class="{item.class_name}" '
@@ -2658,5 +2830,6 @@ def render_typographic(
         + (_iso_css(index, design, width, entry, calc=has_calc) if iso else "")
         + extra_css
         + bar_css
-        + "".join(motion_css),
+        + "".join(motion_css)
+        + _icon_css(index, mode, width),
     )

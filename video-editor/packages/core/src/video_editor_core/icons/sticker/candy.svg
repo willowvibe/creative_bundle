@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" overflow="visible">
+<g class="sk-key">
+<path d="M22 26l10 5v12l-10 5-10-5V31z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/>
+<path d="M42 26l10 5v12l-10 5-10-5V31z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/>
+<path d="M32 10l10 5v12l-10 5-10-5V15z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/>
+<path d="M32 38l10 5v12l-10 5-10-5V43z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/>
+</g>
+<g class="sk-art">
+<g id="cube-a"><path d="M22 26l10 5-10 5-10-5z" fill="#FFFFFF"/><path d="M12 31l10 5v12l-10-5z" fill="#DCE6EF"/><path d="M22 36l10-5v12l-10 5z" fill="#C3D1DE"/></g>
+<g><path d="M42 26l10 5-10 5-10-5z" fill="#FFFFFF"/><path d="M32 31l10 5v12l-10-5z" fill="#DCE6EF"/><path d="M42 36l10-5v12l-10 5z" fill="#C3D1DE"/></g>
+<g><path d="M32 10l10 5-10 5-10-5z" fill="#FFFFFF"/><path d="M22 15l10 5v12l-10-5z" fill="#DCE6EF"/><path d="M32 20l10-5v12l-10 5z" fill="#C3D1DE"/></g>
+<g><path d="M32 38l10 5-10 5-10-5z" fill="#FFFFFF"/><path d="M22 43l10 5v12l-10-5z" fill="#DCE6EF"/><path d="M32 48l10-5v12l-10 5z" fill="#C3D1DE"/></g>
+<path d="M12 31l10 5 10-5-10-5zM32 31l10 5 10-5-10-5zM22 15l10 5 10-5-10-5zM22 43l10 5 10-5-10-5z" fill="none" stroke="#B8C6D4" stroke-width="1" stroke-linejoin="round"/>
+<path d="M54 12l1.6 3.4L59 17l-3.4 1.6L54 22l-1.6-3.4L49 17l3.4-1.6z" fill="#F4B92A"/>
+<path d="M9 14l1.2 2.6 2.6 1.2-2.6 1.2L9 21.6l-1.2-2.6L5.2 17.8l2.6-1.2z" fill="#F4B92A"/>
+</g>
+</svg>

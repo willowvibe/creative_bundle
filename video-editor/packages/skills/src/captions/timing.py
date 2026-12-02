@@ -174,6 +174,37 @@ def _merge_orphan_lines(lines: list[CaptionLine]) -> list[CaptionLine]:
     return merged
 
 
+def _merge_trailing_single_word_lines(
+    lines: list[CaptionLine],
+    style: CaptionStyle,
+) -> list[CaptionLine]:
+    """Merge a sentence's lone final word into the line before it.
+
+    Keep the previous line's start and take the orphan's end. If the merged
+    text would exceed ``max_chars`` by more than ~25%, move the previous line's
+    last word across so both lines have at least two words.
+    """
+    merged: list[CaptionLine] = []
+    for line in lines:
+        if (
+            len(line.words) == 1
+            and _ends_sentence(line.text)
+            and merged
+            and not _ends_sentence(merged[-1].text)
+            and line.start - merged[-1].end <= style.max_gap
+        ):
+            previous = merged[-1]
+            combined = " ".join(word.text for word in [*previous.words, *line.words])
+            if len(combined) <= style.max_chars * 1.25 or len(previous.words) < 3:
+                previous.words.extend(line.words)
+            else:
+                moved = previous.words.pop()
+                merged.append(CaptionLine(words=[moved, *line.words]))
+            continue
+        merged.append(line)
+    return merged
+
+
 def _group_words_to_lines(
     words: list[CaptionWord],
     style: CaptionStyle,
@@ -196,7 +227,7 @@ def _group_words_to_lines(
     for chunk in _chunks(words, style):
         for frame in _balanced_frames(chunk, style):
             lines.append(CaptionLine(words=list(frame)))
-    return _merge_orphan_lines(lines)
+    return _merge_trailing_single_word_lines(_merge_orphan_lines(lines), style)
 
 
 def generate_caption_words(

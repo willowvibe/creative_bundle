@@ -184,3 +184,12 @@ def test_the_headline_leaves_room_for_marks_below_the_line() -> None:
     result = _render([{"state": "Kerala"}])
     rule = re.search(r"\.map-headline \{([^}]*)\}", result.css).group(1)
     assert "padding-bottom" in rule
+
+
+def test_the_headline_line_box_fits_telugu_glyphs() -> None:
+    import re
+
+    result = _render([{"state": "Kerala"}])
+    rule = re.search(r"\.map-headline \{([^}]*)\}", result.css).group(1)
+    # Room above the line for Telugu vowel signs, without growing the title block.
+    assert re.search(r"padding-top:[1-9]", rule)

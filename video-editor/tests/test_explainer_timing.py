@@ -1,11 +1,15 @@
 from __future__ import annotations
 
+import re
+
 import pytest
 from video_editor_pipelines.explainer_timing import (
     FINAL_TAIL_SECONDS,
     LEAD_IN_SECONDS,
     align_words,
     derive_scene_timings,
+    parse_silencedetect,
+    per_scene_timings,
     sentence_cuts_check,
     spread_pinned_tail,
 )
@@ -382,3 +386,143 @@ def test_sentence_cut_check_passes_the_best_cut_a_short_pause_allows():
     timings = derive_scene_timings(["Look on the east.", "The north."], words)
     check = sentence_cuts_check(timings)
     assert check.ok and "scene_1" in check.detail
+
+
+def test_align_words_times_a_substituted_token_over_its_whole_spoken_span():
+    # "33" is written with 2 characters but spoken as 12; the word after it
+    # must start where its own spoken characters start, not inside the span.
+    pronunciations = {"33": "ముప్పైమూడుగాఉన్న"[:12]}
+    spoken_33 = pronunciations["33"]
+    assert len(spoken_33) == 12
+
+    def say(text: str) -> str:
+        return " ".join(pronunciations.get(token, token) for token in text.split())
+
+    # one recognised token per 3 characters, 0.1 s each, after "cost" (0-0.4)
+    recognised = spoken(("cost", 0.0, 0.4))
+    for index in range(4):
+        recognised.append(
+            {
+                "word": spoken_33[index * 3 : index * 3 + 3],
+                "start": round(0.4 + index * 0.1, 3),
+                "end": round(0.5 + index * 0.1, 3),
+            }
+        )
+    recognised += spoken(("mulugu", 0.8, 1.2))
+
+    words = align_words(["cost 33 mulugu"], recognised, spoken=say)
+
+    assert [w["word"] for w in words] == ["cost", "33", "mulugu"]
+    assert words[0]["start"] == 0.0
+    assert words[1]["start"] == 0.4
+    assert words[1]["spoken_end"] == 0.8  # spans the whole substitution
+    assert words[2]["start"] == 0.8
+    # start_char stays in written offsets
+    assert [w["start_char"] for w in words] == [0, 4, 6]
+
+
+SILENCE_STDERR = """\
+[silencedetect @ 0x1] silence_start: 5.61
+[silencedetect @ 0x1] silence_end: 6.21 | silence_duration: 0.6
+[silencedetect @ 0x1] silence_start: 6.56
+[silencedetect @ 0x1] silence_end: 6.91 | silence_duration: 0.35
+[silencedetect @ 0x1] silence_start: 9.9
+"""
+
+
+def test_parse_silencedetect_pairs_starts_and_ends():
+    assert parse_silencedetect(SILENCE_STDERR) == [(5.61, 6.21), (6.56, 6.91)]
+    assert parse_silencedetect("") == []
+
+
+def test_per_scene_timings_start_the_next_sentence_after_the_pause():
+    text = "aaaa bbbb. cccc dddd"
+    words, _ = per_scene_timings([text], [4.0], pauses=[[(1.5, 2.5)]])
+    by = {w["word"]: w for w in words}
+    assert by["cccc"]["start"] == pytest.approx(2.5, abs=0.01)
+    assert by["bbbb."]["end"] == pytest.approx(1.5, abs=0.01)
+    assert words[-1]["end"] == pytest.approx(4.0, abs=0.01)
+
+
+def test_per_scene_timings_match_phrases_to_the_nearest_unused_pause():
+    text = "aa bb. cc, dd ee"
+    pauses = [(0.8, 1.2), (1.9, 2.2), (3.2, 3.4)]
+    words, _ = per_scene_timings([text], [5.0], pauses=[pauses])
+    by = {w["word"]: w for w in words}
+    # the early pause (0.8-1.2) is left over; each boundary takes its nearest
+    assert by["cc,"]["start"] == pytest.approx(2.2, abs=0.01)
+    assert by["dd"]["start"] == pytest.approx(3.4, abs=0.01)
+
+
+def test_per_scene_timings_without_usable_pauses_are_unchanged():
+    text = "aaaa bbbb. cccc dddd"
+    plain, plain_timings = per_scene_timings([text, text], [4.0, 3.0])
+    for pauses in (None, [], [[], []], [[(0.5, 0.9)], []]):
+        words, timings = per_scene_timings([text, text], [4.0, 3.0], pauses=pauses)
+        if pauses == [[(0.5, 0.9)], []]:
+            continue
+        assert words == plain and timings == plain_timings
+    # no phrase boundary to match: plain spread even with a pause present
+    one, _ = per_scene_timings(["aaaa bbbb cccc"], [3.0])
+    flat, _ = per_scene_timings(["aaaa bbbb cccc"], [3.0], pauses=[[(1.0, 1.4)]])
+    assert one == flat
+
+
+# tea-stall-anna-v1 scene 9 (Telugu): 11 phrase ends but only 9 interior pauses, since
+# "అద్దె," and "మిల్లుకి," are spoken without one. Greedy nearest-pause matching gave a comma the
+# sentence-end pause and pushed every later phrase about one phrase late (the last words
+# collapsed onto the clip end). Pauses are silencedetect output on the real clip.
+_S9_TEXT = (
+    "ఇప్పుడు మొత్తం ₹15 ఒక్కసారి చూద్దాం. పాల రైతుకి ₹3.15 వెళ్తాయి, గ్యాస్‌కి ₹1.55. "
+    "హెల్పర్‌కి ₹1.50, డెయిరీకి ₹1.05 పోతాయి. అద్దె, కప్పుకి కలిపి ₹1.35 పోతది. "
+    "చెరకు రైతుకి 28 పైసలు, మిల్లుకి, టీ కంపెనీకి కలిపి 43 పైసలు వెళ్తాయి. "
+    "ఆకు కోసిన అక్కకి 12 పైసలు వస్తాయి. చివరికి అన్నకి ₹5.57 మిగుల్తది."
+)
+_S9_SPOKEN = {
+    "₹15": "పదిహేను రూపాయలు",
+    "₹3.15": "మూడు రూపాయల పదిహేను పైసలు",
+    "₹1.55": "ఒక రూపాయి యాభై ఐదు పైసలు",
+    "₹1.50": "ఒకటిన్నర రూపాయి",
+    "₹1.05": "ఒక రూపాయి ఐదు పైసలు",
+    "₹1.35": "ఒక రూపాయి ముప్పై ఐదు పైసలు",
+    "₹5.57": "ఐదు రూపాయల యాభై ఏడు పైసలు",
+    "28": "ఇరవై ఎనిమిది",
+    "43": "నలభై మూడు",
+    "12": "పన్నెండు",
+}
+_S9_PAUSES = [
+    (2.984, 3.643), (6.364, 6.962), (9.42, 9.954), (11.643, 12.151), (14.513, 15.116),
+    (18.47, 19.018), (20.98, 21.466), (24.898, 25.388), (27.755, 28.253), (31.824, 32.08),
+]  # fmt: skip
+_S9_LENGTH = 32.08
+#: clip-relative seconds from an STT of the real clip (absolute time - clip start 146.56)
+_S9_TRUTH = {
+    "అద్దె,": 15.2, "కప్పుకి": 15.58, "పోతది.": 18.16, "చెరకు": 19.08, "మిల్లుకి,": 21.58,
+    "ఆకు": 25.52, "అక్కకి": 26.18, "చివరికి": 28.32, "అన్నకి": 28.98, "మిగుల్తది.": 31.4,
+}  # fmt: skip
+
+
+def test_per_scene_timings_comma_without_a_pause_does_not_shift_later_phrases():
+    def read(text: str) -> str:
+        # like ExplainerScript.spoken: swap the listed tokens, keep surrounding punctuation
+        return re.sub(
+            r"[\w₹.]+",
+            lambda m: _S9_SPOKEN.get(m.group(0).rstrip("."), m.group(0).rstrip("."))
+            + ("." if m.group(0).endswith(".") else ""),
+            text,
+        )
+
+    words, _ = per_scene_timings(
+        [_S9_TEXT], [_S9_LENGTH], pauses=[_S9_PAUSES], spoken=read
+    )
+    starts = {word["word"]: word["start"] for word in words}
+    for word, truth in _S9_TRUTH.items():
+        assert abs(starts[word] - truth) < 0.35, (word, starts[word], truth)
+
+
+def test_per_scene_timings_never_pin_a_phrase_end_to_a_far_pause():
+    # the only pause is 3 s from where "aaaa." should end: leave the words spread evenly
+    text = "aaaa. bbbb cccc dddd eeee ffff gggg hhhh"
+    pinned, _ = per_scene_timings([text], [8.0], pauses=[[(5.9, 6.3)]])
+    plain, _ = per_scene_timings([text], [8.0])
+    assert [w["start"] for w in pinned] == [w["start"] for w in plain]

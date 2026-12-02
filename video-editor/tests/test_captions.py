@@ -232,6 +232,18 @@ def test_a_short_number_frame_is_merged_into_the_previous_line() -> None:
     assert any("రోజుకి" in line and "₹583." in line for line in texts), texts
 
 
+def test_a_final_single_word_telugu_line_is_merged_into_its_sentence() -> None:
+    words = [
+        CaptionWord(text="ఇంట్లో", start=0.0, end=0.4),
+        CaptionWord(text="ఎక్కువ.", start=0.4, end=1.0),
+    ]
+    lines = generate_segment_caption_lines(words, 0.0, 1.0, CaptionStyle(max_chars=10))
+
+    assert _line_texts(lines) == ["ఇంట్లో ఎక్కువ."]
+    assert lines[0].start == pytest.approx(0.0)
+    assert lines[0].end == pytest.approx(1.0)
+
+
 def test_a_leading_short_frame_is_merged_into_the_next_line() -> None:
     """An orphan that opens the run has no previous line, so it joins the next."""
     words = [

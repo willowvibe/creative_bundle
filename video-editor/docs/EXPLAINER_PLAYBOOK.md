@@ -37,6 +37,35 @@ text/graphs → animations → stills/stock → audio → captions → rest):
   and screen space; adding a hook scene later renumbers every scene id and re-buys all narration.
 - **Music and SFX stay late**: they never change timing.
 
+## IMPORTANT: sticker icons + motion on every explainer (owner rule, 2026-12-02)
+
+Set **`icon_style: sticker`** in the front matter of every explainer, on any channel or topic, not only
+DeveeKitchen. Give an icon to every cost, actor and quantity on screen: calc and ledger rows, waterfall
+start/steps/end, `bar_compare` bars, `big_stat`, sequence steps.
+
+**What we saw.** The owner compared three styles on the tea stall long: plain line icons, duotone badges and stickers.
+Stickers won clearly. With full-colour drawings, a white keyline and a drop shadow, the chain of people reads at a glance:
+a turbaned dairy farmer, a helper with a towel and steel tumbler, a tea plucker with a basket on her back, a red LPG
+cylinder, a milk van, a stall with an awning. The cards look made for the video, not like a template.
+
+The motion is part of the rule and comes on automatically with stickers:
+- a **pop** entrance on the row's or step's word;
+- a white keyline **drawn in** before the colour fills;
+- small idle loops: steam on the chai, a flickering gas flame, swaying leaves and cane, a bobbing van;
+- a **₹ coin drop** with a coin sound into the waterfall `end` icon (or a calc row with `coin: true`);
+- a red-ring **pulse** when a waterfall step's `cue` is spoken.
+
+Rules that go with it:
+- **People are drawn as people.** Use `farmer`, `helper` and `plucker`, never a leaf or a hand for a person.
+- **When a cost or actor has no sticker, draw one** in the same style before the script locks: 64×64, a
+  `sk-key` keyline group and an `sk-art` colour group in `icons/sticker/`, with a line-style alias.
+  Don't fall back to a line icon inside a sticker video.
+- **Keep a scene light.** At about 1.5× line size a sticker can push a big_stat over the frame: the tea stall
+  scene 2 headline plus icon plus tags overflowed by 39 px. Check `text_overflow` and drop an icon there first.
+- **Sources:** names and design are in `STOCK_EXPLAINERS.md` → "Checked calculations" / icons. The approved
+  look is `video-projects/videos/2026-12-01/tea-stall-anna/design/icon_styles.html` (row C); the engine change is
+  81fd111.
+
 ## Second QA at every stage: agy through Multi-CLI (owner rule, 2026-11-30)
 
 Every stage's check gets a second reviewer: Antigravity (`agy`, Gemini) called through the **Multi-CLI**
@@ -111,6 +140,11 @@ was right about the SRT drift and the Swiggy step, wrong that a scene 8 sentence
 
 ## 1. Research and the number model
 
+- **Run the competitor check before the model.** If a video in the same language already answers the
+  question, the angle changes. Tea stall, 2026-12-02: "how much does the owner keep / break-even cup / per hour" was
+  already a 272K-view Telugu video. We switched to "where does ₹15 go", a per-cup split down the chain to the dairy
+  farmer and the tea plucker, before any model was built.
+
 - Put every input in `research.md` with a source, a date and whether it is a **fact** (dated public
   price) or an **estimate** (labelled so on screen). Owner signs off (`verified_by`, `verified_on`).
 - Write the model as code in the video folder (`tally.py` with `--table`, `--cities`; `test_tally.py`).
@@ -169,6 +203,16 @@ owner reads the Telugu script; every spoken number appears in `tally.py` output.
   when the amount is spoken → tally counts 1.0 s later → the ± pill when the count ends. Write the
   narration so the expression's numbers are said before the result (within 6 s).
 - Two rows with the same amount are fine: each is matched where it is said, in order.
+- **Paise and rounded numbers (83ef04f):**
+  - A row's amount is found in the narration even with trailing zeros ("₹4.20" matches 4.2).
+  - Paise said as a whole number match too ("75 పైసలు" matches 0.75).
+  - When the narration rounds a number the card shows exactly (says "₹67,000", the card shows ₹66,840), give the
+    row `cue: "67,000"`. Without a cue the row falls back to a stagger and lands seconds early. Before 83ef04f
+    every paise row in the tea stall did this, 5–18 s early.
+  - The last row of a scene can't land later than 1.6 s before the scene ends, so a number in the scene's final
+    words shows about 1 s early. Move it earlier in the sentence if it matters.
+- **Keep expressions short.** `₹280 ÷ 25 kg × 4.3 × 2.5 g ÷ 1000` pushed the card 219 px off screen. Write
+  `₹280/రోజు ÷ 25 kg ఆకు` (a `/` or a word makes the evaluator skip it) and put the extra step in a beat.
 - **No `%` in `expr`:** the evaluator reads numbers and `× ÷ + −` only, so `₹289 × 5%` evaluates to 1,445.
   Write `₹289 × 0.05` and put the percent in the label.
 - **The tally is one cash box for the whole video,** whatever its label: a scene's in-tally rows must add
@@ -227,8 +271,11 @@ read each calc card aloud with its narration line.
     `beats_overlay: true` (94dba5b) and check a frame — a bottom tag had shrunk a waterfall to ~55%.
   - Over an illustration, use `place: bottom_right`/`bottom_left` on empty space; `under_calc` landed on the art.
   - Move facts from a big_stat `sub` into tags rather than showing both.
-- Cost scenes carry the `progress:` checklist (front-matter list, scene label) so viewers see how far
-  through the costs they are.
+- `progress:` (the chapter checklist, top-left under the tally) covers the left of a full-width
+  waterfall. It hid the ₹15 and ₹3.15 bars in the tea stall long, so it was dropped. Use it only when no chart
+  scene fills the top-left corner, and check a frame.
+- **A big_stat headline must fit on one line.** "400 కప్పులు" wrapped and pushed "400" off the top. Put
+  the unit in `sub:` (`headline: "400"`, `sub: కప్పులు రోజుకి …`).
 
 **Check:** one sentence per scene saying what is on screen and why.
 
@@ -241,6 +288,14 @@ read each calc card aloud with its narration line.
 - **Review pause frames, not just playback.** Reviewers scrub. Anything mid-tween must still read
   correctly: the tally's ± pill now waits for the count to end for this reason.
 - Photos get a visible Ken Burns (1.00 → 1.10, alternating pan); clips keep their own motion.
+- **Word times can drift a whole phrase (fixed in 83ef04f).**
+  - Per-scene timing pins phrase ends to pauses. A comma with no pause ("అద్దె,") once took the
+    sentence-end pause, and every later word slid 2–6 s. The last four waterfall steps were 2–4 s late.
+  - The matcher is now order-preserving and leaves a comma unpinned when no pause is near.
+  - The fix depends on `pronunciations:` listing **every** spoken number, because the proportional estimate counts
+    spoken characters.
+  - When agy or a frame says something drifts, check it with an STT that gives word timestamps (ElevenLabs
+    Scribe, a few cents). Don't trust the json.
 - Labels that sit close (a mark label and a dot label at the same height) collide; keep labels short
   ("Break-even" with the 152 under it, not "Break-even · 152").
 
@@ -270,6 +325,15 @@ read each calc card aloud with its narration line.
   `illustrated, painterly, soft textured brush style, not photorealistic, no readable text, 16:9` (or 9:16)
   instead of `documentary photo`. No AI deities, idols or temple interiors. Label `ai: true` and turn on
   YouTube's altered/synthetic disclosure.
+- **Shot contact sheet:** 3 frames per clip (15/50/85%), so you can see what the whole clip shows, not one thumbnail.
+  The tea stall review caught:
+  - readable shop phone numbers on a wall;
+  - a Turkish tea pour;
+  - a papaya seller under a "who gets the money" line;
+  - an empty stall under "full busy";
+  - night before morning when the line says 5 AM → 9 PM.
+- Shots within a scene now overlap by 3 frames underneath (83ef04f). Before that, a cut sometimes rendered one black
+  frame (the next video wasn't decoded yet). Run `blackdetect` on the final anyway.
 - **Pin every approved shot as `file:`** before any text edit. The stock cache key includes a
   duration estimated from the narration, so editing a scene's text re-runs its stock search and the
   vision judge may pick something new.
@@ -286,12 +350,17 @@ read each calc card aloud with its narration line.
   later id**, so later scenes can be bought again unless an older run left an entry at that position.
   (The tiffin split of scene 10 cost 901 chars, not the ~170 of the two changed scenes.) To add a visual,
   prefer changing a scene's layout over inserting a scene; if you must insert, do it late in the script.
+- **Test the English words first:** buy one ~280-character line with every English word in the script
+  (about $0.02) and transcribe it back with Scribe. Tea stall: office, full busy, commercial, cylinder,
+  cooperative, dairy, packing, transport, spot and description all came back as English.
 - Read `character_count` before and after each run and report the difference (tiffin: 483 chars for
   eight trimmed scenes, 160 for two review fixes).
 
 ## 9. Music, SFX
 
-- One licensed or generated music bed (`--music-path`), ducked under the voice.
+- One licensed or generated music bed (`--music-path`), ducked under the voice. It fades in over 0.5 s and out
+  over the last 1.5 s (83ef04f). Before that it cut off hard. `music_gain_db:` (default 0) raises or lowers it; the
+  default bed sits about 26 dB under the voice, which reviewers call too quiet.
 - UI sounds are automatic: coin on each tally change (in/out pitch), swoosh on each cut from footage
   to a chart, a low hit on each `big_stat` number. `tally_sound: false` turns all of them off.
 - Per-scene Freesound SFX (`sfx_provider`) stays off for breakdowns: generic per-scene effects fight

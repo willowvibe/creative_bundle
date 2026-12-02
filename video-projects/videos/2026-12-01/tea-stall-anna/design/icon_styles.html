@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<title>DeveeKitchen icon styles · tea stall</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@500;700;800&display=swap');
+  :root{
+    --paper:#F4EDE3; --ink:#1E1A17; --muted:#6E655C;
+    --red:#E0283F; --turmeric:#FFD34D; --terracotta:#A8452F; --indigo:#262F50;
+    --sand:#F3DDA8; --leaf:#3E8E4A; --milk:#5B8FD9; --chai:#B9763A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;width:1920px;min-height:1080px;background:var(--paper);color:var(--ink);
+       font-family:'Noto Sans Telugu',system-ui,sans-serif;padding:44px 70px}
+  h1{margin:0 0 4px;font-size:40px;font-weight:800}
+  .lead{margin:0 0 26px;color:var(--muted);font-size:22px}
+  .row{display:grid;grid-template-columns:300px repeat(6,1fr);align-items:center;
+       padding:18px 0;border-top:2px solid #E2D7C8}
+  .tag{font-size:34px;font-weight:800;line-height:1.1}
+  .tag small{display:block;font-size:19px;font-weight:500;color:var(--muted);margin-top:6px;line-height:1.35}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .cell span{font-size:21px;font-weight:700}
+  .cell b{font-size:24px;font-weight:800;color:var(--terracotta)}
+  svg{overflow:visible}
+
+  /* ---------- A · line (today) ---------- */
+  .A svg{width:92px;height:92px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- B · duotone badge ---------- */
+  .B .badge{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;
+            box-shadow:inset 0 -6px 0 rgba(0,0,0,.07)}
+  .B svg{width:80px;height:80px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .B .f{stroke:none}
+
+  /* ---------- C · flat sticker ---------- */
+  .C svg{width:140px;height:140px;filter:drop-shadow(0 6px 0 rgba(30,26,23,.16))}
+
+  /* ---------- animation lane ---------- */
+  .anim{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin-top:18px;padding-top:22px;border-top:2px solid #E2D7C8}
+  .demo{background:#FFF9F0;border-radius:22px;padding:18px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;
+        box-shadow:0 2px 0 #E2D7C8}
+  .demo .stage{height:150px;display:grid;place-items:center;position:relative;width:100%}
+  .demo h3{margin:0;font-size:24px;font-weight:800}
+  .demo p{margin:0;font-size:18px;color:var(--muted);text-align:center;line-height:1.35;padding:0 8px}
+  .demo svg{width:120px;height:120px}
+
+  /* 1 pop */
+  .pop{animation:pop 3s cubic-bezier(.34,1.56,.64,1) infinite;transform-origin:50% 80%}
+  @keyframes pop{0%{transform:scale(0) rotate(-14deg);opacity:0}14%{transform:scale(1.14) rotate(3deg);opacity:1}
+                 22%,85%{transform:scale(1) rotate(0)}100%{transform:scale(1);opacity:1}}
+  /* 2 draw-on */
+  .draw path,.draw circle{stroke-dasharray:80;stroke-dashoffset:80;animation:draw 3s ease-out infinite}
+  .draw .f{animation:fillin 3s ease-out infinite;opacity:0}
+  @keyframes draw{0%{stroke-dashoffset:80}35%,100%{stroke-dashoffset:0}}
+  @keyframes fillin{0%,30%{opacity:0}50%,100%{opacity:1}}
+  /* 3 alive loops */
+  .steam path{animation:steam 2.2s ease-in-out infinite;opacity:0}
+  .steam path:nth-child(2){animation-delay:.5s}.steam path:nth-child(3){animation-delay:1s}
+  @keyframes steam{0%{transform:translateY(6px);opacity:0}40%{opacity:.9}100%{transform:translateY(-14px);opacity:0}}
+  .flame{animation:flick .35s ease-in-out infinite alternate;transform-origin:50% 100%}
+  @keyframes flick{from{transform:scaleY(.86) scaleX(1.06)}to{transform:scaleY(1.12) scaleX(.94)}}
+  .sway{animation:sway 2.4s ease-in-out infinite;transform-origin:50% 95%}
+  @keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+  /* 4 coin drop */
+  .coin{animation:coin 2.6s cubic-bezier(.5,0,.75,0) infinite}
+  @keyframes coin{0%{transform:translateY(-70px);opacity:0}10%{opacity:1}42%{transform:translateY(0)}
+                  50%{transform:translateY(-14px)}58%,80%{transform:translateY(0);opacity:1}100%{opacity:0}}
+  .catch{animation:catch 2.6s ease-out infinite;transform-origin:50% 100%}
+  @keyframes catch{0%,40%{transform:scale(1)}46%{transform:scale(1.1,.92)}56%,100%{transform:scale(1)}}
+  /* 5 cue pulse */
+  .pulse{animation:pulse 1.6s ease-in-out infinite;transform-origin:50% 50%}
+  @keyframes pulse{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.16)}}
+  .ring{animation:ring 1.6s ease-out infinite;transform-origin:50% 50%;opacity:0}
+  @keyframes ring{0%{transform:scale(.7);opacity:.7}50%,100%{transform:scale(1.35);opacity:0}}
+  .word{font-size:24px;font-weight:800;color:var(--red)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- C · sticker art, 64×64, white keyline via stroke on a back copy -->
+    <g id="c-tea">
+      <path d="M17 24h30l-4 32a4 4 0 0 1-4 3.5H25a4 4 0 0 1-4-3.5z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M17 24h30l-4 32a4 4 0 0 1-4 3.5H25a4 4 0 0 1-4-3.5z" fill="#E8F1F5"/>
+      <path d="M19 33h26l-2.8 23a3 3 0 0 1-3 2.5H24.8a3 3 0 0 1-3-2.5z" fill="var(--chai)"/>
+      <path d="M19 33h26l-.5 4H19.5z" fill="#E7B47A"/>
+      <path d="M17 24h30" stroke="#B8CCD6" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="c-steam" fill="none" stroke="#B8A99A" stroke-width="3" stroke-linecap="round">
+      <path d="M25 17c-3-3 3-5 0-9"/><path d="M32 17c-3-3 3-5 0-9"/><path d="M39 17c-3-3 3-5 0-9"/>
+    </g>
+    <g id="c-milk">
+      <path d="M20 14h24l4 10v30a5 5 0 0 1-5 5H21a5 5 0 0 1-5-5V24z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M20 14h24l4 10v30a5 5 0 0 1-5 5H21a5 5 0 0 1-5-5V24z" fill="#FDFDFB"/>
+      <path d="M16 31h32v12H16z" fill="var(--milk)"/>
+      <path d="M32 33.5c2.8 3.4 4 5.4 4 7a4 4 0 0 1-8 0c0-1.6 1.2-3.6 4-7z" fill="#fff"/>
+      <path d="M20 14h24l4 10H16z" fill="#DCE7F5"/>
+      <path d="M20 14h24l4 10v30a5 5 0 0 1-5 5H21a5 5 0 0 1-5-5V24z" fill="none" stroke="#9DB5D8" stroke-width="2"/>
+    </g>
+    <g id="c-cyl">
+      <rect x="18" y="20" width="28" height="38" rx="9" fill="#fff" stroke="#fff" stroke-width="7"/>
+      <rect x="18" y="20" width="28" height="38" rx="9" fill="var(--red)"/>
+      <rect x="18" y="35" width="28" height="5" fill="#fff" opacity=".9"/>
+      <path d="M24 20v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5z" fill="#8C8F96"/>
+      <rect x="29" y="6" width="6" height="7" rx="1.5" fill="#5B5E66"/>
+      <rect x="22" y="56" width="20" height="5" rx="2" fill="#8F1222"/>
+      <path d="M24 26c0-2 1.5-3 3-3" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".55" fill="none"/>
+    </g>
+    <g id="c-flame">
+      <path d="M32 2c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="#FF8A1F"/>
+      <path d="M32 7c2 3 3 4.5 3 6a3 3 0 0 1-6 0c0-1.5 1-3 3-6z" fill="var(--turmeric)"/>
+    </g>
+    <g id="c-farmer">
+      <path d="M12 60c0-12 9-18 20-18s20 6 20 18z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+      <circle cx="32" cy="27" r="13" fill="#fff" stroke="#fff" stroke-width="7"/>
+      <path d="M12 60c0-12 9-18 20-18s20 6 20 18z" fill="#2F8C83"/>
+      <path d="M26 42l6 8 6-8" fill="#F4EDE3"/>
+      <circle cx="32" cy="28" r="11" fill="#C98A5B"/>
+      <path d="M19 22c2-8 24-8 26 0-4-2-22-2-26 0z" fill="#F28C28"/>
+      <path d="M20 22c4-3 20-3 24 0l-1 3H21z" fill="#E06F12"/>
+      <path d="M27 33c2 1.6 8 1.6 10 0" stroke="#3A2416" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="c-helper">
+      <path d="M12 60c0-12 9-18 20-18s20 6 20 18z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+      <circle cx="32" cy="26" r="12" fill="#fff" stroke="#fff" stroke-width="7"/>
+      <path d="M12 60c0-12 9-18 20-18s20 6 20 18z" fill="var(--indigo)"/>
+      <path d="M22 44l14 16h-8L18 47z" fill="#F4EDE3"/>
+      <circle cx="32" cy="27" r="11" fill="#B97A4E"/>
+      <path d="M21 24c0-8 22-10 22 0-4-4-17-4-22 0z" fill="#2A1C14"/>
+      <rect x="40" y="46" width="9" height="11" rx="2" fill="#C9CED6" stroke="#8E949E" stroke-width="1.5"/>
+    </g>
+    <g id="c-cane">
+      <g stroke="#fff" stroke-width="12" stroke-linecap="round"><path d="M16 58 36 10"/><path d="M28 60 48 12"/></g>
+      <g stroke="#9BBF3B" stroke-width="7" stroke-linecap="round"><path d="M16 58 36 10"/><path d="M28 60 48 12"/></g>
+      <g stroke="#5F7F1E" stroke-width="2.5"><path d="M19 46l6 3"/><path d="M25 31l6 3"/><path d="M31 48l6 3"/><path d="M37 33l6 3"/></g>
+      <path d="M36 12c-6-8-16-8-22-4 6 4 14 6 22 4z" fill="var(--leaf)"/>
+      <path d="M48 14c4-7 10-9 14-8-2 6-8 9-14 8z" fill="#5BAE5A"/>
+    </g>
+    <g id="c-leaf">
+      <path d="M32 60V30" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+      <path d="M32 34C18 34 10 24 12 10c14 0 22 10 20 24z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M32 40c12 0 20-8 20-20-12 0-20 8-20 20z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M32 60V30" stroke="#4E6B2A" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M32 34C18 34 10 24 12 10c14 0 22 10 20 24z" fill="var(--leaf)"/>
+      <path d="M32 40c12 0 20-8 20-20-12 0-20 8-20 20z" fill="#5BAE5A"/>
+      <path d="M31 32C24 27 18 21 14 13M33 38c5-5 11-11 17-16" stroke="#2C6236" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M32 12c3 3 3 8 0 12-3-4-3-9 0-12z" fill="#8BC56A"/>
+    </g>
+    <g id="c-coin">
+      <circle cx="32" cy="32" r="16" fill="#fff" stroke="#fff" stroke-width="6"/>
+      <circle cx="32" cy="32" r="16" fill="#F4B92A"/>
+      <circle cx="32" cy="32" r="12" fill="none" stroke="#D38D12" stroke-width="2"/>
+      <text x="32" y="39" font-size="19" font-weight="800" text-anchor="middle" fill="#8A5A08" font-family="system-ui">₹</text>
+    </g>
+  </defs>
+</svg>
+
+<h1>ఐకాన్ స్టైల్స్ · మీ ₹15 చాయ్ వీడియో కోసం</h1>
+<p class="lead">మూడు స్టైల్స్, అవే ఆరు ఖర్చులు. కింద ఉన్న ఐదు బాక్సుల్లో యానిమేషన్లు live గా ఆడుతున్నాయి (browser లో ఓపెన్ చేయండి).</p>
+
+<!-- A -->
+<div class="row A">
+  <div class="tag">A · Line<small>ఇప్పుడు ఉన్నది. సన్నని నల్ల గీతలు, Lucide స్టైల్.</small></div>
+  <div class="cell"><svg viewBox="0 0 24 24"><path d="M6.5 9h11l-1.4 11a1.2 1.2 0 0 1-1.2 1H9.1a1.2 1.2 0 0 1-1.2-1z"/><path d="M7.1 14h9.8"/><path d="M9 2.5c-1 1 1 2 0 3.5"/><path d="M12 2.5c-1 1 1 2 0 3.5"/><path d="M15 2.5c-1 1 1 2 0 3.5"/></svg><span>అన్న</span><b>₹5.57</b></div>
+  <div class="cell"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>పాల రైతు</span><b>₹3.15</b></div>
+  <div class="cell"><svg viewBox="0 0 24 24"><path d="M7 9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M7 12h10"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M12 4V2"/><path d="M10 2h4"/><path d="M8.5 20v2h7v-2"/></svg><span>గ్యాస్</span><b>₹1.55</b></div>
+  <div class="cell"><svg viewBox="0 0 24 24"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></svg><span>హెల్పర్</span><b>₹1.50</b></div>
+  <div class="cell"><svg viewBox="0 0 24 24"><path d="M2.8 19.6 12.8 5.6 15.2 7.4 5.2 21.4z"/><path d="M6.1 15 8.5 16.8"/><path d="M9.4 10.3 11.8 12.1"/><path d="M8.8 19.6 18.8 5.6 21.2 7.4 11.2 21.4z"/><path d="M12.1 15 14.5 16.8"/><path d="M15.4 10.3 17.8 12.1"/><path d="M12.6 5.4C11.6 2.6 8.4 2 5.6 3c.6 2.9 3.4 4.2 7 2.4z"/></svg><span>చెరకు రైతు</span><b>₹0.28</b></div>
+  <div class="cell"><svg viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/></svg><span>ఆకు కోసే అక్క</span><b>₹0.12</b></div>
+</div>
+
+<!-- B -->
+<div class="row B">
+  <div class="tag">B · Duotone badge<small>అదే గీత, లోపల రంగు + వెనక రంగు వృత్తం. ఒక్కో వాళ్ళకి ఒక్కో రంగు.</small></div>
+  <div class="cell"><div class="badge" style="background:#FBE3B5"><svg viewBox="0 0 24 24"><path class="f" fill="var(--chai)" d="M7.1 14h9.8l-.8 6a1.2 1.2 0 0 1-1.2 1H9.1a1.2 1.2 0 0 1-1.2-1z"/><path d="M6.5 9h11l-1.4 11a1.2 1.2 0 0 1-1.2 1H9.1a1.2 1.2 0 0 1-1.2-1z"/><path d="M7.1 14h9.8"/><path d="M9 2.5c-1 1 1 2 0 3.5"/><path d="M12 2.5c-1 1 1 2 0 3.5"/><path d="M15 2.5c-1 1 1 2 0 3.5"/></svg></div><span>అన్న</span><b>₹5.57</b></div>
+  <div class="cell"><div class="badge" style="background:#D8E6F7"><svg viewBox="0 0 24 24"><path class="f" fill="var(--milk)" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2z"/><circle class="f" fill="#C98A5B" cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span>పాల రైతు</span><b>₹3.15</b></div>
+  <div class="cell"><div class="badge" style="background:#F9D3D6"><svg viewBox="0 0 24 24"><path class="f" fill="var(--red)" d="M7 9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M7 9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M7 12h10" stroke="#fff"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M12 4V2"/><path d="M10 2h4"/><path d="M8.5 20v2h7v-2"/></svg></div><span>గ్యాస్</span><b>₹1.55</b></div>
+  <div class="cell"><div class="badge" style="background:#DADDEA"><svg viewBox="0 0 24 24"><path class="f" fill="var(--sand)" d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91L13 12H9l-6 2z"/><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></svg></div><span>హెల్పర్</span><b>₹1.50</b></div>
+  <div class="cell"><div class="badge" style="background:#E6EFC8"><svg viewBox="0 0 24 24"><path class="f" fill="#9BBF3B" d="M2.8 19.6 12.8 5.6 15.2 7.4 5.2 21.4z"/><path class="f" fill="#9BBF3B" d="M8.8 19.6 18.8 5.6 21.2 7.4 11.2 21.4z"/><path class="f" fill="var(--leaf)" d="M12.6 5.4C11.6 2.6 8.4 2 5.6 3c.6 2.9 3.4 4.2 7 2.4z"/><path d="M2.8 19.6 12.8 5.6 15.2 7.4 5.2 21.4z"/><path d="M6.1 15 8.5 16.8"/><path d="M9.4 10.3 11.8 12.1"/><path d="M8.8 19.6 18.8 5.6 21.2 7.4 11.2 21.4z"/><path d="M12.1 15 14.5 16.8"/><path d="M15.4 10.3 17.8 12.1"/><path d="M12.6 5.4C11.6 2.6 8.4 2 5.6 3c.6 2.9 3.4 4.2 7 2.4z"/></svg></div><span>చెరకు రైతు</span><b>₹0.28</b></div>
+  <div class="cell"><div class="badge" style="background:#D3EBD4"><svg viewBox="0 0 24 24"><path class="f" fill="#5BAE5A" d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4z"/><path class="f" fill="var(--leaf)" d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/></svg></div><span>ఆకు కోసే అక్క</span><b>₹0.12</b></div>
+</div>
+
+<!-- C -->
+<div class="row C">
+  <div class="tag">C · Sticker<small>రంగుల బొమ్మలు, తెల్ల అంచు, కింద నీడ. మనుషులు నిజంగా మనుషుల్లా.</small></div>
+  <div class="cell"><svg viewBox="0 0 64 64"><use href="#c-steam"/><use href="#c-tea"/></svg><span>అన్న</span><b>₹5.57</b></div>
+  <div class="cell"><svg viewBox="0 0 64 64"><use href="#c-farmer"/></svg><span>పాల రైతు</span><b>₹3.15</b></div>
+  <div class="cell"><svg viewBox="0 0 64 64"><use href="#c-cyl"/></svg><span>గ్యాస్</span><b>₹1.55</b></div>
+  <div class="cell"><svg viewBox="0 0 64 64"><use href="#c-helper"/></svg><span>హెల్పర్</span><b>₹1.50</b></div>
+  <div class="cell"><svg viewBox="0 0 64 64"><use href="#c-cane"/></svg><span>చెరకు రైతు</span><b>₹0.28</b></div>
+  <div class="cell"><svg viewBox="0 0 64 64"><use href="#c-leaf"/></svg><span>ఆకు కోసే అక్క</span><b>₹0.12</b></div>
+</div>
+
+<!-- animations -->
+<div class="anim">
+  <div class="demo"><div class="stage"><svg viewBox="0 0 64 64" class="pop"><use href="#c-cyl"/></svg></div>
+    <h3>1 · Pop</h3><p>ఐకాన్ తన పదం దగ్గర ఎగిరి, చిన్న bounce తో కూర్చుంటది. అన్ని ఐకాన్లకి.</p></div>
+  <div class="demo"><div class="stage"><svg viewBox="0 0 24 24" class="draw" style="width:110px;height:110px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round">
+      <path class="f" fill="var(--milk)" stroke="none" d="M7 10.2V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.8z"/>
+      <path d="M8 2h8"/><path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2"/><path d="M7 15a6.472 6.472 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/></svg></div>
+    <h3>2 · గీసినట్టు</h3><p>గీత పెన్నుతో గీసినట్టు వచ్చి, తర్వాత రంగు నిండుతది. A / B కి.</p></div>
+  <div class="demo"><div class="stage">
+      <svg viewBox="0 0 64 64" style="position:absolute"><g class="steam"><path d="M25 17c-3-3 3-5 0-9" fill="none" stroke="#B8A99A" stroke-width="3" stroke-linecap="round"/><path d="M32 17c-3-3 3-5 0-9" fill="none" stroke="#B8A99A" stroke-width="3" stroke-linecap="round"/><path d="M39 17c-3-3 3-5 0-9" fill="none" stroke="#B8A99A" stroke-width="3" stroke-linecap="round"/></g><use href="#c-tea"/></svg></div>
+    <h3>3 · బ్రతికి ఉన్నట్టు</h3><p>ఆవిరి పైకి, మంట వణుకు, ఆకు ఊగుతది. చిన్నగా, ఎప్పుడూ loop.</p></div>
+  <div class="demo"><div class="stage">
+      <svg viewBox="0 0 64 64" style="position:absolute"><g class="catch"><use href="#c-tea"/></g></svg>
+      <svg viewBox="0 0 64 64" style="position:absolute;width:62px;height:62px;top:4px"><g class="coin"><use href="#c-coin"/></g></svg></div>
+    <h3>4 · నాణెం పడటం</h3><p>"అన్నకి ₹5.57 మిగుల్తది" దగ్గర నాణెం గ్లాసులో పడి గ్లాసు ఊగుతది. coin sound తో.</p></div>
+  <div class="demo"><div class="stage">
+      <svg viewBox="0 0 64 64" style="position:absolute"><circle class="ring" cx="32" cy="34" r="27" fill="none" stroke="var(--red)" stroke-width="3"/><g class="pulse"><g class="sway"><use href="#c-leaf"/></g></g></svg></div>
+    <h3>5 · పదం మీద పల్స్</h3><p>waterfall లో ఆ వ్యక్తి పేరు చెప్పినప్పుడు ఐకాన్ పెద్దదై, ఎర్ర రింగ్ వస్తది. <span class="word">"12 పైసలు"</span></p></div>
+</div>
+</body>
+</html>

@@ -134,9 +134,16 @@ def parse_hook(raw: object) -> Hook | None:
     return Hook(headline=headline, sub=str(raw.get("sub") or "").strip(), seconds=float(seconds))
 
 
-def render_hook(hook: Hook, *, index: int, width: int) -> tuple[str, str]:
-    """Markup and CSS for one scene's hook card."""
-    unit = max(0.5, width / 1920.0)
+def render_hook(
+    hook: Hook, *, index: int, width: int, height: int | None = None
+) -> tuple[str, str]:
+    """Markup and CSS for one scene's hook card.
+
+    Sizes scale from the frame's long side so a portrait Short reads as large as
+    a landscape video: 1080x1920 and 1920x1080 both get ``unit`` 1.0.
+    """
+    long_side = height if height is not None and height > width else width
+    unit = max(0.5, long_side / 1920.0)
     seconds = hook.seconds
     fade_in_end = HOOK_IN_DELAY_SECONDS + HOOK_IN_SECONDS
 

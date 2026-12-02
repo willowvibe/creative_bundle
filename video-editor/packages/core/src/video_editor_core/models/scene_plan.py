@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
@@ -88,6 +88,10 @@ class ScenePlan(BaseModel):
     tally_sound: bool = True
     #: False silences the photo-card pops only.
     card_sound: bool = True
+    #: ``line`` (default) or ``sticker``: the look of every row, bar and headline icon.
+    icon_style: Literal["line", "sticker"] = "line"
+    #: Animate icons (pop, drawn-in, idle loops, coin, pulse); ``None`` = on for sticker only.
+    icon_motion: bool | None = None
 
     @model_validator(mode="after")
     def _validate_scenes(self) -> ScenePlan:

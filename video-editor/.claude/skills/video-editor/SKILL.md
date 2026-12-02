@@ -55,6 +55,11 @@ the output root.
   the script, voice bought only after the script and screen plan are final, every chart element on a spoken
   cue, approved shots pinned as `file:`, hook as an overlay (never a new scene), end card `align: top`,
   and every outside-review claim checked on frames before fixing.
+- **IMPORTANT (owner rule, 2026-12-02): every explainer uses `icon_style: sticker`.** These are full-colour sticker icons
+  with motion: a pop on the word, a keyline draw-in, idle loops (steam, flame, sway), a ₹ coin drop into the waterfall
+  `end`, and a red-ring pulse on a step's cue. Put an icon on every cost and actor (calc, ledger, waterfall, bars,
+  big_stat). People are drawn as people (`farmer`, `helper`, `plucker`). When a sticker is missing, draw it in the
+  same style before the script locks. Why and how: playbook top section.
 
 - **Business breakdowns** (`docs/STOCK_EXPLAINERS.md`):
   - `visual: footage` gives a vision-checked stock clip with an AI-still fallback. `shots:` cuts a scene into
@@ -63,7 +68,8 @@ the output root.
   - The automatic AI-still chain is `poyo_ai → openrouter → fal_ai`. For free Flow stills, drive Flow
     through Claude in Chrome and use them as `file:` shots.
   - A `tally` chip keeps a running cash box.
-  - `calc` cards are arithmetic-checked, and the tally must move by their cash rows.
+  - `calc` cards are arithmetic-checked, and the tally must move by their cash rows. A row lands on its spoken
+    amount ("₹4.20", "75 పైసలు"). Add `cue:` when the narration rounds the number.
   - `layout: ledger` closes the day.
 - **Isometric charts** (`docs/templates.md`; trial `../tool-lab/trials/2026-11-30-isometric-explainer/`):
   `layout: waffle`, `bar_compare` `style: extruded|stacked` (`slab:`, `reference:`), `waterfall`

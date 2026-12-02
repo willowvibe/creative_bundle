@@ -320,9 +320,10 @@ def test_shots_are_placed_in_order_with_an_even_split(tmp_path: Path) -> None:
 
     first, second, third = (_tag(html, f"scene_0_shot{n}") for n in range(3))
     assert first.startswith("<video") and " muted" in first and " loop" in first
-    assert 'data-start="0.000"' in first and 'data-duration="3.000"' in first
+    # every shot but the last runs 3 frames (0.1 s) under the next one
+    assert 'data-start="0.000"' in first and 'data-duration="3.100"' in first
     assert second.startswith("<img") and 'data-start="3.000"' in second
-    assert 'data-duration="3.000"' in second
+    assert 'data-duration="3.100"' in second
     assert third.startswith("<img") and 'data-start="6.000"' in third
     assert 'data-duration="3.000"' in third
     assert html.index("scene_0_shot0") < html.index("scene_0_shot1") < html.index("scene_0_shot2")
@@ -333,7 +334,7 @@ def test_shots_are_placed_in_order_with_an_even_split(tmp_path: Path) -> None:
 def test_photos_get_a_ken_burns_and_clips_do_not(tmp_path: Path) -> None:
     html, _ = _compiled(tmp_path)
 
-    assert "scale(1.08)" in html and "scale(1) translate(0%, 0%)" in html
+    assert "scale(1.10)" in html and "scale(1) translate(0%, 0%)" in html
     assert "animation:" in _tag(html, "scene_0_shot1")
     assert "animation:" not in _tag(html, "scene_0_shot0")
 
@@ -350,11 +351,27 @@ def test_scene_overlays_still_span_the_whole_scene(tmp_path: Path) -> None:
 def test_an_odd_duration_still_covers_the_scene_exactly(tmp_path: Path) -> None:
     html, _ = _compiled(tmp_path, duration=10.0)
 
-    total = sum(
-        float(re.search(r'data-duration="([\d.]+)"', _tag(html, f"scene_0_shot{n}")).group(1))
-        for n in range(3)
-    )
-    assert abs(total - 10.0) < 2e-3  # three-decimal printing
+    last = _tag(html, "scene_0_shot2")
+    start = float(re.search(r'data-start="([\d.]+)"', last).group(1))
+    length = float(re.search(r'data-duration="([\d.]+)"', last).group(1))
+    assert abs(start + length - 10.0) < 2e-3  # three-decimal printing
+
+
+def test_a_shot_stays_under_the_next_one_across_the_cut(tmp_path: Path) -> None:
+    html, _ = _compiled(tmp_path)
+
+    def window(n: int) -> tuple[float, float, int]:
+        tag = _tag(html, f"scene_0_shot{n}")
+        start = float(re.search(r'data-start="([\d.]+)"', tag).group(1))
+        length = float(re.search(r'data-duration="([\d.]+)"', tag).group(1))
+        z = int(re.search(r"z-index:(\d+)", tag).group(1))
+        return start, start + length, z
+
+    (s0, e0, z0), (s1, e1, z1), (s2, e2, z2) = window(0), window(1), window(2)
+    assert e0 > s1 and e1 > s2  # previous shot overlaps the next one's first frames
+    assert e0 - s1 == pytest.approx(0.1, abs=2e-3)
+    assert z0 < z1 < z2  # the next shot paints on top, so cuts stay hard
+    assert e2 == pytest.approx(9.0, abs=2e-3)  # scene end unchanged
 
 
 def test_the_single_query_path_still_places_one_clip(tmp_path: Path) -> None:

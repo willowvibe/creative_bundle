@@ -389,3 +389,34 @@ def test_isometric_props_are_checked_at_parse_time(kwargs, message):
 
 def test_a_flat_waterfall_may_dip_below_zero():
     parse_explainer_script(iso_script(wf="style: flat", rent="120"))
+
+
+def test_music_gain_db_defaults_to_zero_and_parses_a_number():
+    assert parse_explainer_script(SCRIPT).music_gain_db == 0.0
+    louder = parse_explainer_script(SCRIPT.replace("target_seconds: 50", "music_gain_db: 8.5"))
+    assert louder.music_gain_db == 8.5
+    quieter = parse_explainer_script(SCRIPT.replace("target_seconds: 50", "music_gain_db: -3"))
+    assert quieter.music_gain_db == -3.0
+
+
+@pytest.mark.parametrize("bad", ['"loud"', "true", "60", "-90"])
+def test_music_gain_db_rejects_non_numbers_and_absurd_values(bad):
+    with pytest.raises(ScriptError, match="music_gain_db"):
+        parse_explainer_script(SCRIPT.replace("target_seconds: 50", f"music_gain_db: {bad}"))
+
+
+def test_music_mix_options_fade_the_bed_and_offset_the_stock_level():
+    from music.mix import _build_filter_complex
+    from video_editor_pipelines.explainer_pipeline import music_mix_options
+
+    stock = music_mix_options(parse_explainer_script(SCRIPT))
+    assert stock == {"music_gain_db": -14.0, "fade_in": 0.5, "fade_out": 1.5}
+    boosted = music_mix_options(
+        parse_explainer_script(SCRIPT.replace("target_seconds: 50", "music_gain_db: 10"))
+    )
+    assert boosted["music_gain_db"] == -4.0
+
+    graph = _build_filter_complex(duration=60.0, **boosted)
+    assert "volume=-4.0dB" in graph
+    assert "afade=t=in:ss=0:d=0.5" in graph
+    assert "afade=t=out:st=58.5:d=1.5" in graph

@@ -31,6 +31,7 @@ import yaml
 from video_editor_core.calc_card import ledger_total_error, parse_calc
 from video_editor_core.cues import cue_order_error
 from video_editor_core.hook_card import parse_hook
+from video_editor_core.icons import ICON_STYLES
 from video_editor_core.progress_strip import parse_progress_labels
 from video_editor_core.tally_chip import money, parse_tally
 from video_editor_core.text_beats import parse_beats
@@ -38,6 +39,7 @@ from video_editor_core.typographic_scenes import (
     bar_style_error,
     big_stat_align_error,
     donut_center_error,
+    icon_errors,
     waffle_error,
     waterfall_end_error,
     waterfall_style_error,
@@ -183,8 +185,15 @@ class ExplainerScript:
     tally_sound: bool = True
     #: False silences only the photo-card pops.
     card_sound: bool = True
+    #: ``line`` (default, Lucide strokes) or ``sticker`` (DeveeKitchen flat-colour set).
+    icon_style: str = "line"
+    #: ``icon_motion: true|false`` forces icon animation on or off; ``None`` = on for sticker.
+    icon_motion: bool | None = None
     #: Front matter ``captions: {mode: burned|sidecar}``; ``sidecar`` means no burn.
     captions_mode: str = "burned"
+    #: Front matter ``music_gain_db``: dB added to (or taken from) the music bed's
+    #: default level in the final mix. ``0`` keeps the stock level.
+    music_gain_db: float = 0.0
 
     @property
     def narration(self) -> str:
@@ -219,7 +228,15 @@ def parse_explainer_script(
     (the script's folder; the working directory when omitted).
     """
     meta, body = _split_front_matter(text, source)
-    scenes = _parse_scenes(body, source, base_dir)
+    icon_style = str(meta.get("icon_style") or "line").strip().lower()
+    if icon_style not in ICON_STYLES:
+        raise ScriptError(
+            f"{source}: `icon_style` must be one of {list(ICON_STYLES)}, got {icon_style!r}"
+        )
+    icon_motion = meta.get("icon_motion")
+    if icon_motion is not None and not isinstance(icon_motion, bool):
+        raise ScriptError(f"{source}: `icon_motion` must be true or false, got {icon_motion!r}")
+    scenes = _parse_scenes(body, source, base_dir, icon_style)
     title = str(meta.get("title") or "").strip()
     if not title:
         raise ScriptError(f"{source}: front matter needs a non-empty `title`")
@@ -278,6 +295,12 @@ def parse_explainer_script(
     if captions_mode not in {"burned", "sidecar"}:
         raise ScriptError(f"{source}: `captions` must be `{{mode: burned|sidecar}}`")
 
+    raw_gain = meta.get("music_gain_db", 0)
+    if isinstance(raw_gain, bool) or not isinstance(raw_gain, int | float):
+        raise ScriptError(f"{source}: `music_gain_db` must be a number of dB, got {raw_gain!r}")
+    if not -40 <= float(raw_gain) <= 20:
+        raise ScriptError(f"{source}: `music_gain_db` must be between -40 and 20, got {raw_gain!r}")
+
     return ExplainerScript(
         title=title,
         scenes=scenes,
@@ -297,7 +320,10 @@ def parse_explainer_script(
         progress=progress,
         tally_sound=tally_sound,
         card_sound=card_sound,
+        icon_style=icon_style,
+        icon_motion=icon_motion,
         captions_mode=captions_mode,
+        music_gain_db=float(raw_gain),
     )
 
 
@@ -377,7 +403,14 @@ def _check_tally_moves(scenes: list[ScriptScene], source: str) -> None:
     A scene that moves the cash box and shows a ``calc`` card must show the
     whole move: the chip may not jump by more or less than the rows add up to.
     """
-    previous = 0
+    previous: float = 0
+    paise = any(
+        isinstance(t.value, float) and not float(t.value).is_integer()
+        for t in (parse_tally(sc.props.get("tally")) for sc in scenes)
+        if t is not None
+    )
+    places = 2 if paise else 0
+    tolerance = 0.005 if paise else 0.5
     for scene in scenes:
         tally = parse_tally(scene.props.get("tally"))
         if tally is None:
@@ -387,16 +420,18 @@ def _check_tally_moves(scenes: list[ScriptScene], source: str) -> None:
         move = tally.value - previous
         if cash:
             added = sum(row.amount for row in cash)
-            if abs(added - move) > 0.5:
-                shown = money(round(added))
+            if abs(added - move) > tolerance:
+                shown = money(round(added, places), places=places)
                 raise ScriptError(
                     f"{source}: scene {scene.title!r}: tally moves by "
-                    f"{money(move)} but its cash rows add to {shown}"
+                    f"{money(move, places=places)} but its cash rows add to {shown}"
                 )
         previous = tally.value
 
 
-def _parse_scenes(body: str, source: str, base_dir: Path | None = None) -> list[ScriptScene]:
+def _parse_scenes(
+    body: str, source: str, base_dir: Path | None = None, icon_style: str = "line"
+) -> list[ScriptScene]:
     """Split the body on ``## `` headings and parse each block as YAML."""
     headings = list(_SCENE_HEADING_RE.finditer(body))
     if not headings:
@@ -414,7 +449,9 @@ def _parse_scenes(body: str, source: str, base_dir: Path | None = None) -> list[
             data = {}
         if not isinstance(data, dict):
             raise ScriptError(f"{source}: scene {title!r} must be a YAML mapping")
-        scenes.append(_scene_from(position + 1, title, dict(data), source, base_dir))
+        scenes.append(
+            _scene_from(position + 1, title, dict(data), source, base_dir, icon_style)
+        )
     _check_tally_moves(scenes, source)
     return scenes
 
@@ -493,7 +530,12 @@ def _parse_shots(raw: object, label: str, base_dir: Path | None = None) -> list[
 
 
 def _scene_from(
-    number: int, title: str, data: dict[str, Any], source: str, base_dir: Path | None = None
+    number: int,
+    title: str,
+    data: dict[str, Any],
+    source: str,
+    base_dir: Path | None = None,
+    icon_style: str = "line",
 ) -> ScriptScene:
     """Validate one scene mapping; the heading is always named in errors."""
     label = f"{source}: scene {title!r}"
@@ -580,20 +622,26 @@ def _scene_from(
             align=str(data.get("align") or "").strip().lower(),
         )
         if data.get("calc"):
-            parse_calc(data["calc"])
+            parse_calc(data["calc"], icon_style=icon_style)
         if visual == "typographic" and layout == "ledger":
             total = data.get("total")
             if not data.get("rows") or not isinstance(total, dict) or "amount" not in total:
                 raise ValueError("a ledger needs `rows` and a `total` with an `amount`")
-            error = ledger_total_error(parse_calc(data["rows"]), float(total["amount"]))
+            error = ledger_total_error(
+                parse_calc(data["rows"], icon_style=icon_style), float(total["amount"])
+            )
             if error:
                 raise ValueError(error)
         if visual == "typographic" and layout == "waterfall":
-            error = waterfall_end_error(data) or waterfall_style_error(data)
+            error = waterfall_end_error(data) or waterfall_style_error(data) or icon_errors(data, layout, icon_style)
+            if error:
+                raise ValueError(error)
+        if visual == "typographic" and layout == "sequence":
+            error = icon_errors(data, layout, icon_style)
             if error:
                 raise ValueError(error)
         if visual == "typographic" and layout == "bar_compare":
-            error = bar_style_error(data)
+            error = bar_style_error(data) or icon_errors(data, layout, icon_style)
             if error:
                 raise ValueError(error)
         if visual == "typographic" and layout == "waffle":
@@ -601,7 +649,7 @@ def _scene_from(
             if error:
                 raise ValueError(error)
         if visual == "typographic" and layout == "big_stat":
-            error = big_stat_align_error(data)
+            error = big_stat_align_error(data) or icon_errors(data, layout, icon_style)
             if error:
                 raise ValueError(error)
         if visual == "typographic" and layout == "donut":

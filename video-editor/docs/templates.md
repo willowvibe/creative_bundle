@@ -248,9 +248,37 @@ karaoke captions and ducked music. This is the reusable form of the
   cue; a `bar_compare` bar takes the same key (`{label, value, unit, icon}`)
   and shows a small icon before its label. Icons are the vendored Lucide set
   (ISC, `packages/core/src/video_editor_core/icons/lucide/`, licence alongside):
-  `wheat`, `flame`, `store`, `users`, `package`, `zap`, `file-badge`, `clock`.
+  `wheat`, `flame`, `store`, `users`, `package`, `zap`, `file-badge`, `clock`, `milk`, `leaf`, `coffee`, `cup-soda`, `indian-rupee`, `factory`, `truck`, `calendar`, `cloud-rain`, `user`, `hand-helping`, `sprout`, `briefcase`, `candy`; original DeveeKitchen line icons `lpg-cylinder`, `tea-glass`, `sugarcane`.
+  Rows take `icon:` too (see below).
   An unknown name fails the scene and lists the available ones. To add an icon,
-  drop its Lucide SVG into that folder.
+  drop its Lucide SVG into that folder (a hand-drawn one: 24x24, stroke 2,
+  round caps, `<!-- original, ... -->` comment).
+
+- **Sticker icons:** front matter `icon_style: line|sticker` (default `line`)
+  switches every icon in the script (big_stat, bar_compare, sequence, waterfall,
+  calc rows, ledger rows) to the DeveeKitchen sticker set in
+  `packages/core/src/video_editor_core/icons/sticker/`: flat colours with a white
+  keyline and drop shadow, drawn at about 1.5x the line size, colours kept.
+  Names: `tea-glass`, `cup-soda`, `milk`, `truck`, `store`, `lpg-cylinder`,
+  `sugarcane`, `candy`, `leaf`, `factory`, `calendar`, `indian-rupee`, `farmer`,
+  `helper`, `plucker`; `farmer`/`helper`/`plucker` are line aliases for
+  `user`/`hand-helping`/`sprout`. A name outside the chosen set fails at script
+  load and lists that set. Sticker icons animate from their item's reveal time
+  (CSS keyframes, seekable): pop (0.45 s, 0 to 1.14 to 1, -14 to 3 to 0 degrees), drawn-in
+  keyline, idle loops (steam on `tea-glass`, flame at the `lpg-cylinder` valve,
+  sway on `leaf`/`plucker`/`sugarcane`, bob on `truck`, breathe on `farmer`/`helper`),
+  a coin that drops into a waterfall `end` icon 0.3 s after it appears (bounce,
+  squash, coin sound at the landing; `coin: false` opts out; `coin: true` on a
+  calc/ledger row), and a red ring pulse when a waterfall item's `cue` word is
+  spoken. `icon_motion: true|false` overrides the default (on for sticker, off
+  for line; line + `icon_motion: true` draws strokes on).
+
+- **Row icons:** `icon: <name>` is accepted on calc rows and ledger `rows`
+  (inline, left of the label, about 1.2em), waterfall `start`/`end`/`steps`
+  (above the bar's label, sized to the column) and sequence steps (before the
+  step text). It takes the label's colour and never touches the amount. A
+  waterfall also takes `decimals: 0|1|2` (default: 2 places once any number has a
+  fraction, so paise read `₹0.12`).
 
   ```yaml
   layout: big_stat

@@ -1,0 +1,79 @@
+# 2026-12-02: the owner approved v1 and asked to package it. Upload goes through Studio in the owner's Chrome (the owner drags
+# the master .mp4 in). Chapters come from the v1 scene plan starts. Slot: Sun 3 Jan 2027 18:00 IST (Jan money long #1).
+video: tea-stall-anna.mp4
+title: "మీ ₹15 చాయ్‌లో ఎవరికి ఎంత? ☕ అన్నకి ₹5.57 | Your ₹15 Chai — Who Gets How Much?"
+description: |
+  మీ ₹15 చాయ్‌లో ఎవరికి ఎంత? టీ అన్నకి సుమారు ₹5.57, పాల రైతుకి ₹3.15, గ్యాస్‌కి ₹1.55. ఆ టీ ఆకు కోసిన అక్కకి మాత్రం 12 పైసలే.
+  Your ₹15 chai — who gets how much? One Hyderabad roadside cup, split paisa by paisa: the tea stall anna, the dairy farmer, gas, the helper, rent, the sugarcane farmer and the Assam tea plucker.
+
+  ⏱️ Chapters
+  0:00 మా ఆఫీస్ బయట అన్న — The tea anna outside my office
+  0:13 ఒక average బండి — An average stall: 400 cups
+  0:29 పాలు, పాల రైతు — Milk and the dairy farmer
+  0:55 గ్యాస్ సిలిండర్ — The gas cylinder
+  1:11 హెల్పర్, అద్దె, కప్పు — Helper, rent, paper cup
+  1:29 చక్కెర, చెరకు రైతు — Sugar and the cane farmer
+  1:50 టీ ఆకు — The tea leaf
+  2:17 12 పైసలు — 12 paise
+  2:26 ₹15 ఎవరికి ఎంత — Where the ₹15 goes
+  2:58 అన్న రోజు — The anna's day and month
+  3:22 అక్క రోజంతా vs అన్న 50 కప్పులు — Her whole day vs his 50 cups
+  3:33 పాల రేటు పెరిగితే — If milk goes up ₹2
+  3:45 మళ్ళీ మా అన్న దగ్గర — Back at the stall
+
+  📊 Sources (as of Dec 2026)
+  - Commercial LPG 19 kg, Hyderabad ₹3,094: Goodreturns (Dec 2026)
+  - Vijaya milk price: Deccan Chronicle (Oct 2026)
+  - Dairy farmers' share of the consumer rupee (Amul/GCMMF 80–85%; 71–75%): Rural Voice, ICA presentation, Business Standard
+  - Sugarcane FRP ₹365/quintal for 2026-27: Union Cabinet (May 2026)
+  - Assam tea garden wage ₹280/day from 1 Apr 2026: Sentinel Assam, Outlook Business
+  - Plucking ~25 kg leaf a day; ~4.3 kg leaf per kg made tea: Assam Tribune; plantation out-turn study
+  - Tea powder ₹189/kg, sugar: Hyperpure / IndiaMart listings
+  Full links: in the pinned comment.
+
+  ℹ️ An "average stall" model, not one real shop: 400 cups a day at ₹15, our recipe, helper, rent and cylinder days are our estimates (అంచనా); water (about 12 paise a cup) is left out. The anna outside the office is a way of telling the story. This is reporting, not business or financial advice.
+  Narration: AI voice (ElevenLabs) of the channel owner's own voice.
+  Stock video: Pexels (free licence). Thumbnail: AI illustration.
+
+  మీ ఏరియాలో కప్పు చాయ్ ఎంత? కామెంట్‌లో చెప్పండి 👇
+
+  #Chai #TeaStall #HyderabadChai #FoodBusiness #TeluguFood #DeveeKitchen
+language: te
+synthetic_media: true
+captions:
+  te: tea-stall-anna.te.srt
+youtube:
+  account: deveekitchen
+  kind: long
+  playlists:
+    - "ఫుడ్ వెనుక లెక్కలు | Food, Explained"
+  tags:
+    - tea stall
+    - chai price breakdown
+    - who gets how much chai
+    - tea stall business telugu
+    - chai wala income
+    - tea plucker wage
+    - milk price farmer share
+    - hyderabad chai
+    - టీ స్టాల్
+    - చాయ్ లెక్క
+    - తెలుగు ఫుడ్
+    - deveekitchen
+    - devee kitchen
+  category: 26
+  made_for_kids: false
+  privacy: private
+  publish_at: "2027-01-03T18:00:00+05:30"   # owner 2026-12-01: Sun 3 Jan 2027 (max 2 economics longs a month)
+  thumbnail: thumb/thumbnail-a.jpg   # stall + rupee slices (owner pick 2026-12-02)
+# Not read by social-engine: post and pin by hand after it goes public.
+pinned_comment: |
+  📊 Sources (Dec 2026):
+  https://www.goodreturns.in/lpg-price-in-hyderabad.html
+  https://www.deccanchronicle.com/southern-states/telangana/vijaya-dairy-hikes-milk-prices-by-re-1-from-october-17-1996344
+  https://eng.ruralvoice.in/dairy-farmers-in-india-get-about-80-85-per-cent-of-the-rupee-spent-by-the-consumer-says-jayen-mehta
+  https://www.business-standard.com/article/economy-policy/why-milk-scores-over-other-produce-in-fetching-the-farmer-a-better-price-120101401000_1.html
+  https://www.narendramodi.in/cabinet-approves-fair-and-remunerative-price-of-rs-365-qtl-for-sugarcane-farmers-for-season-2026-27
+  https://www.sentinelassam.com/topheadlines/assam-tea-garden-workers-to-get-rs-280-daily-wage-in-brahmaputra-valley-from-april-1
+  https://assamtribune.com/worker-shortage-less-productive-pluckers-hit-tes
+  మీ ఏరియాలో కప్పు చాయ్ ఎంత? రాయండి 👇

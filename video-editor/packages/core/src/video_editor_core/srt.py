@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from video_editor_core.caption_text import ends_sentence
+
 __all__ = ["srt_from_words"]
 
 MAX_CHARS = 42
@@ -34,6 +36,37 @@ def _stamp(seconds: float) -> str:
     return f"{hours:02d}:{minutes:02d}:{secs:02d},{millis:03d}"
 
 
+def _merge_trailing_single_word_cues(
+    cues: list[list[Any]], *, max_chars: int
+) -> list[list[Any]]:
+    """Merge a sentence's lone final word into the cue before it.
+
+    A short tail such as ``ఎక్కువ.`` can be pushed onto its own cue by the
+    character budget even though it belongs to the previous sentence. Keep the
+    previous cue's start and take the orphan's end. If the merged text would
+    exceed ``max_chars`` by more than ~25%, move the previous cue's last word
+    across so both cues have at least two words.
+    """
+    merged: list[list[Any]] = []
+    for cue in cues:
+        previous = merged[-1] if merged else None
+        if (
+            previous is not None
+            and len(cue) == 1
+            and ends_sentence(_text(cue[0]))
+            and not ends_sentence(_text(previous[-1]))
+        ):
+            combined = " ".join([*(_text(word) for word in previous), _text(cue[0])])
+            if len(combined) <= max_chars * 1.25 or len(previous) < 3:
+                previous.extend(cue)
+            else:
+                moved = previous.pop()
+                merged.append([moved, *cue])
+            continue
+        merged.append(cue)
+    return merged
+
+
 def srt_from_words(
     words: Sequence[Any], *, max_chars: int = MAX_CHARS, max_seconds: float = MAX_SECONDS
 ) -> str:
@@ -57,6 +90,8 @@ def srt_from_words(
             current = []
     if current:
         cues.append(current)
+
+    cues = _merge_trailing_single_word_cues(cues, max_chars=max_chars)
 
     blocks: list[str] = []
     for index, cue in enumerate(cues, start=1):

@@ -199,6 +199,8 @@ def build_explainer_plan(
         "narration_duration": 0.0,
         "tally_sound": script.tally_sound,
         "card_sound": script.card_sound,
+        "icon_style": script.icon_style,
+        "icon_motion": script.icon_motion,
     }
     apply_reuse(plan, reuse_plan)
     return plan, reuse_plan

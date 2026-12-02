@@ -251,3 +251,82 @@ def test_the_expression_is_dimmed_by_colour_not_opacity() -> None:
     rule = re.search(r"\.calc-1 \.calc-expr \{([^}]*)\}", css).group(1)
     assert "opacity" not in rule
     assert "color: rgba(255, 255, 255" in rule
+
+
+def _reveals(rows: list[dict], words: list[tuple[str, float]], duration: float = 40.0):
+    from video_editor_core.adapters.from_scene_plan import _calc_reveal_times
+
+    scene = {
+        "props": {
+            "calc": rows,
+            "word_times": [{"word": w, "start": t, "end": t + 0.3} for w, t in words],
+        }
+    }
+    return _calc_reveal_times(scene, 0.0, duration)
+
+
+def test_a_trailing_zero_amount_lands_on_its_spoken_word() -> None:
+    rows = [{"label": "a", "expr": "", "amount": -4.2}]
+    (_, result), = _reveals(rows, [("వెయ్యి", 3.0), ("₹4.20", 12.5), ("అవుతుంది", 13.0)])
+    assert result == 12.5
+
+
+def test_paise_amount_lands_on_whole_number_before_paise_word() -> None:
+    rows = [{"label": "a", "expr": "", "amount": -0.75}]
+    (_, result), = _reveals(rows, [("అప్పుడు", 1.0), ("75", 20.0), ("పైసలు", 20.3)])
+    assert result == 20.0
+
+
+def test_a_bare_paise_number_is_not_the_amount_when_a_later_paise_one_exists() -> None:
+    rows = [{"label": "a", "expr": "", "amount": -0.24}]
+    words = [("24", 5.0), ("లీటర్లు", 5.3), ("24", 30.0), ("పైసలు", 30.3)]
+    (_, result), = _reveals(rows, words)
+    assert result == 30.0
+
+
+def test_rupee_amount_does_not_match_a_longer_number() -> None:
+    rows = [{"label": "a", "expr": "", "amount": 3}]
+    (_, result), = _reveals(rows, [("₹3,764", 2.0), ("₹3", 9.0)])
+    assert result == 9.0
+
+
+def test_a_cue_overrides_the_amount_search() -> None:
+    rows = [
+        {"label": "a", "expr": "", "amount": -1.5},
+        {"label": "b", "expr": "", "amount": -66840, "cue": "67,000"},
+    ]
+    words = [("₹1.50", 5.0), ("₹66,840", 8.0), ("₹67,000", 15.0)]
+    (_, first), (expr_at, second) = _reveals(rows, words)
+    assert first == 5.0
+    assert second == 15.0
+    assert expr_at == pytest.approx(15.0 - 0.8)
+
+
+def test_a_cue_that_is_never_spoken_is_an_error() -> None:
+    from video_editor_core.cues import CueMismatchError
+
+    rows = [{"label": "a", "expr": "", "amount": -5, "cue": "nonsense"}]
+    with pytest.raises(CueMismatchError):
+        _reveals(rows, [("₹5", 3.0)])
+
+
+def test_the_tally_waits_for_the_cued_result_and_the_coin_follows_it() -> None:
+    from video_editor_core.adapters.from_scene_plan import _tally_delay
+
+    scene = {
+        "props": {
+            "calc": [{"label": "a", "expr": "", "amount": -66840, "cue": "67,000"}],
+            "tally": {"value": -66840},
+            "word_times": [{"word": "₹67,000", "start": 15.0, "end": 15.5}],
+        }
+    }
+    delay = _tally_delay(scene, 0.0, 30.0)
+    assert delay is not None and delay >= 15.2
+
+
+def test_unknown_calc_row_key_still_errors_and_cue_must_be_text() -> None:
+    with pytest.raises(ValueError, match="unknown key"):
+        parse_calc([{"label": "a", "expr": "", "amount": 1, "cues": "x"}])
+    with pytest.raises(ValueError, match="cue"):
+        parse_calc([{"label": "a", "expr": "", "amount": 1, "cue": 5}])
+    assert parse_calc([{"label": "a", "expr": "", "amount": 1, "cue": "one"}])[0].cue == "one"

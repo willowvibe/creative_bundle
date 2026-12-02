@@ -26,7 +26,9 @@ Read these before you start; this skill points at them and does not repeat their
 | `video-editor/docs/STOCK_EXPLAINERS.md` | `ve explain` script syntax (`hook:`, `shots:`, `tally`, `calc`) |
 | `video-projects/docs/research/yt_trend_scan.py` | Outlier scan for picking topics (key in `research-engine/.env`) |
 
-Reference builds: long `videos/2026-11-25/tiffin-centre-teardown/`, Short `videos/2026-11-26/district-food-map/`.
+Reference builds: long `videos/2026-11-25/tiffin-centre-teardown/`, Short `videos/2026-11-26/district-food-map/`;
+the newest long with every current rule (spoken hook, sticker icons, gated path end to end) is
+`videos/2026-12-01/tea-stall-anna/`.
 
 ## 0. The path to a good video (owner rule, 2026-11-30)
 
@@ -63,7 +65,28 @@ ticked or marked n/a with a reason. **Nothing paid (voice, AI images, music) is 
 
 ## 2. Script and language
 
-- Telugu narration, natural spoken register; English only in titles and the second line of descriptions.
+- **Spoken Telugu, not book Telugu (owner rule, 2026-12-01).** Write the way a Hyderabad/Andhra person talks to a
+  friend at a tea stall, not the way a newspaper or textbook writes. The narration may be "correct" and still fail:
+  v10 of the Andhra Short passed Sarvam's bookish check with 0 flags and the owner still called it book Telugu.
+  - Use the English words people really say in Telugu speech: profit, monthly, office, customer, rent, sales,
+    daily, total, loss, cup, shop. Prefer them over the formal Telugu word nobody says (లాభం is fine, ఆదాయం usually
+    isn't; "నెలకి" or "monthly", not "మాసానికి").
+  - Spoken verb endings and contractions: చేస్తాడు / చేస్తున్నాడు, ఉంది / ఉందా, అంట, కదా, మరి, అసలు, ఏంటి, చూస్తే,
+    అనుకున్నా; drop the written forms (చేయుచున్నాడు, ఉన్నది, మరియు, కావున, అనగా).
+  - Talk *to* the viewer: మీరు/మనం, questions, "ఒక్క నిమిషం", "ఇక్కడే ట్విస్ట్". No narrator voice-of-god lines.
+  - Short spoken sentences; a fragment is fine when people speak that way ("రోజుకి 400 కప్పులు. 400!").
+  - Check it twice: Sarvam in **spoken mode** (rewrites every line into casual spoken Telugu, not only bookish
+    flags) and agy, then the owner reads it aloud. The owner's ear decides.
+- **Conversation hook at the start, the end, and between if needed (owner rule, 2026-12-01).** Open with a small
+  first-person story, like talking to a friend, that sets up the question. Owner's example:
+  "నేను మా ఆఫీస్ బయట ఒక టీ స్టాల్ అన్నని చూస్తుంటా, continuous గా busy. ఆ అన్న అసలు monthly ఎంత profit
+  చేస్తాడు?" Come back to that person at the end (the answer, said to them or about them), and use a short
+  return to them mid-video when the story needs a breather ("అన్నని అడిగితే నవ్వాడు…"). Keep it honest: a
+  composite or imagined person is framed as "అనుకుందాం / ఒక అన్న", and every number stays an అంచనా from the model,
+  never put in a real person's mouth unless they really said it. A real chat with a real owner (recorded with
+  their OK) beats any written one.
+- English only in titles and the second line of descriptions (spoken English words inside Telugu narration are
+  fine, see above).
 - **Sarvam second read** before buying any voice: a blind read that flags bookish or translated-sounding
   lines; then the owner reads it. The owner's read is the gate.
   Run it with `cd video-editor && uv run python scripts/narration_check.py <video>/script.md` (3 runs, a flag
@@ -107,8 +130,26 @@ Score the script against this list; fix and re-check until all pass:
 - **Open loop:** tease the surprise early ("చివర్లో ఒక సంఖ్య మిమ్మల్ని ఆశ్చర్యపరుస్తుంది") and pay it off.
 - **Facts:** at least one fact per minute the viewer didn't know (history, a GI tag, a law, a real price);
   every fact has a source in `research.md`.
-- **Narration:** natural spoken Telugu, short sentences (≤ 15 words), numbers said the way people say them
-  (`pronunciations:`), no English jargon where a Telugu word exists, no filler. Read aloud once for rhythm.
+- **Narration:** spoken, everyday Telugu (§2: the words people really say, English ones included), short sentences
+  (≤ 15 words), numbers said the way people say them (`pronunciations:`), no filler. Read aloud once for rhythm.
+- **Conversation thread:** a first-person hook about one person (§2), the same person back at the end, and a short
+  return mid-video if the story needs it.
+- **Charts a regular person gets in one look (owner rule, 2026-12-01):** no line charts or axis-and-gridline
+  charts. Use pictures of the thing: icon rows (`array`/`waffle`, 1 icon = N cups), bars with an icon on each
+  bar, a waterfall whose steps carry an icon, a counter, a big number. **Put an icon next to every cost and actor**:
+  gas cylinder for LPG, a rider for delivery, a milk packet or can for milk, a tea glass for cups, a shop for rent,
+  a person for the helper, a calendar for days, a clock for hours, a rupee for profit. One idea per chart, few
+  labels, plain words (English labels per the on-screen-language rule). Ask "would my mother get this in 3 s?".
+  **IMPORTANT, icon look (owner rule, 2026-12-02): `icon_style: sticker` on every explainer.** This covers longs, Shorts
+  with charts, any lane and any channel: the playbook makes it a rule for every `ve explain` video. The stickers are
+  full-colour with a white keyline: farmer, helper, plucker, tea-glass, milk, lpg-cylinder, truck, store, cup-soda,
+  candy, sugarcane, leaf, factory, calendar, indian-rupee. They come with motion: a pop on the word, a keyline
+  draw-in, idle loops (steam, flame, sway), a ₹ coin into the waterfall `end` icon, and a red-ring pulse on a step's
+  `cue`.
+  - What we saw on the tea stall: the person-stickers make the money chain human and the cards look made for the video.
+    The owner picked them over line icons and duotone badges.
+  - People are drawn as people. A missing sticker gets drawn in the same style before the script locks.
+  - Preview: `videos/2026-12-01/tea-stall-anna/design/icon_styles.html`.
 - **Length:** long 3–5 min (≈ 265–440 Telugu words: narration runs ~88 words/min, tiffin 737 words = 8:22); Short 45–60 s.
 - **Payoff on screen:** every number the narration says appears as a card, tally or chart on that word
   (facts too: put "9.3 కోట్లు · సెకనుకి 3" on a `big_stat`, not only in the voice).
@@ -163,6 +204,10 @@ the yellow sub-line (same look as the thumbnail and `hook:` card).
 ## 4. Visual policy (Rev 4)
 
 - Present day stays **real**: stock video, archive, own footage, Wikimedia Commons (credit every photo).
+- **Map palette (owner pick, 2026-12-02):** `design: dk_spice_night` for every map Short and map scene (indigo
+  surround, sand base fill on the featured state `{state: …, color: "#F3DDA8", cue: <first word>}`, terracotta
+  `#A8452F` for extra districts without a photo, turmeric `#FFD34D` for a teaser state). Never the all-green `night_map`.
+  A landlocked state needs that base fill, or its districts float in empty colour.
 - AI food or people **only as illustrated, clearly non-photoreal historical scenes** in one locked style per
   video (prompt suffix in EXPLAINER_PLAYBOOK stage 7). No photoreal AI food or hands. Never AI deities, idols
   or the Tirumala temple interior.
@@ -189,16 +234,23 @@ the yellow sub-line (same look as the thumbnail and `hook:` card).
 
 - Illustrated background from PoYo `nano-banana-2.1` (16:9, 2K): subject on the **left 55%**, the right side
   plain dark for text; prompt ends "no people, no hands, no text, no letters, no numbers, no logos".
-- Text in HTML (Noto Sans Telugu, rendered with headless Chrome), right-aligned: headline number in white,
-  the question in a red `#E0283F` pill, the sub-line in yellow `#FFD34D`. Same words as the hook.
+- **Catchy question first (owner rule, 2026-12-01):** the thumbnail and the title each lead with the one
+  plain question a viewer would ask, not a label or a bare number: "Restaurant or Swiggy — who makes more?" →
+  "హోటల్ vs Swiggy · ఎవరికి ఎక్కువ?"; "How much does a tiffin shop really make?" → "టిఫిన్ సెంటర్ నిజంగా ·
+  ఎంత సంపాదిస్తుంది?". Telugu on the thumbnail, the English version after `|` in the title. The number
+  (₹351, ₹40 plate) is the yellow sub-line, not the headline. Write 3–4 options and give the owner the top 2.
+- Text in HTML (Noto Sans Telugu, rendered with headless Chrome), right-aligned: the question's first half in
+  white, its punch in a red `#E0283F` pill (one line, `white-space: nowrap`), the number line in yellow
+  `#FFD34D`. Keep text clear of the illustration (shift the bg with `?x=`).
 - Make 2 variants and let the owner pick (tiffin: the counter scene won over the plate).
 - Keep the source as `thumb/thumb.html` + prompts JSON; render `thumbnail.jpg` (jpgs are gitignored).
   Template: `videos/2026-11-25/tiffin-centre-teardown/thumb/`.
 
 ## 7. Packaging (`publish.yaml`)
 
-- Title: Telugu question + number + emoji `|` English ("… ₹40 ప్లేట్ లెక్క 🧮 | Tiffin Centre Profit
-  Explained"); Shorts end with `#shorts`.
+- Title: the same catchy question as the thumbnail, Telugu + number + emoji `|` the English question
+  ("టిఫిన్ సెంటర్ నిజంగా ఎంత సంపాదిస్తుంది? ₹40 ప్లేట్ లెక్క 🧮 | How Much Does a Tiffin Shop Really Make?");
+  ≤ 100 characters; Shorts end with `#shorts`. The description's first line asks it too.
 - Description: Telugu claim, English claim, chapters (long), short source list, estimates note, AI voice +
   AI image disclosure, credits (Pexels; CC BY-SA photo credits with licence link; ODbL line for maps),
   comment question, hashtags `#DeveeKitchen #TeluguFood …`.
@@ -215,6 +267,8 @@ the yellow sub-line (same look as the thumbnail and `hook:` card).
   3–5 min longs), ad-suitability
   questionnaire, Telugu captions published, end screen over the last 20 s (subscribe + best-for-viewer
   video; long only), visibility **Schedule**.
+- **At most 2 money/economics longs a month** (owner, 2026-12-01): Dec 2026 = tiffin (6 Dec) + Swiggy biryani
+  (20 Dec). Other Sundays go to other lanes (history, How It's Made) or stay empty.
 - Slots (Studio audience, peak 7–8 PM IST): long-form **Sunday 18:00 IST**; Shorts **weekdays 18:30 IST**; a
   Short lead-in a few days before a long.
 - Re-check Studio's copyright/ad checks before the publish date.
@@ -266,6 +320,16 @@ confirmed, one "silence" claim wrong (`videos/2026-11-26/district-food-map/revie
 render v1 5 timing issues + tally spoilers, v2 the early Swiggy step, v3 a clipped calc label, v4 the SRT/cue
 drift (+0.45 s, engine fix f47b388); wrong once (a "different voice" that measured the same). Reviews in
 `videos/2026-11-30/swiggy-biryani-order/review/`.
+Tea stall (2026-12-02):
+- Script: 11/11 real (hook too long, a beat that spoiled the payoff, the missing leaf ratio, verbless lines, numbers
+  spoken but not on screen).
+- Shots: 4/4 real (a papaya seller, an empty "busy" stall, night before morning, studio cups).
+- Render v1:
+  - Calc rows came early, found to be an engine number-matching bug (83ef04f).
+  - The waterfall drifted 2–4 s, confirmed by STT: the aligner's comma problem (83ef04f).
+  - A one-frame black at a shot cut (83ef04f).
+  - The full 4-min video timed out at 900 s, so send it in two halves.
+- Reviews in `videos/2026-12-01/tea-stall-anna/review/`.
 
 **On-screen language (owner, 2026-12-01):** calc rows, chart labels, tally, progress, sequence steps, sub-lines
 and small tags in **English**; **Telugu** only for the hook, big_stat headlines, punchline pills/stamps and the end

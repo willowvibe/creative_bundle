@@ -1,0 +1,278 @@
+{
+  "script": "../video-projects/videos/2026-11-26/district-food-map/script-tg-short.md",
+  "api_url": "https://api.sarvam.ai/v1/chat/completions",
+  "model": "sarvam-105b-conversations",
+  "max_tokens": 8000,
+  "runs_requested": 3,
+  "min_votes": 2,
+  "sentences": [
+    {
+      "id": "s1.1",
+      "scene": "Scene 1 — Hook: the friend calls back",
+      "text": "ఆంధ్రా వీడియో చూసి మా ఫ్రెండ్ ఫోన్ చేశాడు, తెలంగాణ అంటే బిర్యానీ ఒక్కటే కాదు రా అని."
+    },
+    {
+      "id": "s1.2",
+      "scene": "Scene 1 — Hook: the friend calls back",
+      "text": "సరే, 33 జిల్లాలు చూద్దాం."
+    },
+    {
+      "id": "s2.1",
+      "scene": "Scene 2 — Hyderabad and the south",
+      "text": "హైదరాబాద్ హలీంకి GI ట్యాగ్ ఉంది."
+    },
+    {
+      "id": "s2.2",
+      "scene": "Scene 2 — Hyderabad and the south",
+      "text": "సాయంత్రం ఇరానీ చాయ్, ఉస్మానియా బిస్కెట్ మస్ట్."
+    },
+    {
+      "id": "s2.3",
+      "scene": "Scene 2 — Hyderabad and the south",
+      "text": "తాండూర్ కంది పప్పుకి కూడా GI ఉంది."
+    },
+    {
+      "id": "s2.4",
+      "scene": "Scene 2 — Hyderabad and the south",
+      "text": "మహబూబ్‌నగర్ బాలానగర్ సీతాఫలం, GI కోసం wait చేస్తోంది."
+    },
+    {
+      "id": "s3.1",
+      "scene": "Scene 3 — Yadadri, Warangal, Medaram",
+      "text": "యాదాద్రి గుడిలో రోజుకి 40 వేల లడ్డూలు అంట."
+    },
+    {
+      "id": "s3.2",
+      "scene": "Scene 3 — Yadadri, Warangal, Medaram",
+      "text": "వరంగల్ చపాట మిర్చి టమాటా లాగా గుండ్రంగా ఉంటది, దీనికీ GI."
+    },
+    {
+      "id": "s3.3",
+      "scene": "Scene 3 — Yadadri, Warangal, Medaram",
+      "text": "ములుగు మేడారం జాతరలో బెల్లమే బంగారం, నిలువెత్తు బంగారం ఇస్తారు."
+    },
+    {
+      "id": "s4.1",
+      "scene": "Scene 4 — Karimnagar, Nizamabad, Adilabad",
+      "text": "కరీంనగర్ వైపు సర్వ పిండి అదిరిపోతది."
+    },
+    {
+      "id": "s4.2",
+      "scene": "Scene 4 — Karimnagar, Nizamabad, Adilabad",
+      "text": "నిజామాబాద్ ఆర్మూర్ పసుపుకి GI దగ్గర్లోనే ఉంది."
+    },
+    {
+      "id": "s4.3",
+      "scene": "Scene 4 — Karimnagar, Nizamabad, Adilabad",
+      "text": "ఆదిలాబాద్ అంటే జొన్న రొట్టె, బోటి కూరతో."
+    },
+    {
+      "id": "s5.1",
+      "scene": "Scene 5 — Recap: 23 districts are yours",
+      "text": "మొత్తం మూడింటికి GI ఉంది, ఇంకో రెండు లైన్‌లో ఉన్నాయి."
+    },
+    {
+      "id": "s5.2",
+      "scene": "Scene 5 — Recap: 23 districts are yours",
+      "text": "మిగతా 23 జిల్లాలు మీరే చెప్పాలి."
+    },
+    {
+      "id": "s5.3",
+      "scene": "Scene 5 — Recap: 23 districts are yours",
+      "text": "ఆంధ్రా ఫుడ్డా, తెలంగాణ ఫుడ్డా?"
+    },
+    {
+      "id": "s5.4",
+      "scene": "Scene 5 — Recap: 23 districts are yours",
+      "text": "కామెంట్ చేయండి, మా ఫ్రెండ్ wait చేస్తున్నాడు."
+    }
+  ],
+  "flagged": [
+    {
+      "id": "s1.2",
+      "scene": "Scene 1 — Hook: the friend calls back",
+      "original": "సరే, 33 జిల్లాలు చూద్దాం.",
+      "votes": 3,
+      "problems": "The number '33' reads unnaturally and feels clipped when spoken aloud in Telugu; it should be written as a word.; The number '33' reads unnaturally in Telugu narration; it should be written out as a word to flow better when spoken.; The number 33 is read unnaturally as a digit in narration; it should be written out in Telugu script for natural flow.",
+      "rewrite": "సరే, ముప్పై మూడు జిల్లాలు చూద్దాం."
+    },
+    {
+      "id": "s2.2",
+      "scene": "Scene 2 — Hyderabad and the south",
+      "original": "సాయంత్రం ఇరానీ చాయ్, ఉస్మానియా బిస్కెట్ మస్ట్.",
+      "votes": 3,
+      "problems": "The phrase 'మస్ట్' is an English translation clipped into Telugu and sounds unnatural for a native speaker.; The word 'మస్ట్' is an unnatural English loanword used in a clipped way; it should be replaced with a natural Telugu equivalent.; The phrase 'మస్ట్' is an English loanword used in a clipped, translated way; it sounds unnatural when read aloud in Telugu.",
+      "rewrite": "సాయంత్రం ఇరానీ చాయ్, ఉస్మానియా బిస్కెట్ తప్పనిసరి."
+    },
+    {
+      "id": "s2.4",
+      "scene": "Scene 2 — Hyderabad and the south",
+      "original": "మహబూబ్‌నగర్ బాలానగర్ సీతాఫలం, GI కోసం wait చేస్తోంది.",
+      "votes": 2,
+      "problems": "The word 'wait' is an English term awkwardly mixed into Telugu grammar, sounding translated and hard to say naturally.; The phrase 'GI కోసం wait చేస్తోంది' is a translated English construction and sounds bookish; it should use a natural Telugu verb.",
+      "rewrite": "మహబూబ్‌నగర్ బాలానగర్ సీతాఫలం, GI కోసం ఎదురుచూస్తోంది."
+    },
+    {
+      "id": "s3.1",
+      "scene": "Scene 3 — Yadadri, Warangal, Medaram",
+      "original": "యాదాద్రి గుడిలో రోజుకి 40 వేల లడ్డూలు అంట.",
+      "votes": 2,
+      "problems": "The number '40' reads unnaturally in this spoken context; it should be written out as words.; The number '40' is written as a digit and reads unnaturally aloud; it should be written out in words.",
+      "rewrite": "యాదాద్రి గుడిలో రోజుకి నలభై వేల లడ్డూలు అంట."
+    },
+    {
+      "id": "s4.1",
+      "scene": "Scene 4 — Karimnagar, Nizamabad, Adilabad",
+      "original": "కరీంనగర్ వైపు సర్వ పిండి అదిరిపోతది.",
+      "votes": 2,
+      "problems": "The word 'అదిరిపోతది' is a bit colloquial and clipped for a formal explainer tone; it should be phrased more naturally.; The phrase 'అదిరిపోతది' is overly colloquial and sounds abrupt/clipped in this context; it reads like a translated slang rather than natural spoken Telugu.",
+      "rewrite": "కరీంనగర్ వైపు సర్వ పిండి చాలా అద్భుతంగా ఉంటుంది."
+    },
+    {
+      "id": "s5.1",
+      "scene": "Scene 5 — Recap: 23 districts are yours",
+      "original": "మొత్తం మూడింటికి GI ఉంది, ఇంకో రెండు లైన్‌లో ఉన్నాయి.",
+      "votes": 2,
+      "problems": "The number '2' is written as a digit and reads unnaturally when spoken aloud.; The phrase 'మూడింటికి' is a clipped colloquialism for 'మూడు వస్తువులకు' and sounds too informal; also 'లైన్‌లో ఉన్నాయి' is an English translation.",
+      "rewrite": "మొత్తం మూడింటికి GI ఉంది, ఇంకో రెండు లైన్‌లో ఉన్నాయి."
+    },
+    {
+      "id": "s5.4",
+      "scene": "Scene 5 — Recap: 23 districts are yours",
+      "original": "కామెంట్ చేయండి, మా ఫ్రెండ్ wait చేస్తున్నాడు.",
+      "votes": 2,
+      "problems": "The phrase 'వేచి ఉన్నాడు' is a direct English translation of 'wait చేస్తున్నాడు' and sounds bookish; it should use a natural Telugu equivalent.; The word 'wait' is an English term embedded in a Telugu sentence structure that feels translated and hard to say naturally; it should be replaced with a native Telugu equivalent.",
+      "rewrite": "కామెంట్ చేయండి, మా ఫ్రెండ్ ఎదురుచూస్తున్నాడు."
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "reply": "[\n  {\n    \"id\": \"s1.2\",\n    \"problem\": \"The number '33' reads unnaturally and feels clipped when spoken aloud in Telugu; it should be written as a word.\",\n    \"rewrite\": \"సరే, ముప్పై మూడు జిల్లాలు చూద్దాం.\"\n  },\n  {\n    \"id\": \"s2.2\",\n    \"problem\": \"The phrase 'మస్ట్' is an English translation clipped into Telugu and sounds unnatural for a native speaker.\",\n    \"rewrite\": \"సాయంత్రం ఇరానీ చాయ్, ఉస్మానియా బిస్కెట్ తప్పనిసరి.\"\n  },\n  {\n    \"id\": \"s2.4\",\n    \"problem\": \"The word 'wait' is an English term awkwardly mixed into Telugu grammar, sounding translated and hard to say naturally.\",\n    \"rewrite\": \"మహబూబ్‌నగర్ బాలానగర్ సీతాఫలం, GI కోసం ఎదురుచూస్తోంది.\"\n  },\n  {\n    \"id\": \"s3.1\",\n    \"problem\": \"The number '40' reads unnaturally in this spoken context; it should be written out as words.\",\n    \"rewrite\": \"యాదాద్రి గుడిలో రోజుకి నలభై వేల లడ్డూలు అంట.\"\n  },\n  {\n    \"id\": \"s5.1\",\n    \"problem\": \"The number '2' is written as a digit and reads unnaturally when spoken aloud.\",\n    \"rewrite\": \"మొత్తం మూడింటికి GI ఉంది, ఇంకో రెండు లైన్‌లో ఉన్నాయి.\"\n  },\n  {\n    \"id\": \"s5.2\",\n    \"problem\": \"The number '23' reads unnaturally as a digit in spoken Telugu; it should be written out as words.\",\n    \"rewrite\": \"మిగతా ఇరవై మూడు జిల్లాలు మీరే చెప్పాలి.\"\n  }\n]",
+      "flagged": [
+        {
+          "id": "s1.2",
+          "problem": "The number '33' reads unnaturally and feels clipped when spoken aloud in Telugu; it should be written as a word.",
+          "rewrite": "సరే, ముప్పై మూడు జిల్లాలు చూద్దాం."
+        },
+        {
+          "id": "s2.2",
+          "problem": "The phrase 'మస్ట్' is an English translation clipped into Telugu and sounds unnatural for a native speaker.",
+          "rewrite": "సాయంత్రం ఇరానీ చాయ్, ఉస్మానియా బిస్కెట్ తప్పనిసరి."
+        },
+        {
+          "id": "s2.4",
+          "problem": "The word 'wait' is an English term awkwardly mixed into Telugu grammar, sounding translated and hard to say naturally.",
+          "rewrite": "మహబూబ్‌నగర్ బాలానగర్ సీతాఫలం, GI కోసం ఎదురుచూస్తోంది."
+        },
+        {
+          "id": "s3.1",
+          "problem": "The number '40' reads unnaturally in this spoken context; it should be written out as words.",
+          "rewrite": "యాదాద్రి గుడిలో రోజుకి నలభై వేల లడ్డూలు అంట."
+        },
+        {
+          "id": "s5.1",
+          "problem": "The number '2' is written as a digit and reads unnaturally when spoken aloud.",
+          "rewrite": "మొత్తం మూడింటికి GI ఉంది, ఇంకో రెండు లైన్‌లో ఉన్నాయి."
+        },
+        {
+          "id": "s5.2",
+          "problem": "The number '23' reads unnaturally as a digit in spoken Telugu; it should be written out as words.",
+          "rewrite": "మిగతా ఇరవై మూడు జిల్లాలు మీరే చెప్పాలి."
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "reply": "[\n  {\n    \"id\": \"s1.2\",\n    \"problem\": \"The number '33' reads unnaturally in Telugu narration; it should be written out as a word to flow better when spoken.\",\n    \"rewrite\": \"సరే, ముప్పై మూడు జిల్లాలు చూద్దాం.\"\n  },\n  {\n    \"id\": \"s2.1\",\n    \"problem\": \"The phrase 'GI ట్యాగ్' sounds like a direct English translation and is clipped; it should use the natural Telugu term.\",\n    \"rewrite\": \"హైదరాబాద్ హలీంకు భౌగోళిక సూచిక గుర్తింపు ఉంది.\"\n  },\n  {\n    \"id\": \"s2.2\",\n    \"problem\": \"The word 'మస్ట్' is an unnatural English loanword used in a clipped way; it should be replaced with a natural Telugu equivalent.\",\n    \"rewrite\": \"సాయంత్రం ఇరానీ చాయ్, ఉస్మానియా బిస్కెట్ తప్పనిసరి.\"\n  },\n  {\n    \"id\": \"s2.3\",\n    \"problem\": \"The sentence is clipped and incomplete, missing a verb to connect the subject and object naturally.\",\n    \"rewrite\": \"తాండూర్ కంది పప్పుకు కూడా భౌగోళిక సూచిక గుర్తింపు ఉంది.\"\n  },\n  {\n    \"id\": \"s2.4\",\n    \"problem\": \"The phrase 'GI కోసం wait చేస్తోంది' is a translated English construction and sounds bookish; it should use a natural Telugu verb.\",\n    \"rewrite\": \"మహబూబ్‌నగర్ బాలానగర్ సీతాఫలం భౌగోళిక సూచిక కోసం ఎదురుచూస్తోంది.\"\n  },\n  {\n    \"id\": \"s3.1\",\n    \"problem\": \"The number '40' is written as a digit and reads unnaturally aloud; it should be written out in words.\",\n    \"rewrite\": \"యాదాద్రి గుడిలో రోజుకు నలభై వేల లడ్డూలు అంట.\"\n  },\n  {\n    \"id\": \"s3.2\",\n    \"problem\": \"The phrase 'దీనికీ GI' is clipped and incomplete; it sounds like a direct translation missing the full predicate.\",\n    \"rewrite\": \"వరంగల్ చపాట మిర్చి టమాటా లాగా గుండ్రంగా ఉంటది, దీనికి కూడా భౌగోళిక సూచిక గుర్తింపు ఉంది.\"\n  },\n  {\n    \"id\": \"s4.1\",\n    \"problem\": \"The word 'అదిరిపోతది' is a bit colloquial and clipped for a formal explainer tone; it should be phrased more naturally.\",\n    \"rewrite\": \"కరీంనగర్ వైపు సర్వ పిండి చాలా అద్భుతంగా ఉంటుంది.\"\n  },\n  {\n    \"id\": \"s4.2\",\n    \"problem\": \"The phrase 'GI దగ్గర్లోనే ఉంది' is a translated English idiom that sounds unnatural; it should use a proper Telugu expression.\",\n    \"rewrite\": \"నిజామాబాద్ ఆర్మూర్ పసుపుకు భౌగోళిక సూచిక గుర్తింపు దాదాపుగా లభించింది.\"\n  },\n  {\n    \"id\": \"s4.3\",\n    \"problem\": \"The phrase 'అంటే' is used in a clipped, list-like way that sounds incomplete for narration.\",\n    \"rewrite\": \"ఆదిలాబాద్ అంటే జొన్న రొట్టె, బోటి కూరతో ఉంటుంది.\"\n  },\n  {\n    \"id\": \"s5.1\",\n    \"problem\": \"The phrase 'మూడింటికి' is a clipped colloquialism for 'మూడు వస్తువులకు' and sounds too informal; also 'లైన్‌లో ఉన్నాయి' is an English translation.\",\n    \"rewrite\": \"మొత్తం మూడు వస్తువులకు భౌగోళిక సూచిక గుర్తింపు ఉంది, మరో రెండు వస్తువులు ఆ ప్రక్రియలో ఉన్నాయి.\"\n  },\n  {\n    \"id\": \"s5.4\",\n    \"problem\": \"The phrase 'వేచి ఉన్నాడు' is a direct English translation of 'wait చేస్తున్నాడు' and sounds bookish; it should use a natural Telugu equivalent.\",\n    \"rewrite\": \"కామెంట్ చేయండి, మా ఫ్రెండ్ ఎదురుచూస్తున్నాడు.\"\n  }\n]",
+      "flagged": [
+        {
+          "id": "s1.2",
+          "problem": "The number '33' reads unnaturally in Telugu narration; it should be written out as a word to flow better when spoken.",
+          "rewrite": "సరే, ముప్పై మూడు జిల్లాలు చూద్దాం."
+        },
+        {
+          "id": "s2.1",
+          "problem": "The phrase 'GI ట్యాగ్' sounds like a direct English translation and is clipped; it should use the natural Telugu term.",
+          "rewrite": "హైదరాబాద్ హలీంకు భౌగోళిక సూచిక గుర్తింపు ఉంది."
+        },
+        {
+          "id": "s2.2",
+          "problem": "The word 'మస్ట్' is an unnatural English loanword used in a clipped way; it should be replaced with a natural Telugu equivalent.",
+          "rewrite": "సాయంత్రం ఇరానీ చాయ్, ఉస్మానియా బిస్కెట్ తప్పనిసరి."
+        },
+        {
+          "id": "s2.3",
+          "problem": "The sentence is clipped and incomplete, missing a verb to connect the subject and object naturally.",
+          "rewrite": "తాండూర్ కంది పప్పుకు కూడా భౌగోళిక సూచిక గుర్తింపు ఉంది."
+        },
+        {
+          "id": "s2.4",
+          "problem": "The phrase 'GI కోసం wait చేస్తోంది' is a translated English construction and sounds bookish; it should use a natural Telugu verb.",
+          "rewrite": "మహబూబ్‌నగర్ బాలానగర్ సీతాఫలం భౌగోళిక సూచిక కోసం ఎదురుచూస్తోంది."
+        },
+        {
+          "id": "s3.1",
+          "problem": "The number '40' is written as a digit and reads unnaturally aloud; it should be written out in words.",
+          "rewrite": "యాదాద్రి గుడిలో రోజుకు నలభై వేల లడ్డూలు అంట."
+        },
+        {
+          "id": "s3.2",
+          "problem": "The phrase 'దీనికీ GI' is clipped and incomplete; it sounds like a direct translation missing the full predicate.",
+          "rewrite": "వరంగల్ చపాట మిర్చి టమాటా లాగా గుండ్రంగా ఉంటది, దీనికి కూడా భౌగోళిక సూచిక గుర్తింపు ఉంది."
+        },
+        {
+          "id": "s4.1",
+          "problem": "The word 'అదిరిపోతది' is a bit colloquial and clipped for a formal explainer tone; it should be phrased more naturally.",
+          "rewrite": "కరీంనగర్ వైపు సర్వ పిండి చాలా అద్భుతంగా ఉంటుంది."
+        },
+        {
+          "id": "s4.2",
+          "problem": "The phrase 'GI దగ్గర్లోనే ఉంది' is a translated English idiom that sounds unnatural; it should use a proper Telugu expression.",
+          "rewrite": "నిజామాబాద్ ఆర్మూర్ పసుపుకు భౌగోళిక సూచిక గుర్తింపు దాదాపుగా లభించింది."
+        },
+        {
+          "id": "s4.3",
+          "problem": "The phrase 'అంటే' is used in a clipped, list-like way that sounds incomplete for narration.",
+          "rewrite": "ఆదిలాబాద్ అంటే జొన్న రొట్టె, బోటి కూరతో ఉంటుంది."
+        },
+        {
+          "id": "s5.1",
+          "problem": "The phrase 'మూడింటికి' is a clipped colloquialism for 'మూడు వస్తువులకు' and sounds too informal; also 'లైన్‌లో ఉన్నాయి' is an English translation.",
+          "rewrite": "మొత్తం మూడు వస్తువులకు భౌగోళిక సూచిక గుర్తింపు ఉంది, మరో రెండు వస్తువులు ఆ ప్రక్రియలో ఉన్నాయి."
+        },
+        {
+          "id": "s5.4",
+          "problem": "The phrase 'వేచి ఉన్నాడు' is a direct English translation of 'wait చేస్తున్నాడు' and sounds bookish; it should use a natural Telugu equivalent.",
+          "rewrite": "కామెంట్ చేయండి, మా ఫ్రెండ్ ఎదురుచూస్తున్నాడు."
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "reply": "[\n  {\n    \"id\": \"s1.2\",\n    \"problem\": \"The number 33 is read unnaturally as a digit in narration; it should be written out in Telugu script for natural flow.\",\n    \"rewrite\": \"సరే, ముప్పై మూడు జిల్లాలు చూద్దాం.\"\n  },\n  {\n    \"id\": \"s2.2\",\n    \"problem\": \"The phrase 'మస్ట్' is an English loanword used in a clipped, translated way; it sounds unnatural when read aloud in Telugu.\",\n    \"rewrite\": \"సాయంత్రం ఇరానీ చాయ్, ఉస్మానియా బిస్కెట్ తప్పనిసరి.\"\n  },\n  {\n    \"id\": \"s4.1\",\n    \"problem\": \"The phrase 'అదిరిపోతది' is overly colloquial and sounds abrupt/clipped in this context; it reads like a translated slang rather than natural spoken Telugu.\",\n    \"rewrite\": \"కరీంనగర్ వైపు సర్వ పిండి చాలా బాగుంటుంది.\"\n  },\n  {\n    \"id\": \"s5.4\",\n    \"problem\": \"The word 'wait' is an English term embedded in a Telugu sentence structure that feels translated and hard to say naturally; it should be replaced with a native Telugu equivalent.\",\n    \"rewrite\": \"కామెంట్ చేయండి, మా ఫ్రెండ్ ఎదురుచూస్తున్నాడు.\"\n  }\n]",
+      "flagged": [
+        {
+          "id": "s1.2",
+          "problem": "The number 33 is read unnaturally as a digit in narration; it should be written out in Telugu script for natural flow.",
+          "rewrite": "సరే, ముప్పై మూడు జిల్లాలు చూద్దాం."
+        },
+        {
+          "id": "s2.2",
+          "problem": "The phrase 'మస్ట్' is an English loanword used in a clipped, translated way; it sounds unnatural when read aloud in Telugu.",
+          "rewrite": "సాయంత్రం ఇరానీ చాయ్, ఉస్మానియా బిస్కెట్ తప్పనిసరి."
+        },
+        {
+          "id": "s4.1",
+          "problem": "The phrase 'అదిరిపోతది' is overly colloquial and sounds abrupt/clipped in this context; it reads like a translated slang rather than natural spoken Telugu.",
+          "rewrite": "కరీంనగర్ వైపు సర్వ పిండి చాలా బాగుంటుంది."
+        },
+        {
+          "id": "s5.4",
+          "problem": "The word 'wait' is an English term embedded in a Telugu sentence structure that feels translated and hard to say naturally; it should be replaced with a native Telugu equivalent.",
+          "rewrite": "కామెంట్ చేయండి, మా ఫ్రెండ్ ఎదురుచూస్తున్నాడు."
+        }
+      ]
+    }
+  ]
+}

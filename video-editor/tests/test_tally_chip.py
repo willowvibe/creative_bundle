@@ -32,7 +32,7 @@ def test_parse_reads_label_and_value() -> None:
     assert parse_tally(None) is None
 
 
-@pytest.mark.parametrize("bad", [{"label": "x"}, {"value": "lots"}, "many", 1.5])
+@pytest.mark.parametrize("bad", [{"label": "x"}, {"value": "lots"}, "many", float("nan")])
 def test_parse_rejects_what_is_not_a_whole_amount(bad: object) -> None:
     with pytest.raises(ValueError, match="tally"):
         parse_tally(bad)

@@ -135,3 +135,12 @@ Extra sources:
 
 verified_by: owner (approved the final cut: "tiffin video was good")
 verified_on: 2026-11-30
+
+## LPG recheck (2026-12-01)
+
+Commercial 19 kg LPG was revised on 1 Dec 2026: Delhi ₹2,820 → ₹2,840 (+₹20), Chennai ₹3,012, Mumbai ₹2,775,
+Kolkata ₹2,983 (Telangana Today, Business Standard, 1 Dec 2026). No Hyderabad figure published yet; a ₹20 rise
+on ₹3,081 adds ≈ ₹8/day (12 × ₹20 ÷ 30) and changes no rounded number on screen. The rebuild keeps ₹3,081 and the
+narration says prices are as of November.
+- https://telanganatoday.com/commercial-lpg-cylinder-prices-hiked-domestic-rates-unchanged
+- https://www.business-standard.com/economy/news/commercial-cylinder-prices-hiked-from-december-1-check-rates-in-your-city-126120100160_1.html

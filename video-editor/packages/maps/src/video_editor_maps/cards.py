@@ -18,6 +18,7 @@ import base64
 import html
 import io
 import math
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -330,6 +331,24 @@ def _title_font_size(title: str, base: float) -> float:
     return base * scale
 
 
+def _rgba(color: str, alpha: float) -> str:
+    """Return ``color`` as an ``rgba()`` string with the given alpha."""
+    raw = color.strip()
+    if raw.startswith("#"):
+        digits = raw[1:]
+        if len(digits) == 3:
+            digits = "".join(ch * 2 for ch in digits)
+        if len(digits) == 6:
+            r, g, b = (int(digits[i : i + 2], 16) for i in (0, 2, 4))
+            return f"rgba({r},{g},{b},{alpha:g})"
+    match = re.fullmatch(r"rgba?\(\s*([^)]*)\)", raw, re.IGNORECASE)
+    if match:
+        parts = [part.strip() for part in match.group(1).split(",")]
+        if len(parts) >= 3:
+            return f"rgba({parts[0]},{parts[1]},{parts[2]},{alpha:g})"
+    return raw
+
+
 def cards_markup(
     cards: Sequence[Card],
     windows: Sequence[CardWindow],
@@ -351,6 +370,11 @@ def cards_markup(
     badge_font = max(1.0, layout.width * 0.040)
     edge = colors.get("card_border") or colors.get("rule") or "#FFFFFF"
     fill = colors.get("card_fill") or "#FFFFFF"
+    title_fill = (
+        _rgba(colors["card_fill"], 0.88)
+        if colors.get("card_fill")
+        else "rgba(10,14,30,0.85)"
+    )
     ink = colors.get("ink") or "#14211F"
     shadow = f"0 {max(2, round(8 * scale))}px {max(4, round(24 * scale))}px rgba(0,0,0,0.45)"
     blocks = [
@@ -365,11 +389,13 @@ def cards_markup(
         f"        box-shadow:{shadow}; }}\n"
         f"      .map-{index} .map-photo-card-image {{ display:block; width:100%;\n"
         "        height:100%; object-fit:cover; }\n"
-        f"      .map-{index} .map-photo-card-title {{ margin-top:{layout.gap:.1f}px;\n"
+        f"      .map-{index} .map-photo-card-title {{ margin:{layout.gap:.1f}px auto 0;\n"
         f"        font:700 {layout.title_font:.1f}px/{CARD_TITLE_LINE_HEIGHT:.2f} {body};\n"
         f"        line-height:{CARD_TITLE_LINE_HEIGHT:.2f}; color:{ink};\n"
         "        text-align:center; text-shadow:0 2px 8px rgba(0,0,0,0.35);\n"
-        "        height:auto; min-height:1.35em; padding:0.04em 0 0.08em;\n"
+        "        height:auto; min-height:1.35em; padding:0.25em 0.7em;\n"
+        "        background:" + title_fill + "; border-radius:999px;\n"
+        "        width:fit-content; max-width:100%; box-sizing:border-box;\n"
         "        display:-webkit-box; -webkit-box-orient:vertical;\n"
         "        -webkit-line-clamp:2; overflow:hidden; }\n"
         f"      .map-{index} .map-photo-card-badge {{ position:absolute;\n"

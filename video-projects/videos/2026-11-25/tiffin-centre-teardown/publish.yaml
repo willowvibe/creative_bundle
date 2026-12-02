@@ -1,39 +1,38 @@
-# Approved by the owner 2026-11-30 ("tiffin video was good"); AI stills accepted as labelled + disclosed.
+# 2026-12-01: 4:02 rebuild (v6) replaces the 8:22 cut (owner: "Yes, swap it in"). All present-day stock video, no AI images.
 # Upload via Studio in the owner's Chrome; chapters from render chunk frames.
 video: tiffin-centre-teardown.mp4
-title: "టిఫిన్ సెంటర్‌కి నిజంగా ఎంత మిగులుతుంది? ₹40 ప్లేట్ లెక్క 🧮 | Tiffin Centre Profit Explained"
+title: "టిఫిన్ సెంటర్ నిజంగా ఎంత సంపాదిస్తుంది? ₹40 ప్లేట్ లెక్క | How Much Does a Tiffin Shop Really Make?"
 description: |
-  రోజుకి ₹12,000 గల్లా — కానీ యజమానికి మిగిలేది ఎంత? ఒక సాధారణ హైదరాబాద్ టిఫిన్ సెంటర్ లెక్క, ప్లేట్ నుంచి నెల వరకు.
-  A typical Hyderabad tiffin centre, costed plate by plate: what the owner really keeps — and how it compares with Chennai and Bengaluru.
+  టిఫిన్ సెంటర్ నిజంగా ఎంత సంపాదిస్తుంది? రోజుకి ₹12,000 గల్లా — కానీ యజమానికి మిగిలేది ఎంత? ఒక సాధారణ హైదరాబాద్ టిఫిన్ సెంటర్ లెక్క, ప్లేట్ నుంచి నెల వరకు.
+  How much does a tiffin shop really make? A typical Hyderabad tiffin centre, costed plate by plate: what the owner really keeps out of ₹12,000 a day — and what changes in Bengaluru.
 
   ⏱️ Chapters
   0:00 రోజు గల్లా — Daily takings
-  1:00 ఒక ప్లేట్‌లో ఏముంది — Cost of one plate
-  1:42 గ్యాస్, అద్దె — Gas and rent
-  2:27 జీతాలు, చిన్న ఖర్చులు — Wages and small costs
-  3:13 ఒక రోజు లెక్క — One day's account
-  4:06 బ్రేక్-ఈవెన్ — Break-even
-  4:54 గ్యాస్ పెంపు vs ధర పెంపు — Gas hike vs price hike
-  5:40 నెల లెక్క — The month
-  6:40 మూడు నగరాలు — Hyderabad vs Chennai vs Bengaluru
-  7:38 నిర్ణయించే మూడు సంఖ్యలు — The three numbers that decide it
+  0:33 ఒక ప్లేట్‌లో ఏముంది — Cost of one plate
+  0:47 పదార్థాలు, గ్యాస్, అద్దె — Ingredients, gas and rent
+  1:17 జీతాలు, చిన్న ఖర్చులు — Wages and small costs
+  1:38 ₹12,000 ఎక్కడికి — Where the ₹12,000 goes
+  1:54 బ్రేక్-ఈవెన్ — Break-even
+  2:23 గ్యాస్ పెంపు vs ధర పెంపు — Gas hike vs price hike
+  2:42 నెల లెక్క — The month
+  3:07 హైదరాబాద్ vs బెంగళూరు — Hyderabad vs Bengaluru
+  3:35 మిగిలేది ఎంత — The answer
 
-  📊 Sources (prices as of Nov 2026)
-  - LPG commercial cylinder, Hyderabad: goodreturns.in
+  📊 Sources (prices as of Nov–Dec 2026)
+  - LPG commercial cylinder, Hyderabad: goodreturns.in, Telangana Today, Business Standard (1 Dec 2026)
   - Idli rice: BigBasket, IndiaMART
   - Urad dal: commodity-board.com
   - Palm oil: Hyperpure (Hyderabad)
-  - Shop rent: realestateindia.com listing, Hyderabad
-  - Tiffin master / helper wages: jobhai.com listings, Hyderabad
-  - Street-food prices and LPG: Telangana Today, NewsBytes
+  - Shop rent: housing.com and realestateindia.com listings, Hyderabad and Bengaluru
+  - Tiffin master / helper wages: jobhai.com, workindia.in, allianceinternational.co.in listings
+  - Street-food prices: Telangana Today, NewsBytes, Deccan Herald (Bengaluru)
   - FSSAI licence: Tally Solutions guide; GHMC trade licence: ghmc.gov.in
   Full links: in the pinned comment.
 
   ℹ️ A "typical centre" model, not one real shop. Figures marked అంచనా (estimate) on screen are our
   assumptions. This is reporting, not business or financial advice.
-  Narration: AI voice (ElevenLabs) of the channel owner's own voice. Some images are AI-generated and
-  labelled "AI చిత్రం" on screen.
-  Stock video and photos: Pexels (Pexels licence).
+  Narration: AI voice (ElevenLabs) of the channel owner's own voice.
+  Stock video: Pexels and Pixabay (free licences).
 
   మీ ఊరిలో టిఫిన్ ప్లేట్ ధర ఎంత? కామెంట్‌లో రాయండి 👇
 
@@ -64,18 +63,24 @@ youtube:
   category: 26
   made_for_kids: false
   privacy: private        # scheduled in Studio; goes public at publish_at
-  video_id: URoi5s_zDH4
+  video_id: "-P7WiDK3RiE"  # 4:02 cut, uploaded + scheduled 2026-12-01
+  replaced_video_id: URoi5s_zDH4   # old 8:22 cut, deleted 2026-12-01 (owner OK)
   publish_at: "2026-12-06T18:00:00+05:30"   # Sun 6 PM IST, an hour before the 7-8 PM viewer peak (Studio, last 28 days)
-  thumbnail: thumbnail.jpg   # v2 (2026-11-30): illustrated counter, thumb/thumb.html?bg=bg-a.jpg; v1 cash box kept as thumb/thumbnail-v1-cashbox.jpg
+  thumbnail: thumb/thumbnail-q-a.jpg   # v3 (2026-12-01): catchy question "నిజంగా ఎంత సంపాదిస్తుంది?" on the counter bg (thumb/thumb-q.html); v2 thumbnail.jpg kept
 # Not read by social-engine: post and pin by hand after upload.
 pinned_comment: |
   📊 Sources (Nov 2026):
   https://www.goodreturns.in/lpg-price-in-hyderabad.html
+  https://www.business-standard.com/economy/news/commercial-cylinder-prices-hiked-from-december-1-check-rates-in-your-city-126120100160_1.html
+  https://telanganatoday.com/commercial-lpg-cylinder-prices-hiked-domestic-rates-unchanged
   https://bigbasket.com/pd/60000022/bb-royal-idli-rice-10-kg-bag
   https://m.indiamart.com/impcat/idli-rice.html
   https://commodity-board.com/black-gram-firms-on-dal-mill-buying-but-imports-and-stocks-cap-upside
   https://www.hyperpure.com/ind/hyderabad(t)/palm-oil
   https://www.jobhai.com (tiffin master and helper listings, Hyderabad)
+  https://www.workindia.in/jobs/kitchen_helper-domlur-bengaluru-11544943/
+  https://www.allianceinternational.co.in/job/4161/bengaluru/tiffin-master
+  https://www.deccanherald.com/india/karnataka/bengaluru/rs-150-for-masala-dosa-biryani-might-cost-rs-500-bengaluru-hoteliers-hint-at-60-steep-price-rise-as-minimum-wages-fuel-prices-increase-4016196
   https://telanganatoday.com/from-idlis-to-mysore-bonda-hyderabads-mobile-breakfast-vendors-thrive-despite-fuel-crunch
   https://tallysolutions.com/business-guides/fssai-license-fees-cost-of-food-business-registration/
   https://www.ghmc.gov.in/Trade.aspx

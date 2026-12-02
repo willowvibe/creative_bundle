@@ -95,3 +95,36 @@ the long version.
 - Hyderabad foods: https://www.incredibleindia.gov.in/en/telangana/hyderabad/the-best-local-foods-in-hyderabad · https://thefederal.com/category/the-eighth-column/osmania-biscuit-hyderabad-irani-chai-mr-osman-ali-khan-nizam-osmania-hospital-207126
 - Adilabad: https://travelsetu.com/guide/adilabad-tourism/food-in-adilabad
 - Siddipet/Medak: https://manatelangana.quora.com/What-are-the-must-try-street-foods-of-Medak
+
+## v10 script facts (2026-12-01)
+
+| Line | Claim | Source | status |
+|---|---|---|---|
+| నెల్లూరు … పచ్చి మామిడి వేసిన చేపల పులుసు | Nellore chepala pulusu is cooked with raw mango + tamarind | Vismai Food recipe https://vismaifood.com/en/nellore-chepala-pulusu-fish-curry-nellore-fish-curry-chapala-pulusu | ✅ |
+| బందరు అంటే తొక్కుడు లడ్డూ | Bandar laddu = thokkudu laddu; GI app. 433, registered 2017 | Wikipedia "Bandar laddu"; IP India GIR 433 https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/433 | ✅ |
+| కోటయ్య కాజా, 1891 నుంచి | Kotaiah kaja since 1891 | (above: Wikipedia; The Hans India) | ✅ |
+| రాగి సంగటికి నాటుకోడి పులుసు | ragi sangati + natukodi pulusu pairing | Wikipedia Andhra cuisine (above) | 🟡 regional |
+| అరకు కాఫీ, పారిస్ దాకా వెళ్ళింది | Araku Coffee runs cafés in Paris (first in the Marais, 2016 per the company) | https://arakucoffee.in/pages/paris ; Deccan Herald https://www.deccanherald.com/business/araku-coffee-goes-global-paris-1992641 | ✅ (date from the company only; script says no date) |
+| గుంటూరు మిర్చి లేకపోతే ఆంధ్ర కారమే లేదు | opinion line, not a fact claim | — | n/a |
+| మిగతా 13 జిల్లాలు ఇంకా ఖాళీ | 15 of 28 districts are filled on the v10 map (Tirupati, Nellore, Nandyal, 6 Rayalaseema, Guntur, Krishna, West Godavari, Konaseema, Kakinada, ASR) | script count | ✅ |
+
+## Telangana Short (draft 3, 2026-12-01): picked 10, sources checked
+
+| District (map name) | Dish | Kind | Source | status |
+|---|---|---|---|---|
+| Hyderabad (`Hydrabad` in map data) | Hyderabadi haleem | GI (app. 193, 2010, renewed) | IP India GIR 193; The News Minute (renewal) | ✅ |
+| Hyderabad | Irani chai + Osmania biscuit | Known for | (above) Incredible India; The Federal | ✅ |
+| Vikarabad (Tandur) | Tandur red gram (కంది పప్పు) | GI | Siasat "Telangana's GI-tagged products" https://www.siasat.com/from-hyderabad-haleem-to-lac-bangles-telanganas-gi-tagged-products-2986254 | ✅ |
+| Mahabubnagar (Balanagar) | Balanagar custard apple | GI applied (registry queries pending) | Telangana Today (GI application) | ✅ say "GI కోసం wait" |
+| Yadadri Bhongiri | Yadadri laddu prasadam | Known for; about 40,000 laddus a day (2022) | Telangana Today "Yadadri to meet unlimited demand for prasadam" https://telanganatoday.com/yadadri-to-meet-unlimited-demand-for-prasadam | ✅ (say "అంట", the figure is from 2022) |
+| Warangal (U)+(R) | Warangal chapata (tomato) chilli | GI, 28 Mar 2025 (Telangana's first horticulture GI) | Telangana Today; Deccan Herald | ✅ |
+| Mulugu (Medaram) | Jaggery offered as "bangaram" at the Sammakka Saralamma jatara; many offer their own weight in it | Known for (ritual) | Deccan Chronicle "Why jaggery is true offering at Medaram" https://www.deccanchronicle.com/southern-states/telangana/why-jaggery-is-true-offering-at-medaram-1933772 | ✅ |
+| Karimnagar | Sarva pindi | Known for | blog listing only | 🟡 **owner to confirm the district** |
+| Nizamabad (Armoor) | Armoor turmeric | GI applied (IP India app. 1624) | IP India GIR; Telangana Today | ✅ say "GI దగ్గర్లో" |
+| Adilabad | Jonna rotte (with boti kura) | Known for | TravelSetu (weak) | 🟡 **owner to confirm** |
+
+Dropped: "Rajavva atukulu" (Jagtial): no source found online. Tourism-blog lists (TravelSetu-style "baked potato
+wedges", "sugarcane juice kulfi") rejected as unreliable. Count: 3 granted food GIs (haleem, Tandur red gram, chapata
+chilli) + 2 applied (Balanagar custard apple, Armoor turmeric). 10 districts filled → 33 − 10 = 23 empty.
+Photo gap: **no free photo of the round chapata chilli**; `tg_mirchi.jpg` (Pexels 30387987) shows ordinary long dried
+chillies, the wrong shape → owner photo, or keep with the title only.

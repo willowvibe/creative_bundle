@@ -75,6 +75,10 @@ def test_the_card_allows_intentional_overlap_and_its_title_can_grow(
     assert "line-height:1.35" in title_rule
     assert "height:auto" in title_rule
     assert not re.search(r"(?<!-)\bheight:\s*[\d.]+(?:px|em)", title_rule)
+    assert "background:rgba(8,32,30,0.88)" in title_rule
+    assert "border-radius:999px" in title_rule
+    assert "padding:0.25em 0.7em" in title_rule
+    assert "width:fit-content" in title_rule
 
 
 def test_long_titles_are_scaled_down_to_fit(tmp_path: Path) -> None:

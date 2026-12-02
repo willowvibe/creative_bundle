@@ -1,0 +1,803 @@
+{
+  "script": "../video-projects/videos/2026-12-01/tea-stall-anna/script_sarvam.md",
+  "api_url": "https://api.sarvam.ai/v1/chat/completions",
+  "model": "sarvam-105b-conversations",
+  "max_tokens": 8000,
+  "runs_requested": 3,
+  "min_votes": 2,
+  "sentences": [
+    {
+      "id": "s1.1",
+      "scene": "Scene 1 — మా ఆఫీస్ బయట అన్న",
+      "text": "రోజూ మా ఆఫీస్ బయట ఒక టీ అన్న దగ్గర చాయ్ తాగుతా."
+    },
+    {
+      "id": "s1.2",
+      "scene": "Scene 1 — మా ఆఫీస్ బయట అన్న",
+      "text": "ఎప్పుడు చూసినా full busy."
+    },
+    {
+      "id": "s1.3",
+      "scene": "Scene 1 — మా ఆఫీస్ బయట అన్న",
+      "text": "నిన్న ₹15 ఇస్తూ అనిపించింది, ఈ పదిహేను రూపాయల్లో అసలు అన్నకి ఎంత?"
+    },
+    {
+      "id": "s1.4",
+      "scene": "Scene 1 — మా ఆఫీస్ బయట అన్న",
+      "text": "మిగతాది ఎవరికి పోతది?"
+    },
+    {
+      "id": "s1.5",
+      "scene": "Scene 1 — మా ఆఫీస్ బయట అన్న",
+      "text": "మీరు కూడా ఒక నంబర్ అనుకోండి."
+    },
+    {
+      "id": "s2.1",
+      "scene": "Scene 2 — ఒక average బండి",
+      "text": "ఆ అన్న లెక్కలు మనకి తెలీదు కదా, అందుకే ఒక average బండి అనుకుందాం."
+    },
+    {
+      "id": "s2.2",
+      "scene": "Scene 2 — ఒక average బండి",
+      "text": "రోజుకి 400 కప్పులు, కప్పు ₹15."
+    },
+    {
+      "id": "s2.3",
+      "scene": "Scene 2 — ఒక average బండి",
+      "text": "ధరలు మాత్రం ఈ నెలవే."
+    },
+    {
+      "id": "s2.4",
+      "scene": "Scene 2 — ఒక average బండి",
+      "text": "చివర్లో ఒక చిన్న నంబర్ ఉంది."
+    },
+    {
+      "id": "s2.5",
+      "scene": "Scene 2 — ఒక average బండి",
+      "text": "ఈ చాయ్‌కి పేరు ఇచ్చిన ఆకుకి ఎంత వస్తదో చూస్తే షాక్ అవుతారు."
+    },
+    {
+      "id": "s3.1",
+      "scene": "Scene 3 — పాలు",
+      "text": "ముందు పాలు."
+    },
+    {
+      "id": "s3.2",
+      "scene": "Scene 3 — పాలు",
+      "text": "ఒక కప్పులో దాదాపు 60 ml పాలు."
+    },
+    {
+      "id": "s3.3",
+      "scene": "Scene 3 — పాలు",
+      "text": "Vijaya పాలు లీటర్ ₹70, అంటే కప్పుకి ₹4.20."
+    },
+    {
+      "id": "s3.4",
+      "scene": "Scene 3 — పాలు",
+      "text": "ఇందులో పెద్ద భాగం పాల రైతుకే పోతది."
+    },
+    {
+      "id": "s3.5",
+      "scene": "Scene 3 — పాలు",
+      "text": "Cooperative డెయిరీలు రూపాయిలో 75 పైసలు దాకా రైతుకి ఇస్తాయి."
+    },
+    {
+      "id": "s3.6",
+      "scene": "Scene 3 — పాలు",
+      "text": "అంటే మన కప్పులో ₹3.15 రైతుకి."
+    },
+    {
+      "id": "s3.7",
+      "scene": "Scene 3 — పాలు",
+      "text": "మిగతా ₹1.05 డెయిరీకి, packing, transport కోసం."
+    },
+    {
+      "id": "s4.1",
+      "scene": "Scene 4 — గ్యాస్ సిలిండర్",
+      "text": "తర్వాత గ్యాస్."
+    },
+    {
+      "id": "s4.2",
+      "scene": "Scene 4 — గ్యాస్ సిలిండర్",
+      "text": "Commercial సిలిండర్ ఈ నెల ₹3,094."
+    },
+    {
+      "id": "s4.3",
+      "scene": "Scene 4 — గ్యాస్ సిలిండర్",
+      "text": "ఒక సిలిండర్ 5 రోజులు వస్తది అనుకుంటే, కప్పుకి ₹1.55."
+    },
+    {
+      "id": "s4.4",
+      "scene": "Scene 4 — గ్యాస్ సిలిండర్",
+      "text": "అందులో 24 పైసలు GST రూపంలో ప్రభుత్వానికి పోతాయి."
+    },
+    {
+      "id": "s5.1",
+      "scene": "Scene 5 — హెల్పర్, అద్దె, కప్పు",
+      "text": "బండి దగ్గర ఒక హెల్పర్ ఉంటాడు."
+    },
+    {
+      "id": "s5.2",
+      "scene": "Scene 5 — హెల్పర్, అద్దె, కప్పు",
+      "text": "రోజుకి ₹600, కప్పుకి ₹1.50."
+    },
+    {
+      "id": "s5.3",
+      "scene": "Scene 5 — హెల్పర్, అద్దె, కప్పు",
+      "text": "బండి పెట్టిన spotకి అద్దె నెలకి ₹9,000, కప్పుకి 75 పైసలు."
+    },
+    {
+      "id": "s5.4",
+      "scene": "Scene 5 — హెల్పర్, అద్దె, కప్పు",
+      "text": "పేపర్ కప్పు ఇంకో 60 పైసలు."
+    },
+    {
+      "id": "s6.1",
+      "scene": "Scene 6 — చక్కెర",
+      "text": "చక్కెర ఒక కప్పుకి దాదాపు 8 గ్రాములు, అంటే 36 పైసలు."
+    },
+    {
+      "id": "s6.2",
+      "scene": "Scene 6 — చక్కెర",
+      "text": "చెరకుకి ప్రభుత్వం పెట్టిన ధర క్వింటాల్‌కి ₹365."
+    },
+    {
+      "id": "s6.3",
+      "scene": "Scene 6 — చక్కెర",
+      "text": "ఆ లెక్కన మన కప్పులో 28 పైసలు చెరకు రైతుకి."
+    },
+    {
+      "id": "s7.1",
+      "scene": "Scene 7 — టీ ఆకు",
+      "text": "ఇప్పుడు అసలు టీ."
+    },
+    {
+      "id": "s7.2",
+      "scene": "Scene 7 — టీ ఆకు",
+      "text": "ఒక కప్పులో టీ పొడి 47 పైసలదే."
+    },
+    {
+      "id": "s7.3",
+      "scene": "Scene 7 — టీ ఆకు",
+      "text": "Assam తోటల్లో ఆకు కోసే అక్కకి రోజు కూలి ₹280."
+    },
+    {
+      "id": "s7.4",
+      "scene": "Scene 7 — టీ ఆకు",
+      "text": "ఆ రోజంతా దాదాపు 25 కిలోల ఆకు కోస్తది."
+    },
+    {
+      "id": "s7.5",
+      "scene": "Scene 7 — టీ ఆకు",
+      "text": "ఆ లెక్కన మన కప్పులో ఉన్న ఆకుకి, ఆ అక్కకి వచ్చేది కేవలం 12 పైసలు."
+    },
+    {
+      "id": "s8.1",
+      "scene": "Scene 8 — 12 పైసలు",
+      "text": "చాయ్‌కి పేరు ఇచ్చిన ఆకు."
+    },
+    {
+      "id": "s8.2",
+      "scene": "Scene 8 — 12 పైసలు",
+      "text": "కానీ దాన్ని కోసిన చేతికి 12 పైసలు."
+    },
+    {
+      "id": "s8.3",
+      "scene": "Scene 8 — 12 పైసలు",
+      "text": "పేపర్ కప్పుకి కూడా దీనికంటే ఐదు రెట్లు ఎక్కువ పోతది."
+    },
+    {
+      "id": "s9.1",
+      "scene": "Scene 9 — ₹15 ఎవరికి ఎంత",
+      "text": "మొత్తం ₹15 ఎక్కడికి పోయిందో ఒక్కసారి చూద్దాం."
+    },
+    {
+      "id": "s9.2",
+      "scene": "Scene 9 — ₹15 ఎవరికి ఎంత",
+      "text": "పాల రైతుకి ₹3.15."
+    },
+    {
+      "id": "s9.3",
+      "scene": "Scene 9 — ₹15 ఎవరికి ఎంత",
+      "text": "గ్యాస్‌కి ₹1.55."
+    },
+    {
+      "id": "s9.4",
+      "scene": "Scene 9 — ₹15 ఎవరికి ఎంత",
+      "text": "హెల్పర్‌కి ₹1.50."
+    },
+    {
+      "id": "s9.5",
+      "scene": "Scene 9 — ₹15 ఎవరికి ఎంత",
+      "text": "డెయిరీకి ₹1.05."
+    },
+    {
+      "id": "s9.6",
+      "scene": "Scene 9 — ₹15 ఎవరికి ఎంత",
+      "text": "అద్దె, కప్పు కలిపి ఇంకో రూపాయి ముప్పై ఐదు పైసలు."
+    },
+    {
+      "id": "s9.7",
+      "scene": "Scene 9 — ₹15 ఎవరికి ఎంత",
+      "text": "చెరకు రైతుకి 28 పైసలు, మిల్లుకి, టీ కంపెనీకి కలిపి నలభై మూడు పైసలు."
+    },
+    {
+      "id": "s9.8",
+      "scene": "Scene 9 — ₹15 ఎవరికి ఎంత",
+      "text": "ఆకు కోసిన అక్కకి 12 పైసలు."
+    },
+    {
+      "id": "s9.9",
+      "scene": "Scene 9 — ₹15 ఎవరికి ఎంత",
+      "text": "చివరికి అన్నకి మిగిలేది ₹5.57."
+    },
+    {
+      "id": "s10.1",
+      "scene": "Scene 10 — అన్న రోజు",
+      "text": "కప్పుకి ₹5.57 అంటే తక్కువ అనిపిస్తది."
+    },
+    {
+      "id": "s10.2",
+      "scene": "Scene 10 — అన్న రోజు",
+      "text": "కానీ 400 కప్పులకి రోజుకి ₹2,228."
+    },
+    {
+      "id": "s10.3",
+      "scene": "Scene 10 — అన్న రోజు",
+      "text": "నెలకి దాదాపు ₹67,000."
+    },
+    {
+      "id": "s10.4",
+      "scene": "Scene 10 — అన్న రోజు",
+      "text": "బాగానే ఉంది కదా?"
+    },
+    {
+      "id": "s10.5",
+      "scene": "Scene 10 — అన్న రోజు",
+      "text": "కానీ దీనికోసం అన్న పొద్దున్న 5 నుంచి రాత్రి 9 దాకా, రోజుకి 16 గంటలు నిలబడతాడు."
+    },
+    {
+      "id": "s11.1",
+      "scene": "Scene 11 — అక్క రోజంతా vs అన్న 50 కప్పులు",
+      "text": "ఇంకో లెక్క చూడండి."
+    },
+    {
+      "id": "s11.2",
+      "scene": "Scene 11 — అక్క రోజంతా vs అన్న 50 కప్పులు",
+      "text": "ఆ అక్క రోజంతా కష్టపడితే వచ్చే ₹280,"
+    },
+    {
+      "id": "s11.3",
+      "scene": "Scene 11 — అక్క రోజంతా vs అన్న 50 కప్పులు",
+      "text": "మన అన్నకి కేవలం 50 కప్పులు అమ్మితే వచ్చేస్తది."
+    },
+    {
+      "id": "s11.4",
+      "scene": "Scene 11 — అక్క రోజంతా vs అన్న 50 కప్పులు",
+      "text": "అంటే పొద్దున్న ఒక్క గంట rush చాలు."
+    },
+    {
+      "id": "s12.1",
+      "scene": "Scene 12 — పాల రేటు పెరిగితే",
+      "text": "ఈ లెక్కలో అన్నిటికంటే పెద్ద ఖర్చు పాలే."
+    },
+    {
+      "id": "s12.2",
+      "scene": "Scene 12 — పాల రేటు పెరిగితే",
+      "text": "పాల rate లీటర్‌కి ₹2 పెరిగితే, అన్న నెల లెక్కలో ₹1,440 పోతది."
+    },
+    {
+      "id": "s12.3",
+      "scene": "Scene 12 — పాల రేటు పెరిగితే",
+      "text": "అందుకే పాల rate పెరిగిన ప్రతిసారి చాయ్ rate కూడా పెరుగుతది."
+    },
+    {
+      "id": "s13.1",
+      "scene": "Scene 13 — మళ్ళీ మా అన్న దగ్గర",
+      "text": "ఈసారి అన్నకి ₹15 ఇస్తుంటే గుర్తొచ్చింది."
+    },
+    {
+      "id": "s13.2",
+      "scene": "Scene 13 — మళ్ళీ మా అన్న దగ్గర",
+      "text": "ఇందులో అన్నకి ₹5.57, పాల రైతుకి ₹3.15, ఆకు కోసిన అక్కకి 12 పైసలు."
+    },
+    {
+      "id": "s13.3",
+      "scene": "Scene 13 — మళ్ళీ మా అన్న దగ్గర",
+      "text": "ఇవి మా అంచనాలు."
+    },
+    {
+      "id": "s13.4",
+      "scene": "Scene 13 — మళ్ళీ మా అన్న దగ్గర",
+      "text": "పూర్తి లెక్కలు, sources description‌లో ఉన్నాయి."
+    },
+    {
+      "id": "s13.5",
+      "scene": "Scene 13 — మళ్ళీ మా అన్న దగ్గర",
+      "text": "మీ ఏరియాలో కప్పు చాయ్ ఎంత?"
+    },
+    {
+      "id": "s13.6",
+      "scene": "Scene 13 — మళ్ళీ మా అన్న దగ్గర",
+      "text": "మీ టీ అన్న ఎన్ని గంటలు పని చేస్తాడు?"
+    },
+    {
+      "id": "s13.7",
+      "scene": "Scene 13 — మళ్ళీ మా అన్న దగ్గర",
+      "text": "కామెంట్‌లో చెప్పండి."
+    }
+  ],
+  "flagged": [
+    {
+      "id": "s1.3",
+      "scene": "Scene 1 — మా ఆఫీస్ బయట అన్న",
+      "original": "నిన్న ₹15 ఇస్తూ అనిపించింది, ఈ పదిహేను రూపాయల్లో అసలు అన్నకి ఎంత?",
+      "votes": 2,
+      "problems": "The number '₹15' is written as words ('పదిహేను') which sounds unnatural and hard to say aloud in a fast-paced explainer.; The number '₹15' is written as 'పదిహేను రూపాయల్లో', which is hard to say aloud naturally in a fast-paced explainer; numbers should be read as digits.",
+      "rewrite": "నిన్న ₹15 ఇస్తూ అనిపించింది, ఈ 15 రూపాయల్లో అసలు అన్నకి ఎంత?"
+    },
+    {
+      "id": "s2.4",
+      "scene": "Scene 2 — ఒక average బండి",
+      "original": "చివర్లో ఒక చిన్న నంబర్ ఉంది.",
+      "votes": 2,
+      "problems": "The phrase 'చివర్లో ఒక చిన్న నంబర్ ఉంది' sounds vague, translated, and incomplete for an explainer.; 'చివర్లో ఒక చిన్న నంబర్ ఉంది' is vague and sounds bookish; 'చివర్లో ఒక చిన్న లెక్క ఉంది' or 'చివర్లో ఒక చిన్న విషయం ఉంది' fits better.",
+      "rewrite": "చివర్లో ఒక ఆశ్చర్యకరమైన చిన్న లెక్క ఉంది."
+    },
+    {
+      "id": "s3.5",
+      "scene": "Scene 3 — పాలు",
+      "original": "Cooperative డెయిరీలు రూపాయిలో 75 పైసలు దాకా రైతుకి ఇస్తాయి.",
+      "votes": 2,
+      "problems": "The phrase 'రూపాయిలో 75 పైసలు దాకా రైతుకి ఇస్తాయి' is a bit bookish and reads awkwardly when spoken.; 'రూపాయిలో 75 పైసలు దాకా రైతుకి ఇస్తాయి' is a bit stiff; 'రూపాయిలో 75 పైసల వరకు రైతుకి ఇస్తాయి' flows better.",
+      "rewrite": "Cooperative డెయిరీలు ఒక రూపాయిలో 75 పైసల దాకా రైతుకి ఇస్తాయి."
+    },
+    {
+      "id": "s3.7",
+      "scene": "Scene 3 — పాలు",
+      "original": "మిగతా ₹1.05 డెయిరీకి, packing, transport కోసం.",
+      "votes": 2,
+      "problems": "The phrase 'డెయిరీకి, packing, transport కోసం' is an incomplete list that sounds like a translated bullet point.; 'డెయిరీకి, packing, transport కోసం' uses English words abruptly without Telugu connectors, making it hard to say aloud smoothly.",
+      "rewrite": "మిగతా ₹1.05 డెయిరీకి, ప్యాకింగ్, ట్రాన్స్‌పోర్ట్ కోసం పోతాయి."
+    },
+    {
+      "id": "s4.2",
+      "scene": "Scene 4 — గ్యాస్ సిలిండర్",
+      "original": "Commercial సిలిండర్ ఈ నెల ₹3,094.",
+      "votes": 2,
+      "problems": "The number '₹3,094' is written with a comma which reads unnaturally when spoken aloud in Telugu.; 'Commercial సిలిండర్ ఈ నెల ₹3,094' is missing a verb and sounds like a headline; it needs a natural flow like 'ధర ఈ నెల ₹3,094'.",
+      "rewrite": "Commercial సిలిండర్ ఈ నెల ₹3094."
+    },
+    {
+      "id": "s4.3",
+      "scene": "Scene 4 — గ్యాస్ సిలిండర్",
+      "original": "ఒక సిలిండర్ 5 రోజులు వస్తది అనుకుంటే, కప్పుకి ₹1.55.",
+      "votes": 2,
+      "problems": "The number '₹1.55' is written without spaces making it hard to say aloud.; 'ఒక సిలిండర్ 5 రోజులు వస్తది అనుకుంటే' is slightly awkward; 'ఒక సిలిండర్ 5 రోజులు వస్తే' is more natural.",
+      "rewrite": "ఒక సిలిండర్ 5 రోజులు వస్తది అనుకుంటే, కప్పుకి ₹1.55."
+    },
+    {
+      "id": "s5.3",
+      "scene": "Scene 5 — హెల్పర్, అద్దె, కప్పు",
+      "original": "బండి పెట్టిన spotకి అద్దె నెలకి ₹9,000, కప్పుకి 75 పైసలు.",
+      "votes": 2,
+      "problems": "The phrase 'బండి పెట్టిన spotకి' is an English-Telugu hybrid that sounds awkward and translated.; 'బండి పెట్టిన spotకి అద్దె' uses an English word 'spot' abruptly; 'బండి పెట్టిన చోటుకి' is better.",
+      "rewrite": "బండి పెట్టిన స్థలానికి అద్దె నెలకి ₹9,000, కప్పుకి 75 పైసలు."
+    },
+    {
+      "id": "s6.1",
+      "scene": "Scene 6 — చక్కెర",
+      "original": "చక్కెర ఒక కప్పుకి దాదాపు 8 గ్రాములు, అంటే 36 పైసలు.",
+      "votes": 2,
+      "problems": "The number '8 గ్రాములు' is written without spaces making it hard to say aloud.; 'చక్కెర ఒక కప్పుకి దాదాపు 8 గ్రాములు, అంటే 36 పైసలు' is missing the subject 'చక్కెర' at the start, making it a fragment; it should be 'ఒక కప్పులో చక్కెర దాదాపు 8 గ్రాములు'.",
+      "rewrite": "చక్కెర ఒక కప్పుకి దాదాపు 8 గ్రాములు, అంటే 36 పైసలు."
+    },
+    {
+      "id": "s7.2",
+      "scene": "Scene 7 — టీ ఆకు",
+      "original": "ఒక కప్పులో టీ పొడి 47 పైసలదే.",
+      "votes": 2,
+      "problems": "The number '47 పైసలదే' is written in a clipped, unnatural way to say aloud.; 'ఒక కప్పులో టీ పొడి 47 పైసలదే' is grammatically incorrect and hard to say; 'ఒక కప్పులో టీ పొడికి 47 పైసలు అవుతుంది' is clearer.",
+      "rewrite": "ఒక కప్పులో టీ పొడి విలువ 47 పైసలు."
+    },
+    {
+      "id": "s7.5",
+      "scene": "Scene 7 — టీ ఆకు",
+      "original": "ఆ లెక్కన మన కప్పులో ఉన్న ఆకుకి, ఆ అక్కకి వచ్చేది కేవలం 12 పైసలు.",
+      "votes": 2,
+      "problems": "The phrase 'ఆ లెక్కన మన కప్పులో ఉన్న ఆకుకి, ఆ అక్కకి వచ్చేది కేవలం 12 పైసలు' is too long, clunky, and hard to say aloud.; 'ఆ లెక్కన మన కప్పులో ఉన్న ఆకుకి, ఆ అక్కకి వచ్చేది కేవలం 12 పైసలు' is too long and complex to say aloud smoothly.",
+      "rewrite": "ఆ లెక్కన, మన కప్పులో ఉన్న ఆకుకి ఆ అక్కకి వచ్చేది కేవలం 12 పైసలు."
+    },
+    {
+      "id": "s8.3",
+      "scene": "Scene 8 — 12 పైసలు",
+      "original": "పేపర్ కప్పుకి కూడా దీనికంటే ఐదు రెట్లు ఎక్కువ పోతది.",
+      "votes": 2,
+      "problems": "The phrase 'దీనికంటే ఐదు రెట్లు ఎక్కువ పోతది' is a bit bookish and translated, sounding unnatural.; 'పేపర్ కప్పుకి కూడా దీనికంటే ఐదు రెట్లు ఎక్కువ పోతది' is slightly awkward; 'పేపర్ కప్పుకే దీనికంటే ఐదు రెట్లు ఎక్కువ పోతుంది' is better.",
+      "rewrite": "పేపర్ కప్పుకే దీనికంటే ఐదు రెట్లు ఎక్కువ పోతుంది."
+    },
+    {
+      "id": "s9.1",
+      "scene": "Scene 9 — ₹15 ఎవరికి ఎంత",
+      "original": "మొత్తం ₹15 ఎక్కడికి పోయిందో ఒక్కసారి చూద్దాం.",
+      "votes": 2,
+      "problems": "The phrase 'మొత్తం ₹15 ఎక్కడికి పోయిందో ఒక్కసారి చూద్దాం' is slightly awkward and translated.; 'మొత్తం ₹15 ఎక్కడికి పోయిందో ఒక్కసారి చూద్దాం' is okay, but 'ఒక్కసారి చూద్దాం' can be smoother as 'ఒక్కసారి చూద్దాం రండి'.",
+      "rewrite": "మొత్తం ఆ ₹15 ఎక్కడికి పోయిందో ఒక్కసారి చూద్దాం."
+    },
+    {
+      "id": "s9.6",
+      "scene": "Scene 9 — ₹15 ఎవరికి ఎంత",
+      "original": "అద్దె, కప్పు కలిపి ఇంకో రూపాయి ముప్పై ఐదు పైసలు.",
+      "votes": 2,
+      "problems": "The number '₹1.35' is written as words ('రూపుయా ముప్పై ఐదు పైసలు') which is unnatural and hard to say aloud.; 'అద్దె, కప్పు కలిపి ఇంకో రూపాయి ముప్పై ఐదు పైసలు' is missing a verb; it should be 'అద్దె, కప్పు కలిపి ఇంకో రూపాయి ముప్పై ఐదు పైసలు పోతాయి'.",
+      "rewrite": "అద్దె, కప్పు కలిపి ఇంకో ₹1.35."
+    },
+    {
+      "id": "s9.7",
+      "scene": "Scene 9 — ₹15 ఎవరికి ఎంత",
+      "original": "చెరకు రైతుకి 28 పైసలు, మిల్లుకి, టీ కంపెనీకి కలిపి నలభై మూడు పైసలు.",
+      "votes": 2,
+      "problems": "The number '28' and '43' are written without spaces making them hard to say aloud naturally.; 'మిల్లుకి, టీ కంపెనీకి కలిపి నలభై మూడు పైసలు' is missing the subject/verb; it should specify that this is the amount going to them.",
+      "rewrite": "చెరకు రైతుకి 28 పైసలు, మిల్లుకి, టీ కంపెనీకి కలిపి 43 పైసలు."
+    },
+    {
+      "id": "s10.2",
+      "scene": "Scene 10 — అన్న రోజు",
+      "original": "కానీ 400 కప్పులకి రోజుకి ₹2,228.",
+      "votes": 2,
+      "problems": "The number '₹2,228' is written with a comma which reads unnaturally when spoken aloud in Telugu.; '400 కప్పులకి రోజుకి ₹2,228' is a fragment; it needs a verb like 'అవుతుంది'.",
+      "rewrite": "కానీ 400 కప్పులకి రోజుకి ₹2228."
+    },
+    {
+      "id": "s11.2",
+      "scene": "Scene 11 — అక్క రోజంతా vs అన్న 50 కప్పులు",
+      "original": "ఆ అక్క రోజంతా కష్టపడితే వచ్చే ₹280,",
+      "votes": 2,
+      "problems": "The phrase 'ఆ అక్క రోజంతా కష్టపడితే వచ్చే ₹280' is a long, clunky sentence that is hard to say aloud smoothly.; 'ఆ అక్క రోజంతా కష్టపడితే వచ్చే ₹280' is slightly awkward; 'ఆ అక్క రోజంతా కష్టపడితే వచ్చేది ₹280' is more natural.",
+      "rewrite": "ఆ అక్క రోజంతా కష్టపడితే వచ్చేది ₹280,"
+    },
+    {
+      "id": "s12.2",
+      "scene": "Scene 12 — పాల రేటు పెరిగితే",
+      "original": "పాల rate లీటర్‌కి ₹2 పెరిగితే, అన్న నెల లెక్కలో ₹1,440 పోతది.",
+      "votes": 2,
+      "problems": "The phrase 'అన్న నెల లెక్కలో ₹1,440 పోతది' is awkward and the number '₹1,440' has a comma.; 'అన్న నెల లెక్కలో ₹1,440 పోతది' is missing the subject 'డబ్బు'; 'అన్న నెల లెక్కలో ₹1,440 పోతాయి' is better.",
+      "rewrite": "పాల rate లీటర్‌కి ₹2 పెరిగితే, అన్న నెల లెక్కలో ₹1440 పోతుంది."
+    },
+    {
+      "id": "s13.2",
+      "scene": "Scene 13 — మళ్ళీ మా అన్న దగ్గర",
+      "original": "ఇందులో అన్నకి ₹5.57, పాల రైతుకి ₹3.15, ఆకు కోసిన అక్కకి 12 పైసలు.",
+      "votes": 2,
+      "problems": "The list of numbers and names 'అన్నకి ₹5.57, పాల రైతుకి ₹3.15, ఆకు కోసిన అక్కకి 12 పైసలు' is a bit clunky and hard to parse when spoken quickly.; 'ఇందులో అన్నకి ₹5.57, పాల రైతుకి ₹3.15, ఆకు కోసిన అక్కకి 12 పైసలు' is a long list without a verb; it sounds like a headline.",
+      "rewrite": "ఇందులో అన్నకి ₹5.57, పాల రైతుకి ₹3.15, ఆకు కోసిన అక్కకి 12 పైసలు."
+    },
+    {
+      "id": "s13.4",
+      "scene": "Scene 13 — మళ్ళీ మా అన్న దగ్గర",
+      "original": "పూర్తి లెక్కలు, sources description‌లో ఉన్నాయి.",
+      "votes": 2,
+      "problems": "The phrase 'పూర్తి లెక్కలు, sources description‌లో ఉన్నాయి' is an incomplete English-Telugu hybrid that sounds translated and bookish.; 'పూర్తి లెక్కలు, sources description‌లో ఉన్నాయి' uses English 'sources' and 'description'; while keeping English is okay, 'వివరాలు' is more natural in Telugu.",
+      "rewrite": "పూర్తి లెక్కలు, సోర్సెస్ వివరణ‌లో ఉన్నాయి."
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "reply": "[]",
+      "flagged": []
+    },
+    {
+      "run": 2,
+      "reply": "[\n  {\n    \"id\": \"s1.2\",\n    \"problem\": \"The word 'full' is used in an English-Telugu hybrid way which sounds unnatural and translated for a native Telugu viewer.\",\n    \"rewrite\": \"ఎప్పుడూ చూసినా చాలా బిజీగా ఉంటాడు.\"\n  },\n  {\n    \"id\": \"s1.3\",\n    \"problem\": \"The number '₹15' is written as words ('పదిహేను') which sounds unnatural and hard to say aloud in a fast-paced explainer.\",\n    \"rewrite\": \"నిన్న ₹15 ఇస్తూ అనిపించింది, ఈ 15 రూపాయల్లో అసలు అన్నకి ఎంత?\"\n  },\n  {\n    \"id\": \"s1.5\",\n    \"problem\": \"The phrase 'ఒక నంబర్ అనుకోండి' is a literal translation of 'assume a number' and sounds bookish and incomplete.\",\n    \"rewrite\": \"మీరు కూడా ఒక అంచనా వేసుకోండి.\"\n  },\n  {\n    \"id\": \"s2.2\",\n    \"problem\": \"The numbers '400' and '₹15' are written without spaces which makes it hard to read aloud naturally.\",\n    \"rewrite\": \"రోజుకి 400 కప్పులు, కప్పుకి ₹15.\"\n  },\n  {\n    \"id\": \"s2.4\",\n    \"problem\": \"The phrase 'చివర్లో ఒక చిన్న నంబర్ ఉంది' sounds vague, translated, and incomplete for an explainer.\",\n    \"rewrite\": \"చివర్లో ఒక ఆశ్చర్యకరమైన చిన్న లెక్క ఉంది.\"\n  },\n  {\n    \"id\": \"s3.2\",\n    \"problem\": \"The number '60 ml' is written in a clipped way that is hard to say aloud naturally in Telugu.\",\n    \"rewrite\": \"ఒక కప్పులో దాదాపు 60 ml పాలు పడతాయి.\"\n  },\n  {\n    \"id\": \"s3.5\",\n    \"problem\": \"The phrase 'రూపాయిలో 75 పైసలు దాకా రైతుకి ఇస్తాయి' is a bit bookish and reads awkwardly when spoken.\",\n    \"rewrite\": \"Cooperative డెయిరీలు ఒక రూపాయిలో 75 పైసల దాకా రైతుకి ఇస్తాయి.\"\n  },\n  {\n    \"id\": \"s3.7\",\n    \"problem\": \"The phrase 'డెయిరీకి, packing, transport కోసం' is an incomplete list that sounds like a translated bullet point.\",\n    \"rewrite\": \"మిగతా ₹1.05 డెయిరీకి, ప్యాకింగ్, ట్రాన్స్‌పోర్ట్ కోసం పోతాయి.\"\n  },\n  {\n    \"id\": \"s4.2\",\n    \"problem\": \"The number '₹3,094' is written with a comma which reads unnaturally when spoken aloud in Telugu.\",\n    \"rewrite\": \"Commercial సిలిండర్ ఈ నెల ₹3094.\"\n  },\n  {\n    \"id\": \"s4.3\",\n    \"problem\": \"The number '₹1.55' is written without spaces making it hard to say aloud.\",\n    \"rewrite\": \"ఒక సిలిండర్ 5 రోజులు వస్తది అనుకుంటే, కప్పుకి ₹1.55.\"\n  },\n  {\n    \"id\": \"s5.2\",\n    \"problem\": \"The numbers '₹600' and '₹1.50' are written without spaces making them hard to read aloud naturally.\",\n    \"rewrite\": \"రోజుకి ₹600 అంటే, కప్పుకి ₹1.50.\"\n  },\n  {\n    \"id\": \"s5.3\",\n    \"problem\": \"The phrase 'బండి పెట్టిన spotకి' is an English-Telugu hybrid that sounds awkward and translated.\",\n    \"rewrite\": \"బండి పెట్టిన స్థలానికి అద్దె నెలకి ₹9,000, కప్పుకి 75 పైసలు.\"\n  },\n  {\n    \"id\": \"s6.1\",\n    \"problem\": \"The number '8 గ్రాములు' is written without spaces making it hard to say aloud.\",\n    \"rewrite\": \"చక్కెర ఒక కప్పుకి దాదాపు 8 గ్రాములు, అంటే 36 పైసలు.\"\n  },\n  {\n    \"id\": \"s6.2\",\n    \"problem\": \"The number '₹365' is written without spaces making it hard to say aloud.\",\n    \"rewrite\": \"చెరకుకి ప్రభుత్వం పెట్టిన ధర క్వింటాల్‌కి ₹365.\"\n  },\n  {\n    \"id\": \"s7.2\",\n    \"problem\": \"The number '47 పైసలదే' is written in a clipped, unnatural way to say aloud.\",\n    \"rewrite\": \"ఒక కప్పులో టీ పొడి విలువ 47 పైసలు.\"\n  },\n  {\n    \"id\": \"s7.5\",\n    \"problem\": \"The phrase 'ఆ లెక్కన మన కప్పులో ఉన్న ఆకుకి, ఆ అక్కకి వచ్చేది కేవలం 12 పైసలు' is too long, clunky, and hard to say aloud.\",\n    \"rewrite\": \"ఆ లెక్కన, మన కప్పులో ఉన్న ఆకుకి ఆ అక్కకి వచ్చేది కేవలం 12 పైసలు.\"\n  },\n  {\n    \"id\": \"s8.3\",\n    \"problem\": \"The phrase 'దీనికంటే ఐదు రెట్లు ఎక్కువ పోతది' is a bit bookish and translated, sounding unnatural.\",\n    \"rewrite\": \"పేపర్ కప్పుకే దీనికంటే ఐదు రెట్లు ఎక్కువ పోతుంది.\"\n  },\n  {\n    \"id\": \"s9.1\",\n    \"problem\": \"The phrase 'మొత్తం ₹15 ఎక్కడికి పోయిందో ఒక్కసారి చూద్దాం' is slightly awkward and translated.\",\n    \"rewrite\": \"మొత్తం ఆ ₹15 ఎక్కడికి పోయిందో ఒక్కసారి చూద్దాం.\"\n  },\n  {\n    \"id\": \"s9.6\",\n    \"problem\": \"The number '₹1.35' is written as words ('రూపుయా ముప్పై ఐదు పైసలు') which is unnatural and hard to say aloud.\",\n    \"rewrite\": \"అద్దె, కప్పు కలిపి ఇంకో ₹1.35.\"\n  },\n  {\n    \"id\": \"s9.7\",\n    \"problem\": \"The number '28' and '43' are written without spaces making them hard to say aloud naturally.\",\n    \"rewrite\": \"చెరకు రైతుకి 28 పైసలు, మిల్లుకి, టీ కంపెనీకి కలిపి 43 పైసలు.\"\n  },\n  {\n    \"id\": \"s9.9\",\n    \"problem\": \"The number '₹5.57' is written without spaces making it hard to say aloud.\",\n    \"rewrite\": \"చివరికి అన్నకి మిగిలేది ₹5.57.\"\n  },\n  {\n    \"id\": \"s10.2\",\n    \"problem\": \"The number '₹2,228' is written with a comma which reads unnaturally when spoken aloud in Telugu.\",\n    \"rewrite\": \"కానీ 400 కప్పులకి రోజుకి ₹2228.\"\n  },\n  {\n    \"id\": \"s10.3\",\n    \"problem\": \"The number '₹67,000' is written with a comma which reads unnaturally when spoken aloud in Telugu.\",\n    \"rewrite\": \"నెలకి దాదాపు ₹67000.\"\n  },\n  {\n    \"id\": \"s11.2\",\n    \"problem\": \"The phrase 'ఆ అక్క రోజంతా కష్టపడితే వచ్చే ₹280' is a long, clunky sentence that is hard to say aloud smoothly.\",\n    \"rewrite\": \"ఆ అక్క రోజంతా కష్టపడితే వచ్చేది ₹280,\"\n  },\n  {\n    \"id\": \"s12.2\",\n    \"problem\": \"The phrase 'అన్న నెల లెక్కలో ₹1,440 పోతది' is awkward and the number '₹1,440' has a comma.\",\n    \"rewrite\": \"పాల rate లీటర్‌కి ₹2 పెరిగితే, అన్న నెల లెక్కలో ₹1440 పోతుంది.\"\n  },\n  {\n    \"id\": \"s13.2\",\n    \"problem\": \"The list of numbers and names 'అన్నకి ₹5.57, పాల రైతుకి ₹3.15, ఆకు కోసిన అక్కకి 12 పైసలు' is a bit clunky and hard to parse when spoken quickly.\",\n    \"rewrite\": \"ఇందులో అన్నకి ₹5.57, పాల రైతుకి ₹3.15, ఆకు కోసిన అక్కకి 12 పైసలు.\"\n  },\n  {\n    \"id\": \"s13.4\",\n    \"problem\": \"The phrase 'పూర్తి లెక్కలు, sources description‌లో ఉన్నాయి' is an incomplete English-Telugu hybrid that sounds translated and bookish.\",\n    \"rewrite\": \"పూర్తి లెక్కలు, సోర్సెస్ వివరణ‌లో ఉన్నాయి.\"\n  }\n]",
+      "flagged": [
+        {
+          "id": "s1.2",
+          "problem": "The word 'full' is used in an English-Telugu hybrid way which sounds unnatural and translated for a native Telugu viewer.",
+          "rewrite": "ఎప్పుడూ చూసినా చాలా బిజీగా ఉంటాడు."
+        },
+        {
+          "id": "s1.3",
+          "problem": "The number '₹15' is written as words ('పదిహేను') which sounds unnatural and hard to say aloud in a fast-paced explainer.",
+          "rewrite": "నిన్న ₹15 ఇస్తూ అనిపించింది, ఈ 15 రూపాయల్లో అసలు అన్నకి ఎంత?"
+        },
+        {
+          "id": "s1.5",
+          "problem": "The phrase 'ఒక నంబర్ అనుకోండి' is a literal translation of 'assume a number' and sounds bookish and incomplete.",
+          "rewrite": "మీరు కూడా ఒక అంచనా వేసుకోండి."
+        },
+        {
+          "id": "s2.2",
+          "problem": "The numbers '400' and '₹15' are written without spaces which makes it hard to read aloud naturally.",
+          "rewrite": "రోజుకి 400 కప్పులు, కప్పుకి ₹15."
+        },
+        {
+          "id": "s2.4",
+          "problem": "The phrase 'చివర్లో ఒక చిన్న నంబర్ ఉంది' sounds vague, translated, and incomplete for an explainer.",
+          "rewrite": "చివర్లో ఒక ఆశ్చర్యకరమైన చిన్న లెక్క ఉంది."
+        },
+        {
+          "id": "s3.2",
+          "problem": "The number '60 ml' is written in a clipped way that is hard to say aloud naturally in Telugu.",
+          "rewrite": "ఒక కప్పులో దాదాపు 60 ml పాలు పడతాయి."
+        },
+        {
+          "id": "s3.5",
+          "problem": "The phrase 'రూపాయిలో 75 పైసలు దాకా రైతుకి ఇస్తాయి' is a bit bookish and reads awkwardly when spoken.",
+          "rewrite": "Cooperative డెయిరీలు ఒక రూపాయిలో 75 పైసల దాకా రైతుకి ఇస్తాయి."
+        },
+        {
+          "id": "s3.7",
+          "problem": "The phrase 'డెయిరీకి, packing, transport కోసం' is an incomplete list that sounds like a translated bullet point.",
+          "rewrite": "మిగతా ₹1.05 డెయిరీకి, ప్యాకింగ్, ట్రాన్స్‌పోర్ట్ కోసం పోతాయి."
+        },
+        {
+          "id": "s4.2",
+          "problem": "The number '₹3,094' is written with a comma which reads unnaturally when spoken aloud in Telugu.",
+          "rewrite": "Commercial సిలిండర్ ఈ నెల ₹3094."
+        },
+        {
+          "id": "s4.3",
+          "problem": "The number '₹1.55' is written without spaces making it hard to say aloud.",
+          "rewrite": "ఒక సిలిండర్ 5 రోజులు వస్తది అనుకుంటే, కప్పుకి ₹1.55."
+        },
+        {
+          "id": "s5.2",
+          "problem": "The numbers '₹600' and '₹1.50' are written without spaces making them hard to read aloud naturally.",
+          "rewrite": "రోజుకి ₹600 అంటే, కప్పుకి ₹1.50."
+        },
+        {
+          "id": "s5.3",
+          "problem": "The phrase 'బండి పెట్టిన spotకి' is an English-Telugu hybrid that sounds awkward and translated.",
+          "rewrite": "బండి పెట్టిన స్థలానికి అద్దె నెలకి ₹9,000, కప్పుకి 75 పైసలు."
+        },
+        {
+          "id": "s6.1",
+          "problem": "The number '8 గ్రాములు' is written without spaces making it hard to say aloud.",
+          "rewrite": "చక్కెర ఒక కప్పుకి దాదాపు 8 గ్రాములు, అంటే 36 పైసలు."
+        },
+        {
+          "id": "s6.2",
+          "problem": "The number '₹365' is written without spaces making it hard to say aloud.",
+          "rewrite": "చెరకుకి ప్రభుత్వం పెట్టిన ధర క్వింటాల్‌కి ₹365."
+        },
+        {
+          "id": "s7.2",
+          "problem": "The number '47 పైసలదే' is written in a clipped, unnatural way to say aloud.",
+          "rewrite": "ఒక కప్పులో టీ పొడి విలువ 47 పైసలు."
+        },
+        {
+          "id": "s7.5",
+          "problem": "The phrase 'ఆ లెక్కన మన కప్పులో ఉన్న ఆకుకి, ఆ అక్కకి వచ్చేది కేవలం 12 పైసలు' is too long, clunky, and hard to say aloud.",
+          "rewrite": "ఆ లెక్కన, మన కప్పులో ఉన్న ఆకుకి ఆ అక్కకి వచ్చేది కేవలం 12 పైసలు."
+        },
+        {
+          "id": "s8.3",
+          "problem": "The phrase 'దీనికంటే ఐదు రెట్లు ఎక్కువ పోతది' is a bit bookish and translated, sounding unnatural.",
+          "rewrite": "పేపర్ కప్పుకే దీనికంటే ఐదు రెట్లు ఎక్కువ పోతుంది."
+        },
+        {
+          "id": "s9.1",
+          "problem": "The phrase 'మొత్తం ₹15 ఎక్కడికి పోయిందో ఒక్కసారి చూద్దాం' is slightly awkward and translated.",
+          "rewrite": "మొత్తం ఆ ₹15 ఎక్కడికి పోయిందో ఒక్కసారి చూద్దాం."
+        },
+        {
+          "id": "s9.6",
+          "problem": "The number '₹1.35' is written as words ('రూపుయా ముప్పై ఐదు పైసలు') which is unnatural and hard to say aloud.",
+          "rewrite": "అద్దె, కప్పు కలిపి ఇంకో ₹1.35."
+        },
+        {
+          "id": "s9.7",
+          "problem": "The number '28' and '43' are written without spaces making them hard to say aloud naturally.",
+          "rewrite": "చెరకు రైతుకి 28 పైసలు, మిల్లుకి, టీ కంపెనీకి కలిపి 43 పైసలు."
+        },
+        {
+          "id": "s9.9",
+          "problem": "The number '₹5.57' is written without spaces making it hard to say aloud.",
+          "rewrite": "చివరికి అన్నకి మిగిలేది ₹5.57."
+        },
+        {
+          "id": "s10.2",
+          "problem": "The number '₹2,228' is written with a comma which reads unnaturally when spoken aloud in Telugu.",
+          "rewrite": "కానీ 400 కప్పులకి రోజుకి ₹2228."
+        },
+        {
+          "id": "s10.3",
+          "problem": "The number '₹67,000' is written with a comma which reads unnaturally when spoken aloud in Telugu.",
+          "rewrite": "నెలకి దాదాపు ₹67000."
+        },
+        {
+          "id": "s11.2",
+          "problem": "The phrase 'ఆ అక్క రోజంతా కష్టపడితే వచ్చే ₹280' is a long, clunky sentence that is hard to say aloud smoothly.",
+          "rewrite": "ఆ అక్క రోజంతా కష్టపడితే వచ్చేది ₹280,"
+        },
+        {
+          "id": "s12.2",
+          "problem": "The phrase 'అన్న నెల లెక్కలో ₹1,440 పోతది' is awkward and the number '₹1,440' has a comma.",
+          "rewrite": "పాల rate లీటర్‌కి ₹2 పెరిగితే, అన్న నెల లెక్కలో ₹1440 పోతుంది."
+        },
+        {
+          "id": "s13.2",
+          "problem": "The list of numbers and names 'అన్నకి ₹5.57, పాల రైతుకి ₹3.15, ఆకు కోసిన అక్కకి 12 పైసలు' is a bit clunky and hard to parse when spoken quickly.",
+          "rewrite": "ఇందులో అన్నకి ₹5.57, పాల రైతుకి ₹3.15, ఆకు కోసిన అక్కకి 12 పైసలు."
+        },
+        {
+          "id": "s13.4",
+          "problem": "The phrase 'పూర్తి లెక్కలు, sources description‌లో ఉన్నాయి' is an incomplete English-Telugu hybrid that sounds translated and bookish.",
+          "rewrite": "పూర్తి లెక్కలు, సోర్సెస్ వివరణ‌లో ఉన్నాయి."
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "reply": "[\n  {\"id\": \"s1.1\", \"problem\": \"The phrase 'ఒక టీ అన్న దగ్గర' sounds a bit translated and unnatural; native speakers would say 'ఒక టీ అన్న దగ్గర' or better 'ఒక టీ స్టాల్ దగ్గర'.\", \"rewrite\": \"రోజూ మా ఆఫీస్ బయట ఒక టీ స్టాల్ దగ్గర చాయ్ తాగుతా.\"},\n  {\"id\": \"s1.3\", \"problem\": \"The number '₹15' is written as 'పదిహేను రూపాయల్లో', which is hard to say aloud naturally in a fast-paced explainer; numbers should be read as digits.\", \"rewrite\": \"నిన్న ₹15 ఇస్తూ అనిపించింది, ఈ ₹15 లో అసలు అన్నకి ఎంత?\"},\n  {\"id\": \"s2.1\", \"problem\": \"'ఒక average బండి అనుకుందాం' sounds like a direct English translation; 'సగటు బండి' or 'ఒక సగటు బండి' is more natural, but keeping 'average' is okay as it's commonly used. However, 'అనుకుందాం' is slightly formal. Better to use 'తీసుకుందాం'.\", \"rewrite\": \"ఆ అన్న లెక్కలు మనకి తెలీదు కదా, అందుకే ఒక సగటు బండి తీసుకుందాం.\"},\n  {\"id\": \"s2.3\", \"problem\": \"'ధరలు మాత్రం ఈ నెలవే' is clipped and incomplete; it reads like a sentence fragment.\", \"rewrite\": \"ధరలు మాత్రం ఈ నెలవే అన్నమాట.\"},\n  {\"id\": \"s2.4\", \"problem\": \"'చివర్లో ఒక చిన్న నంబర్ ఉంది' is vague and sounds bookish; 'చివర్లో ఒక చిన్న లెక్క ఉంది' or 'చివర్లో ఒక చిన్న విషయం ఉంది' fits better.\", \"rewrite\": \"చివర్లో ఒక చిన్న లెక్క ఉంది.\"},\n  {\"id\": \"s3.4\", \"problem\": \"'పెద్ద భాగం పాల రైతుకే పోతది' is slightly unnatural; 'పాల రైతుకే ఎక్కువ పోతుంది' is more conversational.\", \"rewrite\": \"ఇందులో ఎక్కువ భాగం పాల రైతుకే పోతుంది.\"},\n  {\"id\": \"s3.5\", \"problem\": \"'రూపాయిలో 75 పైసలు దాకా రైతుకి ఇస్తాయి' is a bit stiff; 'రూపాయిలో 75 పైసల వరకు రైతుకి ఇస్తాయి' flows better.\", \"rewrite\": \"Cooperative డెయిరీలు రూపాయిలో 75 పైసల వరకు రైతుకి ఇస్తాయి.\"},\n  {\"id\": \"s3.7\", \"problem\": \"'డెయిరీకి, packing, transport కోసం' uses English words abruptly without Telugu connectors, making it hard to say aloud smoothly.\", \"rewrite\": \"మిగతా ₹1.05 డెయిరీకి, packing కి, transport కి పోతాయి.\"},\n  {\"id\": \"s4.2\", \"problem\": \"'Commercial సిలిండర్ ఈ నెల ₹3,094' is missing a verb and sounds like a headline; it needs a natural flow like 'ధర ఈ నెల ₹3,094'.\", \"rewrite\": \"Commercial సిలిండర్ ధర ఈ నెల ₹3,094.\"},\n  {\"id\": \"s4.3\", \"problem\": \"'ఒక సిలిండర్ 5 రోజులు వస్తది అనుకుంటే' is slightly awkward; 'ఒక సిలిండర్ 5 రోజులు వస్తే' is more natural.\", \"rewrite\": \"ఒక సిలిండర్ 5 రోజులు వస్తే, కప్పుకి ₹1.55.\"},\n  {\"id\": \"s5.1\", \"problem\": \"'బండి దగ్గర ఒక హెల్పర్ ఉంటాడు' is okay, but 'బండి దగ్గర ఒక హెల్పర్ ఉంటాడు' can be smoother as 'బండి దగ్గర ఒక హెల్పర్ ఉంటాడు కదా'.\", \"rewrite\": \"బండి దగ్గర ఒక హెల్పర్ ఉంటాడు కదా.\"},\n  {\"id\": \"s5.3\", \"problem\": \"'బండి పెట్టిన spotకి అద్దె' uses an English word 'spot' abruptly; 'బండి పెట్టిన చోటుకి' is better.\", \"rewrite\": \"బండి పెట్టిన చోటుకి అద్దె నెలకి ₹9,000, కప్పుకి 75 పైసలు.\"},\n  {\"id\": \"s6.1\", \"problem\": \"'చక్కెర ఒక కప్పుకి దాదాపు 8 గ్రాములు, అంటే 36 పైసలు' is missing the subject 'చక్కెర' at the start, making it a fragment; it should be 'ఒక కప్పులో చక్కెర దాదాపు 8 గ్రాములు'.\", \"rewrite\": \"ఒక కప్పులో చక్కెర దాదాపు 8 గ్రాములు, అంటే 36 పైసలు.\"},\n  {\"id\": \"s7.2\", \"problem\": \"'ఒక కప్పులో టీ పొడి 47 పైసలదే' is grammatically incorrect and hard to say; 'ఒక కప్పులో టీ పొడికి 47 పైసలు అవుతుంది' is clearer.\", \"rewrite\": \"ఒక కప్పులో టీ పొడికి 47 పైసలు అవుతుంది.\"},\n  {\"id\": \"s7.5\", \"problem\": \"'ఆ లెక్కన మన కప్పులో ఉన్న ఆకుకి, ఆ అక్కకి వచ్చేది కేవలం 12 పైసలు' is too long and complex to say aloud smoothly.\", \"rewrite\": \"ఆ లెక్కన మన కప్పులో ఉన్న ఆకుకి ఆ అక్కకి వచ్చేది కేవలం 12 పైసలు.\"},\n  {\"id\": \"s8.1\", \"problem\": \"'చాయ్‌కి పేరు ఇచ్చిన ఆకు' is a very bookish and translated phrase; 'చాయ్‌కి రుచిచ్చే ఆకు' or 'చాయ్‌కి అసలైన ఆకు' is more natural.\", \"rewrite\": \"చాయ్‌కి అసలైన ఆకు.\"},\n  {\"id\": \"s8.3\", \"problem\": \"'పేపర్ కప్పుకి కూడా దీనికంటే ఐదు రెట్లు ఎక్కువ పోతది' is slightly awkward; 'పేపర్ కప్పుకే దీనికంటే ఐదు రెట్లు ఎక్కువ పోతుంది' is better.\", \"rewrite\": \"పేపర్ కప్పుకే దీనికంటే ఐదు రెట్లు ఎక్కువ పోతుంది.\"},\n  {\"id\": \"s9.1\", \"problem\": \"'మొత్తం ₹15 ఎక్కడికి పోయిందో ఒక్కసారి చూద్దాం' is okay, but 'ఒక్కసారి చూద్దాం' can be smoother as 'ఒక్కసారి చూద్దాం రండి'.\", \"rewrite\": \"మొత్తం ₹15 ఎక్కడికి పోయిందో ఒక్కసారి చూద్దాం రండి.\"},\n  {\"id\": \"s9.6\", \"problem\": \"'అద్దె, కప్పు కలిపి ఇంకో రూపాయి ముప్పై ఐదు పైసలు' is missing a verb; it should be 'అద్దె, కప్పు కలిపి ఇంకో రూపాయి ముప్పై ఐదు పైసలు పోతాయి'.\", \"rewrite\": \"అద్దె, కప్పు కలిపి ఇంకో రూపాయి ముప్పై ఐదు పైసలు పోతాయి.\"},\n  {\"id\": \"s9.7\", \"problem\": \"'మిల్లుకి, టీ కంపెనీకి కలిపి నలభై మూడు పైసలు' is missing the subject/verb; it should specify that this is the amount going to them.\", \"rewrite\": \"చెరకు రైతుకి 28 పైసలు, మిల్లుకి, టీ కంపెనీకి కలిపి నలభై మూడు పైసలు పోతాయి.\"},\n  {\"id\": \"s10.1\", \"problem\": \"'కప్పుకి ₹5.57 అంటే తక్కువ అనిపిస్తది' is missing the subject 'నాకు' or 'మనకు'; 'కప్పుకి ₹5.57 అంటే మనకు తక్కువ అనిపిస్తది' is clearer.\", \"rewrite\": \"కప్పుకి ₹5.57 అంటే మనకు తక్కువ అనిపిస్తది.\"},\n  {\"id\": \"s10.2\", \"problem\": \"'400 కప్పులకి రోజుకి ₹2,228' is a fragment; it needs a verb like 'అవుతుంది'.\", \"rewrite\": \"కానీ 400 కప్పులకి రోజుకి ₹2,228 అవుతుంది.\"},\n  {\"id\": \"s10.5\", \"problem\": \"'కానీ దీనికోసం అన్న పొద్దున్న 5 నుంచి రాత్రి 9 దాకా, రోజుకి 16 గంటలు నిలబడతాడు' is a bit long and complex; breaking it down helps.\", \"rewrite\": \"కానీ దీనికోసం అన్న పొద్దున్న 5 నుంచి రాత్రి 9 దాకా నిలబడతాడు. అంటే రోజుకి 16 గంటలు.\"},\n  {\"id\": \"s11.1\", \"problem\": \"'ఇంకో లెక్క చూడండి' is okay, but 'ఇంకో విషయం చూడండి' or 'ఇంకో లెక్క చూద్దాం' is more engaging.\", \"rewrite\": \"ఇంకో లెక్క చూద్దాం.\"},\n  {\"id\": \"s11.2\", \"problem\": \"'ఆ అక్క రోజంతా కష్టపడితే వచ్చే ₹280' is slightly awkward; 'ఆ అక్క రోజంతా కష్టపడితే వచ్చేది ₹280' is more natural.\", \"rewrite\": \"ఆ అక్క రోజంతా కష్టపడితే వచ్చేది ₹280,\"},\n  {\"id\": \"s11.3\", \"problem\": \"'మన అన్నకి కేవలం 50 కప్పులు అమ్మితే వచ్చేస్తది' is missing the subject 'ఆ డబ్బు'; 'మన అన్నకి కేవలం 50 కప్పులు అమ్మితే ఆ డబ్బు వచ్చేస్తది' is clearer.\", \"rewrite\": \"మన అన్నకి కేవలం 50 కప్పులు అమ్మితే ఆ డబ్బు వచ్చేస్తది.\"},\n  {\"id\": \"s11.4\", \"problem\": \"'అంటే పొద్దున్న ఒక్క గంట rush చాలు' uses English 'rush' abruptly; 'అంటే పొద్దున్న ఒక్క గంట రద్దీ చాలు' is better.\", \"rewrite\": \"అంటే పొద్దున్న ఒక్క గంట రద్దీ చాలు.\"},\n  {\"id\": \"s12.2\", \"problem\": \"'అన్న నెల లెక్కలో ₹1,440 పోతది' is missing the subject 'డబ్బు'; 'అన్న నెల లెక్కలో ₹1,440 పోతాయి' is better.\", \"rewrite\": \"పాల rate లీటర్‌కి ₹2 పెరిగితే, అన్న నెల లెక్కలో ₹1,440 పోతాయి.\"},\n  {\"id\": \"s12.3\", \"problem\": \"'అందుకే పాల rate పెరిగిన ప్రతిసారి చాయ్ rate కూడా పెరుగుతది' uses English 'rate' twice; mixing is okay but 'పాల రేటు' is better.\", \"rewrite\": \"అందుకే పాల రేటు పెరిగిన ప్రతిసారి చాయ్ రేటు కూడా పెరుగుతుంది.\"},\n  {\"id\": \"s13.2\", \"problem\": \"'ఇందులో అన్నకి ₹5.57, పాల రైతుకి ₹3.15, ఆకు కోసిన అక్కకి 12 పైసలు' is a long list without a verb; it sounds like a headline.\", \"rewrite\": \"ఇందులో అన్నకి ₹5.57, పాల రైతుకి ₹3.15, ఆకు కోసిన అక్కకి 12 పైసలు ఉంటాయి.\"},\n  {\"id\": \"s13.4\", \"problem\": \"'పూర్తి లెక్కలు, sources description‌లో ఉన్నాయి' uses English 'sources' and 'description'; while keeping English is okay, 'వివరాలు' is more natural in Telugu.\", \"rewrite\": \"పూర్తి లెక్కలు, వివరాలు description‌లో ఉన్నాయి.\"},\n  {\"id\": \"s13.5\", \"problem\": \"'మీ ఏరియాలో కప్పు చాయ్ ఎంత?' is okay, but 'మీ ఏరియాలో ఒక కప్పు చాయ్ ఎంత?' is more complete.\", \"rewrite\": \"మీ ఏరియాలో ఒక కప్పు చాయ్ ఎంత?\"},\n  {\"id\": \"s13.6\", \"problem\": \"'మీ టీ అన్న ఎన్ని గంటలు పని చేస్తాడు?' is okay, but 'మీ టీ అన్న ఎన్ని గంటలు పని చేస్తాడు?' can be smoother as 'మీ టీ అన్న ఎన్ని గంటలు పని చేస్తాడు?'\", \"rewrite\": \"మీ టీ అన్న ఎన్ని గంటలు పని చేస్తాడు?\"}\n]",
+      "flagged": [
+        {
+          "id": "s1.1",
+          "problem": "The phrase 'ఒక టీ అన్న దగ్గర' sounds a bit translated and unnatural; native speakers would say 'ఒక టీ అన్న దగ్గర' or better 'ఒక టీ స్టాల్ దగ్గర'.",
+          "rewrite": "రోజూ మా ఆఫీస్ బయట ఒక టీ స్టాల్ దగ్గర చాయ్ తాగుతా."
+        },
+        {
+          "id": "s1.3",
+          "problem": "The number '₹15' is written as 'పదిహేను రూపాయల్లో', which is hard to say aloud naturally in a fast-paced explainer; numbers should be read as digits.",
+          "rewrite": "నిన్న ₹15 ఇస్తూ అనిపించింది, ఈ ₹15 లో అసలు అన్నకి ఎంత?"
+        },
+        {
+          "id": "s2.1",
+          "problem": "'ఒక average బండి అనుకుందాం' sounds like a direct English translation; 'సగటు బండి' or 'ఒక సగటు బండి' is more natural, but keeping 'average' is okay as it's commonly used. However, 'అనుకుందాం' is slightly formal. Better to use 'తీసుకుందాం'.",
+          "rewrite": "ఆ అన్న లెక్కలు మనకి తెలీదు కదా, అందుకే ఒక సగటు బండి తీసుకుందాం."
+        },
+        {
+          "id": "s2.3",
+          "problem": "'ధరలు మాత్రం ఈ నెలవే' is clipped and incomplete; it reads like a sentence fragment.",
+          "rewrite": "ధరలు మాత్రం ఈ నెలవే అన్నమాట."
+        },
+        {
+          "id": "s2.4",
+          "problem": "'చివర్లో ఒక చిన్న నంబర్ ఉంది' is vague and sounds bookish; 'చివర్లో ఒక చిన్న లెక్క ఉంది' or 'చివర్లో ఒక చిన్న విషయం ఉంది' fits better.",
+          "rewrite": "చివర్లో ఒక చిన్న లెక్క ఉంది."
+        },
+        {
+          "id": "s3.4",
+          "problem": "'పెద్ద భాగం పాల రైతుకే పోతది' is slightly unnatural; 'పాల రైతుకే ఎక్కువ పోతుంది' is more conversational.",
+          "rewrite": "ఇందులో ఎక్కువ భాగం పాల రైతుకే పోతుంది."
+        },
+        {
+          "id": "s3.5",
+          "problem": "'రూపాయిలో 75 పైసలు దాకా రైతుకి ఇస్తాయి' is a bit stiff; 'రూపాయిలో 75 పైసల వరకు రైతుకి ఇస్తాయి' flows better.",
+          "rewrite": "Cooperative డెయిరీలు రూపాయిలో 75 పైసల వరకు రైతుకి ఇస్తాయి."
+        },
+        {
+          "id": "s3.7",
+          "problem": "'డెయిరీకి, packing, transport కోసం' uses English words abruptly without Telugu connectors, making it hard to say aloud smoothly.",
+          "rewrite": "మిగతా ₹1.05 డెయిరీకి, packing కి, transport కి పోతాయి."
+        },
+        {
+          "id": "s4.2",
+          "problem": "'Commercial సిలిండర్ ఈ నెల ₹3,094' is missing a verb and sounds like a headline; it needs a natural flow like 'ధర ఈ నెల ₹3,094'.",
+          "rewrite": "Commercial సిలిండర్ ధర ఈ నెల ₹3,094."
+        },
+        {
+          "id": "s4.3",
+          "problem": "'ఒక సిలిండర్ 5 రోజులు వస్తది అనుకుంటే' is slightly awkward; 'ఒక సిలిండర్ 5 రోజులు వస్తే' is more natural.",
+          "rewrite": "ఒక సిలిండర్ 5 రోజులు వస్తే, కప్పుకి ₹1.55."
+        },
+        {
+          "id": "s5.1",
+          "problem": "'బండి దగ్గర ఒక హెల్పర్ ఉంటాడు' is okay, but 'బండి దగ్గర ఒక హెల్పర్ ఉంటాడు' can be smoother as 'బండి దగ్గర ఒక హెల్పర్ ఉంటాడు కదా'.",
+          "rewrite": "బండి దగ్గర ఒక హెల్పర్ ఉంటాడు కదా."
+        },
+        {
+          "id": "s5.3",
+          "problem": "'బండి పెట్టిన spotకి అద్దె' uses an English word 'spot' abruptly; 'బండి పెట్టిన చోటుకి' is better.",
+          "rewrite": "బండి పెట్టిన చోటుకి అద్దె నెలకి ₹9,000, కప్పుకి 75 పైసలు."
+        },
+        {
+          "id": "s6.1",
+          "problem": "'చక్కెర ఒక కప్పుకి దాదాపు 8 గ్రాములు, అంటే 36 పైసలు' is missing the subject 'చక్కెర' at the start, making it a fragment; it should be 'ఒక కప్పులో చక్కెర దాదాపు 8 గ్రాములు'.",
+          "rewrite": "ఒక కప్పులో చక్కెర దాదాపు 8 గ్రాములు, అంటే 36 పైసలు."
+        },
+        {
+          "id": "s7.2",
+          "problem": "'ఒక కప్పులో టీ పొడి 47 పైసలదే' is grammatically incorrect and hard to say; 'ఒక కప్పులో టీ పొడికి 47 పైసలు అవుతుంది' is clearer.",
+          "rewrite": "ఒక కప్పులో టీ పొడికి 47 పైసలు అవుతుంది."
+        },
+        {
+          "id": "s7.5",
+          "problem": "'ఆ లెక్కన మన కప్పులో ఉన్న ఆకుకి, ఆ అక్కకి వచ్చేది కేవలం 12 పైసలు' is too long and complex to say aloud smoothly.",
+          "rewrite": "ఆ లెక్కన మన కప్పులో ఉన్న ఆకుకి ఆ అక్కకి వచ్చేది కేవలం 12 పైసలు."
+        },
+        {
+          "id": "s8.1",
+          "problem": "'చాయ్‌కి పేరు ఇచ్చిన ఆకు' is a very bookish and translated phrase; 'చాయ్‌కి రుచిచ్చే ఆకు' or 'చాయ్‌కి అసలైన ఆకు' is more natural.",
+          "rewrite": "చాయ్‌కి అసలైన ఆకు."
+        },
+        {
+          "id": "s8.3",
+          "problem": "'పేపర్ కప్పుకి కూడా దీనికంటే ఐదు రెట్లు ఎక్కువ పోతది' is slightly awkward; 'పేపర్ కప్పుకే దీనికంటే ఐదు రెట్లు ఎక్కువ పోతుంది' is better.",
+          "rewrite": "పేపర్ కప్పుకే దీనికంటే ఐదు రెట్లు ఎక్కువ పోతుంది."
+        },
+        {
+          "id": "s9.1",
+          "problem": "'మొత్తం ₹15 ఎక్కడికి పోయిందో ఒక్కసారి చూద్దాం' is okay, but 'ఒక్కసారి చూద్దాం' can be smoother as 'ఒక్కసారి చూద్దాం రండి'.",
+          "rewrite": "మొత్తం ₹15 ఎక్కడికి పోయిందో ఒక్కసారి చూద్దాం రండి."
+        },
+        {
+          "id": "s9.6",
+          "problem": "'అద్దె, కప్పు కలిపి ఇంకో రూపాయి ముప్పై ఐదు పైసలు' is missing a verb; it should be 'అద్దె, కప్పు కలిపి ఇంకో రూపాయి ముప్పై ఐదు పైసలు పోతాయి'.",
+          "rewrite": "అద్దె, కప్పు కలిపి ఇంకో రూపాయి ముప్పై ఐదు పైసలు పోతాయి."
+        },
+        {
+          "id": "s9.7",
+          "problem": "'మిల్లుకి, టీ కంపెనీకి కలిపి నలభై మూడు పైసలు' is missing the subject/verb; it should specify that this is the amount going to them.",
+          "rewrite": "చెరకు రైతుకి 28 పైసలు, మిల్లుకి, టీ కంపెనీకి కలిపి నలభై మూడు పైసలు పోతాయి."
+        },
+        {
+          "id": "s10.1",
+          "problem": "'కప్పుకి ₹5.57 అంటే తక్కువ అనిపిస్తది' is missing the subject 'నాకు' or 'మనకు'; 'కప్పుకి ₹5.57 అంటే మనకు తక్కువ అనిపిస్తది' is clearer.",
+          "rewrite": "కప్పుకి ₹5.57 అంటే మనకు తక్కువ అనిపిస్తది."
+        },
+        {
+          "id": "s10.2",
+          "problem": "'400 కప్పులకి రోజుకి ₹2,228' is a fragment; it needs a verb like 'అవుతుంది'.",
+          "rewrite": "కానీ 400 కప్పులకి రోజుకి ₹2,228 అవుతుంది."
+        },
+        {
+          "id": "s10.5",
+          "problem": "'కానీ దీనికోసం అన్న పొద్దున్న 5 నుంచి రాత్రి 9 దాకా, రోజుకి 16 గంటలు నిలబడతాడు' is a bit long and complex; breaking it down helps.",
+          "rewrite": "కానీ దీనికోసం అన్న పొద్దున్న 5 నుంచి రాత్రి 9 దాకా నిలబడతాడు. అంటే రోజుకి 16 గంటలు."
+        },
+        {
+          "id": "s11.1",
+          "problem": "'ఇంకో లెక్క చూడండి' is okay, but 'ఇంకో విషయం చూడండి' or 'ఇంకో లెక్క చూద్దాం' is more engaging.",
+          "rewrite": "ఇంకో లెక్క చూద్దాం."
+        },
+        {
+          "id": "s11.2",
+          "problem": "'ఆ అక్క రోజంతా కష్టపడితే వచ్చే ₹280' is slightly awkward; 'ఆ అక్క రోజంతా కష్టపడితే వచ్చేది ₹280' is more natural.",
+          "rewrite": "ఆ అక్క రోజంతా కష్టపడితే వచ్చేది ₹280,"
+        },
+        {
+          "id": "s11.3",
+          "problem": "'మన అన్నకి కేవలం 50 కప్పులు అమ్మితే వచ్చేస్తది' is missing the subject 'ఆ డబ్బు'; 'మన అన్నకి కేవలం 50 కప్పులు అమ్మితే ఆ డబ్బు వచ్చేస్తది' is clearer.",
+          "rewrite": "మన అన్నకి కేవలం 50 కప్పులు అమ్మితే ఆ డబ్బు వచ్చేస్తది."
+        },
+        {
+          "id": "s11.4",
+          "problem": "'అంటే పొద్దున్న ఒక్క గంట rush చాలు' uses English 'rush' abruptly; 'అంటే పొద్దున్న ఒక్క గంట రద్దీ చాలు' is better.",
+          "rewrite": "అంటే పొద్దున్న ఒక్క గంట రద్దీ చాలు."
+        },
+        {
+          "id": "s12.2",
+          "problem": "'అన్న నెల లెక్కలో ₹1,440 పోతది' is missing the subject 'డబ్బు'; 'అన్న నెల లెక్కలో ₹1,440 పోతాయి' is better.",
+          "rewrite": "పాల rate లీటర్‌కి ₹2 పెరిగితే, అన్న నెల లెక్కలో ₹1,440 పోతాయి."
+        },
+        {
+          "id": "s12.3",
+          "problem": "'అందుకే పాల rate పెరిగిన ప్రతిసారి చాయ్ rate కూడా పెరుగుతది' uses English 'rate' twice; mixing is okay but 'పాల రేటు' is better.",
+          "rewrite": "అందుకే పాల రేటు పెరిగిన ప్రతిసారి చాయ్ రేటు కూడా పెరుగుతుంది."
+        },
+        {
+          "id": "s13.2",
+          "problem": "'ఇందులో అన్నకి ₹5.57, పాల రైతుకి ₹3.15, ఆకు కోసిన అక్కకి 12 పైసలు' is a long list without a verb; it sounds like a headline.",
+          "rewrite": "ఇందులో అన్నకి ₹5.57, పాల రైతుకి ₹3.15, ఆకు కోసిన అక్కకి 12 పైసలు ఉంటాయి."
+        },
+        {
+          "id": "s13.4",
+          "problem": "'పూర్తి లెక్కలు, sources description‌లో ఉన్నాయి' uses English 'sources' and 'description'; while keeping English is okay, 'వివరాలు' is more natural in Telugu.",
+          "rewrite": "పూర్తి లెక్కలు, వివరాలు description‌లో ఉన్నాయి."
+        },
+        {
+          "id": "s13.5",
+          "problem": "'మీ ఏరియాలో కప్పు చాయ్ ఎంత?' is okay, but 'మీ ఏరియాలో ఒక కప్పు చాయ్ ఎంత?' is more complete.",
+          "rewrite": "మీ ఏరియాలో ఒక కప్పు చాయ్ ఎంత?"
+        },
+        {
+          "id": "s13.6",
+          "problem": "'మీ టీ అన్న ఎన్ని గంటలు పని చేస్తాడు?' is okay, but 'మీ టీ అన్న ఎన్ని గంటలు పని చేస్తాడు?' can be smoother as 'మీ టీ అన్న ఎన్ని గంటలు పని చేస్తాడు?'",
+          "rewrite": "మీ టీ అన్న ఎన్ని గంటలు పని చేస్తాడు?"
+        }
+      ]
+    }
+  ]
+}

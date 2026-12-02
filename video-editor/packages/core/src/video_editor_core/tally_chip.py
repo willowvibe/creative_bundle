@@ -14,7 +14,7 @@ the typographic count-up, so a seeked frame always shows a legal value.
 from __future__ import annotations
 
 import html
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
 from video_editor_core.fonts import font_stack
@@ -33,7 +33,7 @@ MINUS = "−"
 @dataclass(frozen=True)
 class Tally:
     label: str
-    value: int
+    value: int | float
     prefix: str = "₹"
 
 
@@ -52,10 +52,24 @@ def indian_format(value: int) -> str:
     return f"{MINUS}{digits}" if value < 0 else digits
 
 
-def money(value: int, prefix: str = "₹") -> str:
-    """``-34000`` -> ``−₹34,000``: the sign leads, then the currency."""
-    digits = indian_format(abs(value))
-    return f"{MINUS}{prefix}{digits}" if value < 0 else f"{prefix}{digits}"
+def money(value: float, prefix: str = "₹", places: int = 0) -> str:
+    """``-34000`` -> ``−₹34,000``: the sign leads, then the currency.
+
+    ``places`` shows paise (``places=2``: ``₹10.80``); the default is whole rupees.
+    """
+    cents = round(abs(value) * 10**places)
+    digits = indian_format(cents // 10**places)
+    if places:
+        digits = f"{digits}.{cents % 10**places:0{places}d}"
+    return f"{MINUS}{prefix}{digits}" if value < 0 and cents else f"{prefix}{digits}"
+
+
+def tally_places(values: "Iterable[object]") -> int:
+    """2 when any tally value has paise, else 0 (whole-rupee scripts are unchanged)."""
+    for value in values:
+        if isinstance(value, float) and not value.is_integer():
+            return 2
+    return 0
 
 
 def parse_tally(raw: object) -> Tally | None:
@@ -64,12 +78,12 @@ def parse_tally(raw: object) -> Tally | None:
         return None
     if isinstance(raw, bool):
         raise ValueError(f"tally must be a whole amount, got {raw!r}")
-    if isinstance(raw, int):
+    if isinstance(raw, int | float) and raw == raw:
         return Tally(label="", value=raw)
     if isinstance(raw, Mapping):
         value = raw.get("value")
-        if isinstance(value, bool) or not isinstance(value, int):
-            raise ValueError(f"tally needs a whole-number `value`, got {value!r}")
+        if isinstance(value, bool) or not isinstance(value, int | float) or value != value:
+            raise ValueError(f"tally needs a numeric `value`, got {value!r}")
         return Tally(
             label=str(raw.get("label") or "").strip(),
             value=value,
@@ -78,7 +92,7 @@ def parse_tally(raw: object) -> Tally | None:
     raise ValueError(f"tally must be a whole amount or {{label, value}}, got {raw!r}")
 
 
-def _values(start: int, end: int) -> list[int]:
+def _values(start: float, end: float, places: int = 0) -> list[float]:
     """Ease-out steps from ``start`` to ``end``; one value when they are equal."""
     if start == end:
         return [end]
@@ -86,7 +100,7 @@ def _values(start: int, end: int) -> list[int]:
     values = []
     for position in range(COUNT_STEPS):
         eased = 1.0 - (1.0 - position / last) ** 3
-        values.append(round(start + (end - start) * eased))
+        values.append(round(start + (end - start) * eased, places) if places else round(start + (end - start) * eased))
     values[0], values[-1] = start, end
     # Drop repeats so no step shows the same digits twice.
     return [v for i, v in enumerate(values) if i == 0 or v != values[i - 1]]
@@ -119,15 +133,16 @@ def _keyframes(index: int, steps: int) -> str:
 
 def render_tally(
     tally: Tally,
-    previous: int | None,
+    previous: float | None,
     *,
     index: int,
     width: int,
     delay: float = COUNT_DELAY_SECONDS,
+    places: int = 0,
 ) -> tuple[str, str]:
     """Markup and CSS for one scene's chip, counting on from ``previous``."""
     unit = max(0.5, width / 1920.0)
-    values = _values(tally.value if previous is None else previous, tally.value)
+    values = _values(tally.value if previous is None else previous, tally.value, places)
     animated = len(values) > 1
     steps = []
     for position, value in enumerate(values):
@@ -138,14 +153,18 @@ def render_tally(
             else ""
         )
         tone = "tally-neg" if value < 0 else "tally-pos"
-        text = html.escape(money(value, tally.prefix))
+        text = html.escape(money(value, tally.prefix, places))
         steps.append(f'<span class="tally-step {tone}"{style}>{text}</span>')
     sign = "tally-neg" if tally.value < 0 else "tally-pos"
     label = f'<span class="tally-label">{html.escape(tally.label)}</span>' if tally.label else ""
     change = ""
     if previous is not None and previous != tally.value:
         delta = tally.value - previous
-        sign_text = money(delta, tally.prefix) if delta < 0 else f"+{money(delta, tally.prefix)}"
+        sign_text = (
+            money(delta, tally.prefix, places)
+            if delta < 0
+            else f"+{money(delta, tally.prefix, places)}"
+        )
         tone = "tally-neg" if delta < 0 else "tally-pos"
         # Wait for the count to finish so the pill never sits beside an
         # intermediate value (which reads as wrong arithmetic on a pause frame).

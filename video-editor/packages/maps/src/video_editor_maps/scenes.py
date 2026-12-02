@@ -135,13 +135,18 @@ MAP_FRAME = (150.0, 158.0, 950.0, 604.0)
 PORTRAIT_MAP_FRAME = (72.0, 516.0, 936.0, 650.0)
 
 #: Title block metrics: the margins between its parts and the line box for the
-#: eyebrow and subtitle (the headline sets ``line-height:1`` in CSS). The
-#: stylesheet and the map-frame fit check both read these, so a long title is
-#: clamped rather than allowed to run into the map.
+#: eyebrow and subtitle. The headline needs a looser line box than the Latin
+#: defaults so Telugu vowel signs and conjuncts stay inside it. The stylesheet
+#: and the map-frame fit check both read these, so a long title is clamped
+#: rather than allowed to run into the map.
 TITLE_EYEBROW_MARGIN = 18.0
 TITLE_HEADLINE_MARGIN = 10.0
 TITLE_SUBTITLE_MARGIN = 16.0
 TITLE_LINE_HEIGHT = 1.2
+MAP_HEADLINE_LINE_HEIGHT = 1.0
+#: Top padding inside the headline box for Telugu vowel signs above the line; taken
+#: out of the headline's top margin so the title block's geometry is unchanged.
+MAP_HEADLINE_TOP_PAD = 4.0
 TITLE_MAX_LINES = 2
 
 #: How far past the subject's own bounds the window reaches, as a fraction.
@@ -366,7 +371,7 @@ def _title_max_bottom(geom: _Geom) -> float:
     """The lowest the clamped title block can reach, in design units.
 
     The eyebrow is one line; the headline and subtitle are clamped to two.
-    The headline's CSS line-height is 1, the others use
+    The headline uses :data:`MAP_HEADLINE_LINE_HEIGHT`, the others use
     :data:`TITLE_LINE_HEIGHT`.
     """
     return (
@@ -375,7 +380,7 @@ def _title_max_bottom(geom: _Geom) -> float:
         + TITLE_EYEBROW_MARGIN
         + geom.eyebrow * TITLE_LINE_HEIGHT
         + TITLE_HEADLINE_MARGIN
-        + geom.headline * 1 * TITLE_MAX_LINES
+        + geom.headline * MAP_HEADLINE_LINE_HEIGHT * TITLE_MAX_LINES
         + TITLE_SUBTITLE_MARGIN
         + geom.subtitle * TITLE_LINE_HEIGHT * TITLE_MAX_LINES
     )
@@ -592,6 +597,9 @@ class _PreparedRegion:
     image: str = ""
     #: Plate-space box of the region (photo placement).
     box: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
+    #: How long the outline draws for, and when the fill fade begins.
+    draw_seconds: float = 0.0
+    fill_delay: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -4038,7 +4046,13 @@ def _draw_regions(
     delays = _reveal_delays(times, "region", len(regions), entry * 1.0, stagger, latest_delay)
     prepared: list[_PreparedRegion] = []
     labels: list[_ProjectedMarker] = []
-    for region, delay in zip(regions, delays, strict=True):
+    for position, (region, delay) in enumerate(zip(regions, delays, strict=True)):
+        cued = times.get(f"region_{position}")
+        has_cue = cued is not None and math.isfinite(cued)
+        # A spoken cue earns an immediate fill: draw a quick outline under the
+        # fill rather than making the audience wait for a long border sweep.
+        region_draw = min(0.45, max(0.2, seconds * 0.08)) if has_cue else draw_seconds
+        fill_delay = delay if has_cue else delay + region_draw
         shapes = _region_shapes(region.region, view)
         label_points: list[tuple[float, float] | None] = []
         view_shapes: list[tuple[tuple[tuple[float, float], ...], ...]] = []
@@ -4089,6 +4103,8 @@ def _draw_regions(
                 color=region.color,
                 image=region.image,
                 box=box,
+                draw_seconds=region_draw,
+                fill_delay=fill_delay,
             )
         )
     return prepared, labels
@@ -5307,16 +5323,18 @@ def _map_css(
         river_css = "\n".join(blocks) + "\n"
     region_css = ""
     if regions:
-        draw = min(1.6, max(0.7, seconds * 0.18))
-        region_ease = (
-            "ease-in-out" if stutter is None else _steps_timing(draw, stutter=stutter, fps=fps)
-        )
         fill_seconds = 0.4
         fill_ease = (
             "ease-out" if stutter is None else _steps_timing(fill_seconds, stutter=stutter, fps=fps)
         )
         region_blocks: list[str] = []
         for region_position, region in enumerate(regions):
+            draw = region.draw_seconds
+            region_ease = (
+                "ease-in-out"
+                if stutter is None
+                else _steps_timing(draw, stutter=stutter, fps=fps)
+            )
             fill_var = f"--map-region-fill-{index}-{region_position}"
             region_blocks.append(
                 f"""      @property {fill_var} {{
@@ -5328,7 +5346,7 @@ def _map_css(
             )
             ghost_animations.append(
                 f"map_region_fill_{index}_{region_position} {fill_seconds:.3f}s "
-                f"{fill_ease} {region.delay + draw:.3f}s both"
+                f"{fill_ease} {region.fill_delay:.3f}s both"
             )
             for polygon_position, shape in enumerate(region.shapes):
                 draw_var = f"--map-region-draw-{index}-{region_position}-{polygon_position}"
@@ -5511,9 +5529,10 @@ def _map_css(
         font-size:{px(geom.eyebrow)}; line-height:{TITLE_LINE_HEIGHT}; font-weight:600;
         letter-spacing:.34em; text-transform:uppercase; color:{colors["eyebrow"]}; opacity:0;
         animation: map_rise_{index} {entry:.3f}s ease-out {entry * 0.25:.3f}s both; }}
-      .map-{index} .map-headline {{ margin-top:{px(TITLE_HEADLINE_MARGIN)}; font-family:{display};
-        font-size:{px(geom.headline)}; font-weight:600; line-height:1; letter-spacing:-0.005em;
-        padding-bottom:0.22em;
+      .map-{index} .map-headline {{ margin-top:{px(TITLE_HEADLINE_MARGIN - MAP_HEADLINE_TOP_PAD)}; font-family:{display};
+        font-size:{px(geom.headline)}; font-weight:600;
+        line-height:{MAP_HEADLINE_LINE_HEIGHT}; letter-spacing:-0.005em;
+        padding-top:{px(MAP_HEADLINE_TOP_PAD)}; padding-bottom:0.22em;
         color:{colors["ink"]}; opacity:0;
         display:-webkit-box; -webkit-box-orient:vertical;
         -webkit-line-clamp:{TITLE_MAX_LINES}; overflow:hidden;

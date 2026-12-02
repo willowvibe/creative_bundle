@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 import pytest
 from video_editor_core.adapters.from_scene_plan import from_scene_plan
 from video_editor_core.hook_card import Hook, HookBeat, parse_hook, render_hook
@@ -100,6 +102,35 @@ def test_markup_escapes_text_and_only_the_panel_animates():
     assert "@keyframes hook_2" in css
     assert "100% { opacity: 0;" in css  # gone by `seconds`
     assert "hook-headline" in css and "#FDB813" in css
+
+
+def _font_size(css: str, selector: str) -> float:
+    match = re.search(rf"{re.escape(selector)} \{{ font-size: ([\d.]+)px;", css)
+    assert match is not None, f"no font-size for {selector} in {css!r}"
+    return float(match.group(1))
+
+
+def test_portrait_hook_scales_from_the_long_side():
+    _, css = render_hook(Hook("Big hook", "sub"), index=0, width=1080, height=1920)
+    assert _font_size(css, ".hook-0 .hook-headline") >= 70
+    assert _font_size(css, ".hook-0 .hook-sub") == 40
+
+
+def test_landscape_hook_output_is_unchanged():
+    hook = Hook("Big hook", "sub", 4.0)
+    markup_without_height, css_without_height = render_hook(hook, index=0, width=1920)
+    markup_with_height, css_with_height = render_hook(
+        hook, index=0, width=1920, height=1080
+    )
+    assert markup_with_height == markup_without_height
+    assert css_with_height == css_without_height
+    assert _font_size(css_with_height, ".hook-0 .hook-headline") == 72
+
+
+def test_adapter_passes_the_portrait_frame_height_to_the_hook():
+    composition = from_scene_plan(_plan({"headline": "Rent", "seconds": 2.5}))
+    hook = next(layer for layer in composition.scenes[0].layers if layer.preset == "hook")
+    assert _font_size(hook.style["extra_css"], ".hook-0 .hook-headline") >= 70
 
 
 def _plan(hook=None, duration=6.0):

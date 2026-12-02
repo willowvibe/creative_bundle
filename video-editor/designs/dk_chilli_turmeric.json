@@ -1,0 +1,48 @@
+{
+  "name": "dk_chilli_turmeric",
+  "palette": {
+    "bg": "#1E1410",
+    "ink": "#FFF4E2",
+    "accent": "#F2B84B",
+    "muted": "#BFA58A"
+  },
+  "type": {
+    "display": "Montserrat",
+    "body": "Inter",
+    "display_weight": 700
+  },
+  "theme": "dark",
+  "motion": {
+    "tempo": 1.0,
+    "entry": "rise",
+    "drift": 1.03
+  },
+  "layers": {
+    "map": {
+      "paper": "#1E1410",
+      "paper_light": "#2A1C16",
+      "paper_edge": "#120B08",
+      "rings": "#1E1410",
+      "graticule": "#1E1410",
+      "ghost_fill": "#33231B",
+      "ghost_stroke": "#FFE3A3",
+      "highlight": "#33231B",
+      "highlight_stroke": "#FFE3A3",
+      "pin": "#F2B84B",
+      "pin_ring": "#1E1410",
+      "ink": "#FFF4E2",
+      "muted": "#BFA58A",
+      "label": "#FFF4E2",
+      "card_fill": "#150E0B",
+      "card_border": "#F2B84B",
+      "eyebrow": "#F2B84B",
+      "gold_ink": "#F2B84B",
+      "rule": "#C8102E",
+      "route": "#F2B84B",
+      "vehicle": "#C8102E",
+      "km_bg": "rgba(21,14,11,0.9)",
+      "km_ink": "#FFF4E2",
+      "glow": "#F2B84B"
+    }
+  }
+}

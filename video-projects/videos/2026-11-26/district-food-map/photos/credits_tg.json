@@ -1,0 +1,86 @@
+[
+  {
+    "file": "tg_haleem.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Haleem_hyderabadi.jpg",
+    "title": "Haleem hyderabadi.jpg",
+    "author": "Chandu7299",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "dish": "tg_haleem"
+  },
+  {
+    "file": "tg_irani_chai.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Irani_chai_and_osmania_biscuits.jpg",
+    "title": "Irani chai and osmania biscuits.jpg",
+    "author": "manojkumar chidambaram",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "dish": "tg_irani_chai"
+  },
+  {
+    "file": "tg_sitaphal.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Custard_apple_2017.jpg",
+    "title": "Custard apple 2017.jpg",
+    "author": "Leroy Merlin",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "dish": "tg_sitaphal"
+  },
+  {
+    "file": "tg_yadadri_laddu.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Yadagirigutta_laddu.JPG",
+    "title": "Yadagirigutta laddu.JPG",
+    "author": "Randhir",
+    "license": "Public domain",
+    "license_url": "",
+    "dish": "tg_yadadri_laddu"
+  },
+  {
+    "file": "tg_sarva_pindi.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sarvapindi_,_mango_pickle_-_aavakai.jpg",
+    "title": "Sarvapindi , mango pickle - aavakai.jpg",
+    "author": "Apoorva lakshmi",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "dish": "tg_sarva_pindi"
+  },
+  {
+    "file": "tg_jonna_rotte.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jonna_Rotte_with_Boti_kura.jpg",
+    "title": "Jonna Rotte with Boti kura.jpg",
+    "author": "Shirishakatta",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "dish": "tg_jonna_rotte"
+  },
+  {
+    "file": "tg_bellam.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Jaggery.JPG",
+    "title": "A Jaggery.JPG",
+    "author": "Thamizhpparithi Maari",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "dish": "tg_bellam"
+  },
+  {
+    "file": "tg_pasupu.jpg",
+    "source": "https://www.pexels.com/photo/36075348/",
+    "author": "Jonathan Córdova R.",
+    "license": "Pexels License",
+    "dish": "tg_pasupu"
+  },
+  {
+    "file": "tg_kandi_pappu.jpg",
+    "source": "https://www.pexels.com/photo/33430562/",
+    "author": "Anil Sharma",
+    "license": "Pexels License",
+    "dish": "tg_kandi_pappu"
+  },
+  {
+    "file": "tg_mirchi.jpg",
+    "source": "https://www.pexels.com/photo/30387987/",
+    "author": "Abhinav Sharma",
+    "license": "Pexels License",
+    "dish": "tg_mirchi"
+  }
+]

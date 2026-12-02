@@ -9,6 +9,8 @@ from __future__ import annotations
 import math
 import re
 from collections.abc import Mapping
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +36,7 @@ from video_editor_core.composition import (
     canvas_for_aspect,
     quantise,
 )
+from video_editor_core.cues import CueMismatchError, find_cue
 from video_editor_core.designs import DesignTokens, load_design
 from video_editor_core.hook_card import Hook, parse_hook, render_hook
 from video_editor_core.progress_strip import parse_progress, render_progress
@@ -44,8 +47,10 @@ from video_editor_core.tally_chip import (
     COUNT_DELAY_SECONDS,
     COUNT_SECONDS,
     TALLY_AFTER_RESULT_SECONDS,
+    Tally,
     parse_tally,
     render_tally,
+    tally_places,
 )
 from video_editor_core.text_beats import (
     END_SCREEN_SECONDS,
@@ -79,6 +84,10 @@ POP_MAX_SECONDS = 0.12
 #: One mixer track per pop so close-together cards never share a slot.
 POP_TRACK_BASE = 600
 POP_TRACKS_PER_SCENE = 20
+#: Icon coin landings (a waterfall end item, a calc row with ``coin: true``): one
+#: mixer track each, clear of the tally coins and the card pops.
+ICON_COIN_TRACK_BASE = 800
+ICON_COIN_TRACKS_PER_SCENE = 20
 #: Own visual track range for text-beat overlays (one per place, up to four).
 BEAT_TRACK_BASE = 5000
 #: A swish lands just after the cut, not on top of it.
@@ -97,9 +106,14 @@ def from_scene_plan(plan: dict[str, Any], *, fps: int = DEFAULT_FPS) -> Composit
     audio: list[AudioCue] = []
     cursor = 0.0
     total_seconds = _planned_seconds(raw_scenes, fps)
-    previous_tally: int | None = None
+    previous_tally: float | None = None
+    places = tally_places(
+        (parse_tally((s.get("props") or {}).get("tally")) or Tally("", 0)).value
+        for s in raw_scenes
+    )
     previous_typographic = False
     tally_sound = plan.get("tally_sound", True) is not False
+    icons = _IconLook.from_plan(plan)
     card_sound = tally_sound and plan.get("card_sound", True) is not False
     for index, scene in enumerate(raw_scenes):
         duration = float(scene.get("duration_seconds", 0.0))
@@ -109,7 +123,7 @@ def from_scene_plan(plan: dict[str, Any], *, fps: int = DEFAULT_FPS) -> Composit
         end = quantise(cursor + duration, fps)
         beat_plan = _beat_plan(scene, index, start, end, width, height, total_seconds)
         layers = _scene_layers(
-            scene, index, start, end, duration, width, height, design, fps, beat_plan
+            scene, index, start, end, duration, width, height, design, fps, beat_plan, icons
         )
         layers += _hook_layers(
             scene, index, LayerTime(start=start, end=end), layers, width, height, fps
@@ -124,9 +138,18 @@ def from_scene_plan(plan: dict[str, Any], *, fps: int = DEFAULT_FPS) -> Composit
             layers,
             width,
             height,
+            places,
         )
         layers += _calc_layers(
-            scene, index, start, duration, LayerTime(start=start, end=end), layers, width, height
+            scene,
+            index,
+            start,
+            duration,
+            LayerTime(start=start, end=end),
+            layers,
+            width,
+            height,
+            icons,
         )
         layers += _progress_layers(
             scene, index, LayerTime(start=start, end=end), layers, width, height
@@ -175,6 +198,8 @@ def from_scene_plan(plan: dict[str, Any], *, fps: int = DEFAULT_FPS) -> Composit
                 if cue is not None:
                     audio.append(cue)
         previous_typographic = typographic
+        if tally_sound:
+            audio += _icon_coin_cues(layers, index, start, end)
         if card_sound:
             for position, offset in enumerate(_card_starts(layers)):
                 cue = _ui_cue(
@@ -253,6 +278,49 @@ def _tally_delay(scene: Mapping[str, Any], start: float, duration: float) -> flo
             # but never before its result has landed.
             delay = max(moved[-1] + 0.2, min(delay, duration - COUNT_SECONDS - 0.3))
     return delay
+
+
+@dataclass(frozen=True)
+class _IconLook:
+    """The plan's icon look: ``line`` or ``sticker``, and whether icons animate."""
+
+    style: str = "line"
+    motion: bool | None = None
+
+    @classmethod
+    def from_plan(cls, plan: Mapping[str, Any]) -> _IconLook:
+        raw = plan.get("icon_motion")
+        return cls(
+            str(plan.get("icon_style") or "line"), None if raw is None else bool(raw)
+        )
+
+
+_COIN_LANDING = re.compile(r'data-coin-at="([\d.]+)"')
+
+
+def _icon_coin_cues(
+    layers: list[CompositionLayer], index: int, start: float, scene_end: float
+) -> list[AudioCue]:
+    """A coin clink at the moment each icon coin lands (read from the markup's own times)."""
+    landings: list[float] = []
+    for layer in layers:
+        if layer.preset in {"typographic", "calc", "ledger"}:
+            landings += [float(m) for m in _COIN_LANDING.findall(layer.content.text or "")]
+    cues: list[AudioCue] = []
+    for position, landing in enumerate(sorted(landings)):
+        cue = _ui_cue(
+            index,
+            f"icon_coin_{position}",
+            start + landing,
+            scene_end,
+            source=coin_path("in"),
+            gain=COIN_GAIN,
+            max_seconds=COIN_MAX_SECONDS,
+            track=ICON_COIN_TRACK_BASE + index * ICON_COIN_TRACKS_PER_SCENE + position,
+        )
+        if cue is not None:
+            cues.append(cue)
+    return cues
 
 
 def _coin_cue(index: int, at: float, scene_end: float, *, rising: bool) -> AudioCue | None:
@@ -347,7 +415,7 @@ def _hook_layers(
     z = max((layer.z for layer in below), default=0) + 1
 
     if not hook.beats:
-        markup, css = render_hook(hook, index=index, width=width)
+        markup, css = render_hook(hook, index=index, width=width, height=height)
         return [
             CompositionLayer(
                 id=f"scene_{index}_hook",
@@ -375,6 +443,7 @@ def _hook_layers(
             Hook(headline=beat.headline, sub=beat.sub, seconds=end - start),
             index=index * 10 + position,
             width=width,
+            height=height,
         )
         layers.append(
             CompositionLayer(
@@ -508,7 +577,7 @@ def _progress_layers(
 
 def _tally_layers(
     scene: Mapping[str, Any],
-    previous: int | None,
+    previous: float | None,
     index: int,
     start: float,
     duration: float,
@@ -516,6 +585,7 @@ def _tally_layers(
     below: list[CompositionLayer],
     width: int,
     height: int,
+    places: int = 0,
 ) -> list[CompositionLayer]:
     """The running tally chip, above everything else in the scene."""
     props = scene.get("props") or {}
@@ -525,7 +595,9 @@ def _tally_layers(
     delay = _tally_delay(scene, start, duration)
     if delay is None:
         return []
-    markup, css = render_tally(tally, previous, index=index, width=width, delay=delay)
+    markup, css = render_tally(
+        tally, previous, index=index, width=width, delay=delay, places=places
+    )
     margin_x, margin_y = round(width * 0.04), round(height * 0.06)
     return [
         CompositionLayer(
@@ -556,36 +628,64 @@ _EXPR_LEAD_SECONDS = 0.8
 _ROW_GAP_SECONDS = 0.4
 
 
+def _normal_number(text: str) -> str:
+    """``4.20`` and ``4.2`` (or ``150`` and ``150.0``) as one canonical string."""
+    try:
+        return format(Decimal(text.replace(",", "")).normalize(), "f")
+    except InvalidOperation:
+        return text
+
+
 def _number_tokens(text: str) -> set[str]:
-    """The digits in ``text`` without currency marks, commas or trailing punctuation."""
-    return {match.replace(",", "") for match in _NUMBER.findall(text)}
+    """The numbers in ``text`` without currency marks, commas or trailing zeros."""
+    return {_normal_number(match) for match in _NUMBER.findall(text)}
+
+
+#: A spoken whole number says paise when the next word starts with this.
+_PAISE_WORD = "పైస"
+
+
+def _word_start(word: Any) -> float | None:
+    try:
+        return float(word["start"])
+    except (KeyError, TypeError, ValueError):
+        return None
 
 
 def _spoken_at(row: CalcRow, words: list[Any], after: float = -1.0) -> float | None:
     """Clip time of the first word after ``after`` that says this row's amount.
 
-    Digits must match exactly (``₹150.`` says 150, ``₹3,764`` does not say 3), and
-    each row searches after the previous row's word, so two rows with the same
-    amount land on the two places it is said.
+    Digits must match exactly (``₹150.`` says 150, ``₹3,764`` does not say 3;
+    ``₹4.20`` says 4.2), and each row searches after the previous row's word,
+    so two rows with the same amount land on the two places it is said. An
+    amount under a rupee also matches its paise said as a whole number
+    (``0.75`` is "75 పైసలు"), but only when "పైస…" follows.
     """
+    paise = ""
     if row.unit == "%":
         token = f"{row.amount:g}%"
-    elif float(row.amount).is_integer():
-        token = str(abs(int(row.amount)))
     else:
-        token = f"{abs(row.amount):g}"
-    for word in words:
+        token = _normal_number(str(abs(row.amount)))
+        if 0 < abs(row.amount) < 1:
+            paise = _normal_number(str(round(abs(row.amount) * 100)))
+    for position, word in enumerate(words):
         if not isinstance(word, Mapping):
             continue
         text = str(word.get("word", ""))
-        said = token in text if row.unit == "%" else token in _number_tokens(text)
+        if row.unit == "%":
+            said = token in text
+        else:
+            numbers = _number_tokens(text)
+            said = token in numbers
+            if not said and paise and paise in numbers:
+                following = words[position + 1] if position + 1 < len(words) else None
+                said = isinstance(following, Mapping) and str(
+                    following.get("word", "")
+                ).lstrip().startswith(_PAISE_WORD)
         if not said:
             continue
-        try:
-            at = float(word["start"])
-        except (KeyError, TypeError, ValueError):
-            continue
-        if at > after:
+        at = _word_start(word)
+        if at is not None and at > after:
             return at
     return None
 
@@ -632,8 +732,13 @@ def _calc_reveal_times(
     reveal_at: list[tuple[float, float]] = []
     heard = -1.0
     for position, row in enumerate(rows):
-        spoken = _spoken_at(row, words, after=heard)
-        fallback = spoken is None
+        if row.cue and words:
+            spoken = find_cue(words, row.cue, after=heard + 1e-3 if heard >= 0 else 0.0)
+            if spoken is None:
+                raise CueMismatchError([f"calc row {row.label!r} cue {row.cue!r}"])
+        else:
+            spoken = _spoken_at(row, words, after=heard)
+        fallback = spoken is None or bool(row.cue)
         if spoken is not None:
             heard = spoken
         at = spoken if spoken is not None else 0.4 + position * stagger
@@ -659,6 +764,7 @@ def _calc_layers(
     below: list[CompositionLayer],
     width: int,
     height: int,
+    icons: _IconLook = _IconLook(),
 ) -> list[CompositionLayer]:
     """The calculation card, top-right; each row appears as its amount is spoken."""
     props = scene.get("props") or {}
@@ -666,7 +772,14 @@ def _calc_layers(
         return []
     rows = parse_calc(props["calc"])
     reveal_at = _calc_reveal_times(scene, start, duration)
-    markup, css = render_calc_card(rows, index=index, width=width, reveal_at=reveal_at)
+    markup, css = render_calc_card(
+        rows,
+        index=index,
+        width=width,
+        reveal_at=reveal_at,
+        icon_style=icons.style,
+        icon_motion=icons.motion,
+    )
     card_w, card_h = round(width * 0.44), round(height * 0.4)
     return [
         CompositionLayer(
@@ -721,6 +834,10 @@ _PHOTO_SCALE_END = 1.10
 _PHOTO_PANS = (("0%, 0%", "2%, -1.5%"), ("2%, 1.5%", "-1.5%, 0%"))
 
 
+#: Frames each shot stays visible under the next one (see ``_shot_layers``).
+_SHOT_OVERLAP_FRAMES = 3
+
+
 def _shot_layers(
     scene: dict[str, Any],
     index: int,
@@ -734,7 +851,8 @@ def _shot_layers(
 
     The scene's window is split evenly in shot order and the cuts are hard. Each
     shot covers the frame and is muted; a clip shorter than its slot loops and a
-    longer one is cut off by the layer's duration. A photo gets a clear Ken Burns
+    longer one is cut off by the layer's duration. Every shot but the last runs
+    ``_SHOT_OVERLAP_FRAMES`` past its slot, under the next shot (lower z). A photo gets a clear Ken Burns
     zoom (1.00 to 1.10) with a slow pan that alternates photo to photo.
     """
     shots = (scene.get("props") or {}).get("shots") if scene.get("type") == "footage" else None
@@ -758,6 +876,11 @@ def _shot_layers(
         )
         if slot_end <= slot_start:
             continue
+        if position < count - 1:
+            # Hold this shot a few frames under the next one so the browser
+            # has decoded the next video's first frame before the cut; without
+            # it a single black frame can show at the boundary.
+            slot_end = quantise(slot_end + _SHOT_OVERLAP_FRAMES / fps, fps)
         common: dict[str, Any] = {
             "id": f"scene_{index}_shot{position}",
             "kind": "media",
@@ -765,7 +888,7 @@ def _shot_layers(
             "time": LayerTime(start=slot_start, end=slot_end),
             "content": LayerContent(source=str(shot["path"])),
             "track": index,
-            "z": 0,
+            "z": position,
         }
         if shot.get("kind") == "video":
             layers.append(
@@ -813,6 +936,7 @@ def _scene_layers(
     design: DesignTokens | None,
     fps: int = DEFAULT_FPS,
     beat_plan: BeatPlan | None = None,
+    icons: _IconLook = _IconLook(),
 ) -> list[CompositionLayer]:
     # The scene's window is the one the caller already quantised from the
     # running cursor. Re-deriving it here as ``quantise(start + duration)``
@@ -837,6 +961,8 @@ def _scene_layers(
             width=width,
             duration=duration,
             heading=str(props_early.get("heading") or ""),
+            icon_style=icons.style,
+            icon_motion=icons.motion,
         )
         layers.append(
             CompositionLayer(
@@ -866,6 +992,8 @@ def _scene_layers(
             width=width,
             words=_clip_relative_words(props.get("word_times"), start),
             extra_stage_html=beat_plan.slot_html if beat_plan else "",
+            icon_style=icons.style,
+            icon_motion=icons.motion,
         )
         beat_css = (
             beat_plan.slot_css

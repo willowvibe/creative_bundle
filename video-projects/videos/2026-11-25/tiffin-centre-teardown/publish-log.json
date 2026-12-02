@@ -1,8 +1,8 @@
 {
   "youtube": {
     "account": "deveekitchen",
-    "id": "URoi5s_zDH4",
-    "url": "https://youtu.be/URoi5s_zDH4",
+    "id": "-P7WiDK3RiE",
+    "url": "https://youtu.be/-P7WiDK3RiE",
     "via": "browser",
     "published_at": "2026-12-06T12:30:00+00:00",
     "history": [
@@ -15,8 +15,23 @@
         "warnings": [
           "uploaded by hand in Studio via Claude in Chrome (file dragged by owner); scheduled 2026-12-06 18:00 IST; playlist 'ఫుడ్ వెనుక లెక్కలు | Food, Explained' created; te captions, thumbnail, end screen, ads on, AI disclosure set in Studio; pinned_comment still to post after it goes public"
         ]
+      },
+      {
+        "action": "publish",
+        "at": "2026-12-01T09:30:00+00:00",
+        "changed": [
+          "publish",
+          "replace"
+        ],
+        "warnings": [
+          "4:02 rebuild (v6) uploaded by hand in Studio via Claude in Chrome (file dragged by owner); scheduled 2026-12-06 18:00 IST; title, new description/chapters, thumbnail, tags, Food Explained playlist, Telugu, Howto & Style, not for kids, altered content Yes, ads on, ad suitability None of the above (submitted), te captions published, end screen imported from URoi5s_zDH4 (3:42-4:02); checks: no issues. Old URoi5s_zDH4 set private. pinned_comment still to post after it goes public"
+        ]
       }
     ],
-    "caption_hashes": {}
+    "caption_hashes": {},
+    "replaced": {
+      "id": "URoi5s_zDH4",
+      "note": "8:22 cut, set private then permanently deleted in Studio 2026-12-01 (owner: \"Delete it\")"
+    }
   }
 }

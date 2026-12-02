@@ -1,0 +1,48 @@
+{
+  "name": "dk_spice_night",
+  "palette": {
+    "bg": "#141B33",
+    "ink": "#FFF6E6",
+    "accent": "#FFD34D",
+    "muted": "#C9B79A"
+  },
+  "type": {
+    "display": "Montserrat",
+    "body": "Inter",
+    "display_weight": 700
+  },
+  "theme": "dark",
+  "motion": {
+    "tempo": 1.0,
+    "entry": "rise",
+    "drift": 1.03
+  },
+  "layers": {
+    "map": {
+      "paper": "#111830",
+      "paper_light": "#1A2240",
+      "paper_edge": "#0A0F20",
+      "rings": "#141B33",
+      "graticule": "#141B33",
+      "ghost_fill": "#262F50",
+      "ghost_stroke": "#F3DDA8",
+      "highlight": "#262F50",
+      "highlight_stroke": "#FFF1D2",
+      "pin": "#E0283F",
+      "pin_ring": "#FFF6E6",
+      "ink": "#FFF6E6",
+      "muted": "#C9B79A",
+      "label": "#FFF6E6",
+      "card_fill": "#0E1428",
+      "card_border": "#FFD34D",
+      "eyebrow": "#FFD34D",
+      "gold_ink": "#FFD34D",
+      "rule": "#E0283F",
+      "route": "#FFD34D",
+      "vehicle": "#E0283F",
+      "km_bg": "rgba(14,20,40,0.88)",
+      "km_ink": "#FFF6E6",
+      "glow": "#FFD34D"
+    }
+  }
+}

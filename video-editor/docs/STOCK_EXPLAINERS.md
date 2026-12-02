@@ -205,6 +205,51 @@ calc:
   `₹3,081 ÷ 5` would arrive as `₹3`. A row with stray keys is refused with
   that hint.
 
+
+- **Icons on rows.** Every cost or actor can carry `icon: <name>`: calc rows
+  (`{label, expr, amount, icon}`), ledger `rows`, waterfall `start` / `end` /
+  `steps` items and sequence steps. Plain charts that regular people read: one
+  icon per cost (a gas cylinder beside gas). An unknown name fails when the
+  script is read and lists the names. Available: `wheat`, `flame`, `store`, `users`, `package`, `zap`, `file-badge`, `clock`, `milk`, `leaf`, `coffee`, `cup-soda`, `indian-rupee`, `factory`, `truck`, `calendar`, `cloud-rain`, `user`, `hand-helping`, `sprout`, `briefcase`, `candy`; original DeveeKitchen line icons `lpg-cylinder`, `tea-glass`, `sugarcane`.
+- **Sticker icons (`icon_style: sticker`).** Front matter `icon_style: line|sticker`
+  (default `line`, so existing scripts do not change) picks the look of every
+  `icon:` (calc/ledger rows, waterfall bars, sequence steps, `big_stat`,
+  `bar_compare`). `sticker` is the DeveeKitchen set in
+  `packages/core/src/video_editor_core/icons/sticker/`: 64x64 flat colours, a white
+  keyline and a drop shadow, about 1.5x the line size, colours kept (no tinting).
+  Names: `tea-glass`, `cup-soda`, `milk`, `truck`, `store`, `lpg-cylinder`,
+  `sugarcane`, `candy` (sugar cubes), `leaf`, `factory`, `calendar`, `indian-rupee`
+  (gold coin), `farmer`, `helper`, `plucker` (woman with a back basket, replaces
+  the sprout). The three people also exist in line mode as aliases (`farmer` =
+  `user`, `helper` = `hand-helping`, `plucker` = `sprout`), so flipping
+  `icon_style` never breaks a script. A name missing from the chosen set fails
+  when the script is read and lists that set's names (line-only icons such as
+  `coffee` are not stickers). In sticker mode the icons animate, all CSS keyframes
+  started from the row's own reveal time (its cue word), so they are frame-exact
+  and seekable:
+  1. **Pop:** every icon scales 0, 1.14, 1 with a -14, 3, 0 degree rotate over
+     0.45 s when its row/step/bar appears.
+  2. **Drawn in:** the white keyline traces in (0.5 s) while the colour fades
+     in just behind it. (Line mode with `icon_motion: true`: strokes draw on.)
+  3. **Idle loops** after the entrance: steam on `tea-glass`, a flame flickering
+     beside the `lpg-cylinder` valve, 7 degree sway on `leaf`/`plucker`/`sugarcane`,
+     a bob on `truck`, a 2.5% breathe on `farmer`/`helper`.
+  4. **Coin drop:** a waterfall `end` item gets a gold coin 0.3 s after it appears;
+     it bounces once and the icon squashes on landing, with a coin sound at
+     that landing time (the tally coin WAV, silenced by `tally_sound: false`).
+     `coin: false` on `end` opts out. A calc/ledger row with `coin: true` does
+     the same, 0.3 s after its amount lands.
+  5. **Pulse on the word:** a waterfall step/start/end with a `cue` swells 1,
+     1.16, 1 and sends a red (#E0283F) ring outward once, 0.4 s after it
+     pops (after the coin on an `end` item). Calc rows have no cues, so they only pop.
+  `icon_motion: false` keeps sticker icons still; `icon_motion: true` animates line
+  icons too (pop, stroke draw-on, sway/bob/breathe; no steam or flame).
+- **Paise.** A calc `amount` such as `-4.20` or `0.12` shows `₹4.20` / `₹0.12`.
+  A `tally` value may be fractional (`15` → `10.80` → `5.57`); once any tally in
+  the script is fractional every chip shows 2 decimals (whole-number scripts
+  are unchanged), and a scene's cash rows must match its tally move to the paisa.
+  A waterfall shows 2 places once any step has a fraction, or set `decimals:`.
+
 ## Hook and cost checklist
 
 ```yaml
@@ -347,7 +392,16 @@ large-v3) skipped whole passages.
   one call.
 - `voice_pace` reaches Sarvam as `pace` and ElevenLabs as `speed` (0.7–1.2).
 - Spell numbers for the voice with `pronunciations` (`"₹1,488": వెయ్యి ...`).
-  Captions keep the digits.
+  Captions keep the digits. The same spoken forms weight the words inside a
+  scene, so list every number the narration reads out.
+- **Word timing inside a scene.** Words are spread over the clip by spoken
+  length, and each phrase end (a word ending `. ? ! , ;`) is pinned to a
+  silence found in that clip with `silencedetect`. The pins are matched in
+  order and globally cheapest (dynamic programming): a phrase end may stay
+  unmatched (a comma often has no pause, a sentence end costs more to skip), a
+  pair more than 1.5 s from its proportional estimate is rejected, and unused
+  pauses are ignored. A comma spoken without a pause therefore cannot steal the
+  next sentence's pause and push the rest of the scene late.
 
 ## AI image labels
 
@@ -361,6 +415,14 @@ PoYo, OpenRouter, fal, Replicate; the set is `LABELLED_PROVIDERS` in
 `ai_label.py`), including the fallback stills of `shots:` scenes. Stock clips and
 photos are never labelled. (2026-11-25: the set once held only Flow and agy, so
 the PoYo stills of the tiffin video shipped unlabelled.)
+
+## Music bed
+
+The bed is mixed under the voice with speech ducking at -14 dB (before ducking).
+It fades in over the first 0.5 s and out over the last 1.5 s of the video, so
+the track no longer cuts off at the end. Front matter `music_gain_db` (default
+`0`, range -40 to 20) is added to that -14 dB: `music_gain_db: 8` raises the bed
+8 dB, `-3` lowers it. At `0` the level is unchanged; only the fades are new.
 
 ## Captions
 

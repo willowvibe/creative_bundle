@@ -147,17 +147,18 @@ labelled "AI చిత్రం" and disclosed. Never AI deities, idols or the T
 
 ## 5. Pipeline — what's made, what's next
 
-| # | Video | Folder | State (2026-11-30) | Blocking |
+| # | Video | Folder | State (2026-12-02) | Blocking |
 |---|---|---|---|---|
-| 1 | టిఫిన్ సెంటర్ నిజంగా ఎంత మిగులుతుంది? (long, 8:22) | `videos/2026-11-25/tiffin-centre-teardown/` | **Scheduled** `URoi5s_zDH4`, Sun 6 Dec 2026 18:00 IST; playlist, Telugu captions, thumbnail, end screen, ads on | Post + pin sources comment on 6 Dec; then set as trailer + featured video |
-| 2 | ఆంధ్రలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్? (Short, 50 s) | `videos/2026-11-26/district-food-map/` | v9 rendered, `publish.yaml` validated | Account in social-engine |
+| 1 | టిఫిన్ సెంటర్ నిజంగా ఎంత సంపాదిస్తుంది? (long, 4:02 v6) | `videos/2026-11-25/tiffin-centre-teardown/` | **Scheduled** `-P7WiDK3RiE`, Sun 6 Dec 2026 18:00 IST (replaced the 8:22 `URoi5s_zDH4`, deleted 2026-12-01); question thumbnail, captions, end screen, ads on | Post + pin sources comment on 6 Dec; then set as trailer + featured video |
+| 2 | ఆంధ్రలో ఏ జిల్లాకు ఏ ఫేమస్ ఫుడ్? (Short, 57.8 s) | `videos/2026-11-26/district-food-map/` | v10 final (Spice night palette, spoken Telugu); owner to upload with #4 | Owner upload (Studio drag) |
 | 3 | Tiffin cut-down Short (hook: "రోజుకి ₹12,000 వస్తుంది… మిగిలేది ఎంత?") | — | Not started | #1 public |
-| 4 | తెలంగాణలో ఏ జిల్లాకు ఏ ఫుడ్? (Short) | `videos/2026-11-26/district-food-map/` | Not started | Owner's district→dish pairings (23 of 33 undocumented online) |
+| 4 | తెలంగాణలో ఏ జిల్లాకు ఏ ఫుడ్? (Short, 57.6 s) | `videos/2026-11-26/district-food-map/` | Final cut done 2026-12-02 (`tg-food-short.mp4`); `publish.yaml` not written yet | Owner upload with #2 |
 | 5 | How It's Made ep 1 — pootharekulu (safer) or Tirupati laddu | — | Idea | Footage licence check |
 | 6 | Air fryer: does it really use less oil? | — | Runner-up | — |
-| 7 | Swiggyలో ₹351 బిర్యానీ — హోటల్‌కి మిగిలేది ఎంత? (long, ~4.6 min) | `videos/2026-11-30/swiggy-biryani-order/` **Paused 2026-11-30 at gate 4.** Gates 1–3 + 5 done: model tested (owner keeps ₹24 of ₹351; dine-in ₹90), script approved by owner after Sarvam read (11/13 fixes) | Resume at gate 4: pin stock video (Pexels/Pixabay keys in video-editor `.env`), opening 10 s first |
-
-Suggested order: #2 (Short) → #1 three days later → #3 → #4 → #5.
+| 7 | హోటల్ vs Swiggy: ₹351 బిర్యానీలో ఎవరికి ఎక్కువ? (long, 5:16 v11) | `videos/2026-11-30/swiggy-biryani-order/` | **Scheduled** `GU13QeY3S2g`, Sun 20 Dec 2026 18:00 IST; paper cut-out thumbnail C | Re-check Studio copyright/ad checks before 20 Dec; post + pin sources comment after it is public |
+| 8 | **Head-to-head Short:** tiffin owner vs biryani-hotel owner — ₹100లో ఎవరికి ఎక్కువ మిగులుతుంది? (Short, 45–60 s) | — (new folder when started) | **Planned for December** (owner, 2026-12-01). Reuse type: built only from #1 and #7 — both tested `tally.py` models, their pinned stock clips, charts and voice; new voice only for hook + bridge (~10–15 s) | Schedule after both longs are public: first weekday Shorts slot after 20 Dec (target Tue 22 Dec 18:30 IST, owner confirms). Links to both longs |
+| 9 | మీ ₹15 చాయ్‌లో ఎవరికి ఎంత? (long, 4:06 v1) | `videos/2026-12-01/tea-stall-anna/` | v1 approved by the owner 2026-12-02; `publish.yaml` validated; thumbnail A picked | Upload + schedule Sun 3 Jan 2027 18:00 IST (Studio drag) |
+Suggested order: #2 (Short) → #1 (6 Dec) → #3 → #7 (20 Dec) → #8 (after 20 Dec) → #4 → #5.
 
 ## 6. Owner to-do (things only the owner can do)
 
@@ -179,3 +180,5 @@ Suggested order: #2 (Short) → #1 three days later → #3 → #4 → #5.
 | 2026-11-30 | Long videos 3–5 min; hook overlay timed beats up to 12 s (video-editor) | this file, skill |
 | 2026-11-30 | Tiffin thumbnail v2 (illustrated counter, PoYo) live; 10-s stock-video hook rule; skill `deveekitchen-video` added | Studio, this file, skill |
 | 2026-11-30 | **Applied live in Studio** (owner's Chrome): banner (tiffin table), About, 17 keywords, trailer removed, upload defaults (Private, Howto & Style, Telugu video + metadata language, base tags, AI-voice footer, comment moderation Basic). Verified via Data API. Home sections kept as they were (all food); new playlist sections wait for their first public video. Featured-for-returning video still the old chicken starter | Studio |
+| 2026-12-01 | Pipeline refreshed (tiffin `-P7WiDK3RiE`, biryani `GU13QeY3S2g` scheduled); #8 head-to-head reuse Short planned for after 20 Dec | this file |
+| 2026-12-02 | Tea stall long (#9) built: angle "where does ₹15 go" after the competitor check; sticker icons + motion; v1 approved and packaged for 3 Jan | this file, skill |

@@ -136,3 +136,39 @@ not cached) and QA after it. Caching the footage verdicts is the next step.
   count, so editing display text (for example words → digits) re-runs stock search for that scene. To keep
   approved shots, pin them as `file:` shots (see STOCK_EXPLAINERS.md). That is how the tiffin edits kept
   every shot.
+
+## Making the scene render faster: findings, 2026-12-02 (not yet tested)
+
+**Where the time goes.** During a live render the Chrome renderers used 0.75–1.75 cores each, the RTX 3050
+showed 0% use, and about 15 GB of the 30 GB of RAM was free. Frame capture (`Page.captureScreenshot`) is drawn,
+read back and saved on the CPU. More CPU cores (more workers) is the only hardware upgrade that helps. More RAM
+or a bigger GPU does not.
+
+**Settings HyperFrames 0.8.208 already has (`hyperframes render --help`):**
+
+| Setting | Uses | Expected | Note |
+|---|---|---|---|
+| `--experimental-fast-capture=true` | GPU | Up to ~2× on capture (vendor claim) | On by default only on macOS with a hardware GPU. Falls back to screenshot capture if its self-check fails. HyperFrames PR #1052 reports that this capture flickers with more than one worker. Check frames, not just time |
+| `--frames-cache-dir=/dev/shm/hf-cache` | RAM disk | Small to medium | Puts unpacked stock-clip frames in RAM. Lost on reboot |
+| `npx hyperframes benchmark` | — | Picks the worker count | Docs call 4 workers the usual sweet spot. We use 6 |
+| `--quality draft` | — | Faster encode | Previews only |
+| `HF_SEGMENTED_CAPTURE=true` + `--resume` | Disk | Resume a stopped render | — |
+
+**Outside engines (web search, the makers' own numbers):**
+
+| Tool | How | Claimed | Fit |
+|---|---|---|---|
+| [fullgpu-render](https://github.com/WassimAarab08/fullgpu-render) | Rust, NVDEC → wgpu → NVENC. JavaScript API, runs Remotion `.tsx`, not HTML | 60 s 1080p: Remotion 204 s, native 8.7 s (RTX 4050 laptop) | Needs NVIDIA (we have it). Early preview, 0 stars. No SVG, rotation, blur or masks. Telugu shaping (cosmic-text) untested |
+| [Clipkit](https://www.clipkit.dev/bench) | Rust/wgpu native, or WebGPU + WebCodecs in the browser. JSON scenes | Median per video: native 3.4 s, Remotion 33.7 s, HyperFrames 107.2 s (macOS) | Linux/NVIDIA not stated. Full rewrite to JSON |
+| Remotion, Revideo | Headless Chrome, like ours | — | Same bottleneck, no gain |
+| FFmpeg CUDA filters (`scale_cuda`, `overlay_cuda`, `h264_nvenc`) | All on the GPU | Fast compositing | No animated graphics. Avoid `scale_npp` with `overlay_cuda` (green-line bug) |
+
+**Plan, cheapest first:**
+
+1. Tune HyperFrames: benchmark the worker count, then time a 30 s clip with normal capture, fast capture, and
+   fast capture with the `/dev/shm` cache. Compare frames for flicker. If it wins, add it to
+   `gpu_render_profile()`.
+2. Hybrid render: render only the charts and stickers on a transparent Chrome layer (as `overlay_burn` already
+   does for captions), and composite the stock footage with FFmpeg CUDA filters. Chrome then never decodes
+   stock video.
+3. Trial fullgpu-render in `tool-lab` on one tiffin scene. Check Telugu text and speed before any adoption.

@@ -31,5 +31,6 @@ two late photo cards + a watermarked photo in the Andhra Short (video reviewed v
 "read-only, already approved"; describe-first; JSON verdict; **verify every finding** (it misjudges too) and
 save to `<video>/review/agy_<stage>.md`. Wording fixes go through Sarvam. Owner gates stay.
 v4 Swiggy agy pass caught SRT/cue drift (+0.45 s by the end, MP3 header padding; engine fix f47b388) and an ANGKAS jersey.
+Tea stall (2026-12-02): a 4-min video in one call timed out at 900 s; two halves with a short brief and a do-not-report list finish. agy was right on every v1 render finding (calc rows early, waterfall drift, music cut, a black frame); check drift with an STT that gives word timestamps (Scribe), not the json.
 Open item: Andhra Short fixes (late cards 10/3, kaja photo, SRT cues 1/12) — owner said "not now" 2026-11-30.
 Related: [[sarvam-second-read-indian-languages]], [[deveekitchen-video-skill]].

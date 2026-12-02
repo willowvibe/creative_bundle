@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" overflow="visible">
+<g class="sk-key">
+<rect x="5" y="18" width="36" height="28" rx="4" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/>
+<path d="M41 25h10l9 11v10H41z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/>
+<circle cx="17" cy="47" r="6.5" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/>
+<circle cx="50" cy="47" r="6.5" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/>
+</g>
+<g class="sk-art">
+<rect x="5" y="18" width="36" height="28" rx="4" fill="#F4F8FF" stroke="#9DB5D8" stroke-width="2"/>
+<path d="M6 36h34v6H6z" fill="#5B8FD9"/>
+<path d="M23 21c3 3.5 4.5 5.5 4.5 7.5a4.5 4.5 0 0 1-9 0c0-2 1.5-4 4.5-7.5z" fill="#5B8FD9"/>
+<path d="M41 25h10l9 11v10H41z" fill="#5B8FD9"/>
+<path d="M45 29h5.5l6 7.5H45z" fill="#DCE7F5"/>
+<circle cx="58" cy="41" r="1.8" fill="#FFD34D"/>
+<circle cx="17" cy="47" r="6.5" fill="#2B2F3A"/><circle cx="17" cy="47" r="2.5" fill="#C9CED6"/>
+<circle cx="50" cy="47" r="6.5" fill="#2B2F3A"/><circle cx="50" cy="47" r="2.5" fill="#C9CED6"/>
+</g>
+</svg>

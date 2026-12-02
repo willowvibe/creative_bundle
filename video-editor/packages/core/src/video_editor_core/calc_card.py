@@ -21,12 +21,21 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from video_editor_core.fonts import font_stack
+from video_editor_core.icons import (
+    COIN_DELAY_SECONDS,
+    COIN_LAND_SECONDS,
+    check_style,
+    icon_html,
+    icon_motion_css,
+    icon_sticker_css,
+    icon_svg,
+)
 from video_editor_core.tally_chip import MINUS, indian_format
 
 _TOKEN = re.compile(r"\d[\d,]*(?:\.\d+)?|[×x*÷/+\-−]")
 _OPERATORS = {"×": "*", "x": "*", "*": "*", "÷": "/", "/": "/", "+": "+", "-": "-", "−": "-"}
 
-_ROW_KEYS = frozenset({"label", "expr", "amount", "unit", "in_tally"})
+_ROW_KEYS = frozenset({"label", "expr", "amount", "unit", "in_tally", "icon", "coin", "cue"})
 
 #: A row stays on screen at least this long, even when its amount is the
 #: scene's last word.
@@ -46,6 +55,12 @@ class CalcRow:
     amount: float
     unit: str = "₹"
     in_tally: bool = True
+    icon: str = ""
+    #: A gold coin drops into the row's icon when its amount lands (sticker look).
+    coin: bool = False
+    #: Words that land the row's result (first spoken match after the row above);
+    #: overrides the search for the spoken amount.
+    cue: str = ""
 
 
 def evaluate(expr: str) -> float | None:
@@ -95,8 +110,9 @@ def evaluate(expr: str) -> float | None:
 
 
 def _decimals(amount: float) -> int:
+    """Shown places: none for whole amounts, at least 2 (paise) for fractional ones."""
     text = f"{amount}"
-    return 0 if float(amount).is_integer() else len(text.split(".", 1)[1])
+    return 0 if float(amount).is_integer() else max(2, len(text.split(".", 1)[1]))
 
 
 def _plain(value: float, decimals: int) -> str:
@@ -119,8 +135,11 @@ def _matches(value: float, row: CalcRow) -> bool:
     return abs(value - target) <= 0.5
 
 
-def parse_calc(raw: object) -> list[CalcRow]:
-    """Read a ``calc`` prop (a list of rows) and check every row's arithmetic."""
+def parse_calc(raw: object, *, icon_style: str = "line") -> list[CalcRow]:
+    """Read a ``calc`` prop (a list of rows) and check every row's arithmetic.
+
+    A row ``icon`` must exist in the ``icon_style`` set.
+    """
     if not isinstance(raw, Sequence) or isinstance(raw, str):
         raise ValueError(f"calc must be a list of rows, got {raw!r}")
     rows: list[CalcRow] = []
@@ -138,13 +157,24 @@ def parse_calc(raw: object) -> list[CalcRow]:
         amount = item.get("amount")
         if isinstance(amount, bool) or not isinstance(amount, int | float):
             raise ValueError(f"calc row needs a numeric `amount`, got {amount!r}")
+        cue = item.get("cue")
+        if cue is not None and (not isinstance(cue, str) or not cue.strip()):
+            raise ValueError(
+                f"calc row {item.get('label')!r}: `cue` must be the words that land "
+                f"its result, got {cue!r}"
+            )
         row = CalcRow(
             label=str(item.get("label") or "").strip(),
             expr=str(item.get("expr") or "").strip(),
             amount=amount,
             unit=str(item.get("unit", "₹")),
             in_tally=bool(item.get("in_tally", True)),
+            icon=str(item.get("icon") or "").strip(),
+            coin=bool(item.get("coin", False)),
+            cue=(cue or "").strip(),
         )
+        if row.icon:
+            icon_svg(row.icon, icon_style)  # IconError (a ValueError) names the available icons
         value = evaluate(row.expr)
         if value is not None and not _matches(value, row):
             decimals = max(_decimals(row.amount), 0 if float(value).is_integer() else 2)
@@ -173,21 +203,95 @@ def ledger_total_error(rows: Sequence[CalcRow], total: float) -> str | None:
     return f"ledger rows add up to ₹{_plain(added, 0)}, not ₹{_plain(total, 0)}"
 
 
+def _icon_css(
+    selector: str,
+    key: str,
+    style: str,
+    motion: bool,
+    css_class: str,
+    line_em: float,
+    unit: float,
+) -> str:
+    """Sticker sizing (1.5x the line icon) and the icon animations for a card or ledger."""
+    if style == "line" and not motion:
+        return ""
+    css = ""
+    if style == "sticker":
+        em = line_em * 1.5
+        css += (
+            icon_sticker_css(selector)
+            + f"      {selector} .{css_class}-icon.is-sticker {{ width: {em:.2f}em; height: {em:.2f}em;\n"
+            f"        --ico: {em:.2f}em; margin-right: 0.25em; vertical-align: -0.5em; }}\n"
+        )
+    if motion:
+        css += icon_motion_css(selector, key, ring_px=max(3.0, 4.0 * unit))
+        if css_class == "calc":
+            # The row's reveal clips (overflow hidden); a popping sticker and its
+            # coin must not be clipped, and nothing sits below a row that is
+            # still growing, so the clip goes.
+            css += (
+                f"      {selector} .calc-row {{ overflow: visible; }}\n"
+                f"      {selector} .sk-coin-body {{ --cf: -105%; }}\n"
+            )
+    return css
+
+
 def _tone(row: CalcRow) -> str:
     if not row.in_tally:
         return "calc-plain"
     return "calc-neg" if row.amount < 0 else "calc-pos"
 
 
+def row_icon_markup(
+    name: str,
+    css_class: str,
+    *,
+    style: str = "line",
+    motion: bool = False,
+    coin: bool = False,
+    coin_at: float | None = None,
+) -> str:
+    """The inline icon left of a row label, or ``""``; a bad name raises ``IconError``.
+
+    A ``coin`` row drops its coin ``COIN_DELAY_SECONDS`` after ``coin_at`` (the
+    moment its amount lands) and records the landing in ``data-coin-at``.
+    """
+    if not name:
+        return ""
+    sticker = " is-sticker" if style == "sticker" else ""
+    markup = icon_html(name, style, motion=motion, coin=coin and motion)
+    if coin and motion and coin_at is not None:
+        landing = coin_at + COIN_DELAY_SECONDS + COIN_LAND_SECONDS
+        markup = markup.replace('data-coin="1"', f'data-coin-at="{landing:.3f}"')
+        markup = markup.replace(
+            '<span class="sk-ico', f'<span style="--cs:{coin_at + COIN_DELAY_SECONDS:.3f}s" class="sk-ico', 1
+        )
+    return f'<span class="{css_class}-icon{sticker}">{markup}</span>'
+
+
 def _row_markup(
-    row: CalcRow, css_class: str, delay: float, result_at: float | None = None
+    row: CalcRow,
+    css_class: str,
+    delay: float,
+    result_at: float | None = None,
+    *,
+    style: str = "line",
+    motion: bool = False,
 ) -> str:
     """One row: label, expression, ``=`` and amount, each in its own shared column.
 
     The card is one grid and every row a ``subgrid``, so the ``=`` and amount
     columns line up across rows (they drifted row by row before, Swiggy v9).
     """
-    label = f'<span class="{css_class}-label">{html.escape(row.label)}</span>'
+    icon = row_icon_markup(
+        row.icon,
+        css_class,
+        style=style,
+        motion=motion,
+        coin=row.coin,
+        coin_at=delay if result_at is None else result_at,
+    )
+    label = f'<span class="{css_class}-label">{icon}{html.escape(row.label)}</span>'
     expr = (
         f'<span class="{css_class}-expr">{html.escape(row.expr)}</span>' if row.expr else ""
     )
@@ -196,13 +300,14 @@ def _row_markup(
         f'<span class="{css_class}-amount {_tone(row)}">'
         f"{html.escape(format_amount(row))}</span>"
     )
+    row_style = f"animation-delay: {delay:.2f}s" + (f"; --d: {delay:.2f}s" if motion else "")
     if result_at is None or math.isclose(result_at, delay, abs_tol=1e-9):
         return (
-            f'<div class="{css_class}-row" style="animation-delay: {delay:.2f}s">'
+            f'<div class="{css_class}-row" style="{row_style}">'
             f"{label}{expr}{equals}{amount}</div>"
         )
     return (
-        f'<div class="{css_class}-row" style="animation-delay: {delay:.2f}s">'
+        f'<div class="{css_class}-row" style="{row_style}">'
         f"{label}{expr}"
         f'<span class="{css_class}-result" style="animation-delay: {result_at:.2f}s">'
         f"{equals}{amount}</span></div>"
@@ -235,6 +340,8 @@ def render_calc_card(
     index: int,
     width: int,
     reveal_at: Sequence[float | Sequence[float]],
+    icon_style: str = "line",
+    icon_motion: bool | None = None,
 ) -> tuple[str, str]:
     """A compact dark card that appears with its first row and grows as rows are added.
 
@@ -243,9 +350,11 @@ def render_calc_card(
     takes no height (``max-height: 0``), so the box never shows reserved space.
     """
     unit = max(0.5, width / 1920.0)
+    style = check_style(icon_style)
+    motion = (style == "sticker") if icon_motion is None else bool(icon_motion)
     times = _reveal_pairs(reveal_at, len(rows))
     body = "".join(
-        _row_markup(row, "calc", expr_at, result_at)
+        _row_markup(row, "calc", expr_at, result_at, style=style, motion=motion)
         for row, (expr_at, result_at) in zip(rows, times, strict=True)
     )
     card_at = max(0.0, (min(expr_at for expr_at, _ in times) if times else 0.3) - CARD_LEAD_SECONDS)
@@ -284,6 +393,9 @@ def render_calc_card(
         "        transform: translateY(6px); } to { visibility: visible; transform: none; } }\n"
         f"      {selector} .calc-label {{ grid-column: 1; justify-self: start;\n"
         f"        font-size: {34 * unit:.0f}px; font-weight: 600; }}\n"
+        f"      {selector} .calc-icon {{ display: inline-block; width: 1.2em; height: 1.2em;\n"
+        "        margin-right: 0.35em; vertical-align: -0.2em; }\n"
+        f"      {selector} .calc-icon .typo-icon-svg {{ display: block; width: 100%; height: 100%; }}\n"
         f"      {selector} .calc-expr {{ grid-column: 2; justify-self: end; font-size: {32 * unit:.0f}px;\n"
         "        color: rgba(255, 255, 255, 0.82);\n"
         "        font-variant-numeric: tabular-nums; }\n"
@@ -295,6 +407,7 @@ def render_calc_card(
         f"      {selector} .calc-neg {{ color: #ff6b5e; }}\n"
         f"      {selector} .calc-pos {{ color: #5fe08a; }}\n"
     )
+    css += _icon_css(selector, f"c{index}", style, motion, "calc", 1.2, unit)
     return markup, css
 
 
@@ -307,12 +420,19 @@ def render_ledger(
     width: int,
     duration: float,
     heading: str = "",
+    icon_style: str = "line",
+    icon_motion: bool | None = None,
 ) -> tuple[str, str]:
     """The closing ledger: rows in turn, then a ruled total."""
     unit = max(0.5, width / 1920.0)
+    style = check_style(icon_style)
+    motion = (style == "sticker") if icon_motion is None else bool(icon_motion)
     spread = max(0.4, duration * 0.55)
     step = spread / max(1, len(rows))
-    body = "".join(_row_markup(row, "ledger", 0.3 + i * step) for i, row in enumerate(rows))
+    body = "".join(
+        _row_markup(row, "ledger", 0.3 + i * step, style=style, motion=motion)
+        for i, row in enumerate(rows)
+    )
     total_row = CalcRow(total_label, "", total)
     total_delay = 0.3 + spread + 0.2
     heading_markup = f'<div class="ledger-heading">{html.escape(heading)}</div>' if heading else ""
@@ -335,6 +455,9 @@ def render_ledger(
         f"        column-gap: {24 * unit:.0f}px; align-items: baseline; opacity: 0;\n"
         f"        animation: ledger_in_{index} {ROW_ENTRY_SECONDS}s ease-out both; }}\n"
         f"      {selector} .ledger-label {{ font-size: {32 * unit * 1.4:.0f}px; font-weight: 600; }}\n"
+        f"      {selector} .ledger-icon {{ display: inline-block; width: 1.15em; height: 1.15em;\n"
+        "        margin-right: 0.35em; vertical-align: -0.2em; }\n"
+        f"      {selector} .ledger-icon .typo-icon-svg {{ display: block; width: 100%; height: 100%; }}\n"
         f"      {selector} .ledger-amount {{ font-size: {34 * unit * 1.4:.0f}px; font-weight: 800;\n"
         "        text-align: right; font-variant-numeric: tabular-nums; }\n"
         f"      {selector} .ledger-total {{ border-top: {4 * unit:.0f}px solid #1d1b18;\n"
@@ -346,4 +469,5 @@ def render_ledger(
         f"      @keyframes ledger_in_{index} {{ from {{ opacity: 0; transform: translateY(12px); }}\n"
         "        to { opacity: 1; transform: none; } }\n"
     )
+    css += _icon_css(selector, f"l{index}", style, motion, "ledger", 1.15, unit)
     return markup, css

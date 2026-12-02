@@ -20,6 +20,7 @@ from video_editor_maps.geo import (
     view_for,
 )
 from video_editor_maps.scenes import (
+    MAP_HEADLINE_LINE_HEIGHT,
     _LANDSCAPE,
     _PORTRAIT,
     TITLE_EYEBROW_MARGIN,
@@ -392,7 +393,7 @@ def test_the_portrait_map_sits_below_the_worst_case_title_and_above_the_cards():
         + TITLE_EYEBROW_MARGIN
         + _PORTRAIT.eyebrow * TITLE_LINE_HEIGHT
         + TITLE_HEADLINE_MARGIN
-        + _PORTRAIT.headline * TITLE_MAX_LINES
+        + _PORTRAIT.headline * MAP_HEADLINE_LINE_HEIGHT * TITLE_MAX_LINES
         + TITLE_SUBTITLE_MARGIN
         + _PORTRAIT.subtitle * TITLE_LINE_HEIGHT * TITLE_MAX_LINES
     )
@@ -1870,6 +1871,34 @@ def test_region_outline_draws_on_and_the_fill_follows():
     # fill begins just after it.
     assert "map_region_draw_1_0_0 1.080s ease-in-out 0.350s both" in ghost.group(1)
     assert "map_region_fill_1_0 0.400s ease-out 1.430s both" in ghost.group(1)
+
+
+def test_a_cued_region_fills_on_its_word_not_after_the_outline():
+    words = [
+        {"word": "western", "start": 2.0, "end": 2.2},
+        {"word": "ghats", "start": 2.2, "end": 2.5},
+    ]
+    result = render(
+        {
+            "country": "India",
+            "bbox": "72,7,84,22",
+            "regions": [{"name": "Western Ghats", "cue": "western ghats"}],
+        },
+        duration=6.0,
+        words=words,
+    )
+    ghost = re.search(r"\.map-1 \.map-ghost-wrap \{(.*?)\}", result.css, re.S)
+    assert ghost is not None
+    fill = re.search(r"map_region_fill_1_0 ([\d.]+)s \S+ ([\d.]+)s both", ghost.group(1))
+    assert fill is not None
+    fill_seconds, fill_delay = float(fill.group(1)), float(fill.group(2))
+    assert fill_delay <= 2.1
+    assert fill_delay + fill_seconds <= 2.5
+    draw = re.search(r"map_region_draw_1_0_0 ([\d.]+)s \S+ ([\d.]+)s both", ghost.group(1))
+    assert draw is not None
+    draw_seconds, draw_delay = float(draw.group(1)), float(draw.group(2))
+    assert draw_seconds <= 0.45
+    assert draw_delay <= 2.1
 
 
 def test_region_reveal_stutters_like_the_route():

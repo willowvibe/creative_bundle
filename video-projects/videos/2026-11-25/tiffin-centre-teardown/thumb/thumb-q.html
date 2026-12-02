@@ -1,0 +1,14 @@
+<!doctype html><!-- Tiffin thumbnail v3 (catchy question, 2026-12-01), 1280x720. Paper cut-out AI bg (PoYo nano-banana-2.1): bg-a.jpg counter, bg-b.jpg plate; ?bg=bg-d.jpg; &x=110 shifts the bg left.
+     Render: google-chrome --headless --hide-scrollbars --window-size=1280,720 --screenshot=out.png "file://$PWD/thumb.html?bg=bg-c.jpg" -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;font-family:"Noto Sans Telugu","Noto Sans",sans-serif;background:#1d1b19}
+#bg{position:absolute;inset:0;width:1280px;height:720px;object-fit:cover}
+.g{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,12,10,0) 50%,rgba(15,12,10,.45) 72%)}
+.t{position:absolute;right:40px;top:70px;width:520px;text-align:right;color:#fff}
+.a{font-size:74px;font-weight:800;line-height:1.12;text-shadow:0 4px 14px #000}
+.a span{color:#FF8A2B}
+.b{display:inline-block;margin-top:24px;background:#E0283F;color:#fff;font-weight:800;font-size:54px;padding:8px 24px;white-space:nowrap;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.c{margin-top:26px;font-size:50px;white-space:nowrap;font-weight:800;color:#FFD34D;text-shadow:0 4px 14px #000}
+</style></head><body><img id="bg" src="bg-a.jpg"><div class="g"></div>
+<div class="t"><div class="a">టిఫిన్ సెంటర్<br><span>నిజంగా</span></div><div class="b">ఎంత సంపాదిస్తుంది?</div><div class="c">₹40 ప్లేట్ లెక్క</div></div>
+<script>const b=new URLSearchParams(location.search).get("bg");if(b)document.getElementById("bg").src=b;const x=new URLSearchParams(location.search).get("x");if(x){const i=document.getElementById("bg");i.style.width=(1280+ +x)+"px";i.style.left=(-x)+"px";}</script></body></html>

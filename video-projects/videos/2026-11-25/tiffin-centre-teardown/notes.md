@@ -99,3 +99,19 @@ The general lessons are in `video-editor/docs/EXPLAINER_PLAYBOOK.md`; this is wh
   the split shifted later scene ids, which are part of the narration cache key). Previous cut kept as `_v4_flat-charts_2026-11-26.mp4`. The 720p share copy is still the v4 cut.
 - Known weak spots: iso charts fill ~40–45 % of the 16:9 width; the waterfall is cramped; scene 11's fill starts
   at 0.4 s rather than on "మిగులుతున్నాయి". Not yet watched end to end by the owner.
+
+## 2026-12-01: 3–5 min rebuild (owner) → v6 final
+
+- Script cut from 23 scenes / 8:22 to 11 scenes / 4:02 (old script `script_v1_8min.md`); English on-screen labels,
+  Telugu hook/headlines/pills/stamps/end card; text animations (tags, counters, stamp, pill). Sarvam 0 flags,
+  agy script 10/10 fixes (Bengaluru rent is lower than Hyderabad, not higher). Owner approved the script.
+- Gate 4: every present-day shot is real video (9 new Pexels clips + 3 real clips from the old cut); agy 3 rounds
+  (`review/agy_shots_2026-12-01.md`). No AI stills left in the video.
+- LPG: 1 Dec revision +₹20 in Delhi, no Hyderabad figure yet; kept ₹3,081 (≈ ₹8/day), see research.md.
+- Render job `tiffin-short-v1`: voice $0.249 (only spend); v1 → v6, agy on v1, v4, v5, v6 (`review/agy_render_v1_2026-12-01.md`).
+  Engine fix found here: one-word orphan caption cues (video-editor srt.py / captions timing.py).
+- **Final = v6** `tiffin-centre-teardown.mp4` (4:02, −14.0 LUFS) + `_share_720p.mp4` + `.te.srt`. The 8:22 cut that is
+  scheduled in Studio (`URoi5s_zDH4`, 6 Dec 18:00) is kept as `tiffin-centre-teardown_8min_scheduled.mp4`.
+- Open (owner): watch v6 with sound; decide whether to swap the scheduled upload (YouTube can't replace a file:
+  upload the new cut, move schedule/playlist/thumbnail/end screen to it, delete or unschedule the old one);
+  new chapters for publish.yaml (old ones are for 8:22).
