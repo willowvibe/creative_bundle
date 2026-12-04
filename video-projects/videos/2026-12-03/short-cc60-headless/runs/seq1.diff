@@ -1,0 +1,235 @@
+diff --git a/shop/cart.py b/shop/cart.py
+index 7d3a151..c2a9cb8 100644
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -1,5 +1,7 @@
+ def subtotal(items):
++    """Return the cart total: sum of price times quantity, rounded to 2 places."""
+     return round(sum(p * q for p, q in items), 2)
+ 
+ def count(items):
++    """Return the total number of units across all cart items."""
+     return sum(q for _, q in items)
+diff --git a/shop/coupons.py b/shop/coupons.py
+index 4e1ae2e..0aa55b8 100644
+--- a/shop/coupons.py
++++ b/shop/coupons.py
+@@ -1,5 +1,7 @@
+ def is_valid(code, valid):
++    """Return True if the normalised coupon code is in the set of valid codes."""
+     return code.strip().upper() in valid
+ 
+ def normalise(code):
++    """Strip surrounding whitespace and uppercase a coupon code."""
+     return code.strip().upper()
+diff --git a/shop/dates.py b/shop/dates.py
+index aa681cb..630b911 100644
+--- a/shop/dates.py
++++ b/shop/dates.py
+@@ -1,7 +1,9 @@
+ from datetime import date, timedelta
+ 
+ def delivery_date(order_day, days):
++    """Return the date that is `days` calendar days after `order_day`."""
+     return order_day + timedelta(days=days)
+ 
+ def is_weekend(d):
++    """Return True if date `d` falls on a Saturday or Sunday."""
+     return d.weekday() >= 5
+diff --git a/shop/discount.py b/shop/discount.py
+index 941d28b..e2f9605 100644
+--- a/shop/discount.py
++++ b/shop/discount.py
+@@ -1,5 +1,7 @@
+ def percent_off(total, pct):
++    """Return the total after taking a percentage off, rounded to cents."""
+     return round(total * (1 - pct / 100), 2)
+ 
+ def flat_off(total, off):
++    """Return the total after subtracting a flat amount, floored at zero and rounded to cents."""
+     return max(0.0, round(total - off, 2))
+diff --git a/shop/emails.py b/shop/emails.py
+index 741cc46..cd9df9a 100644
+--- a/shop/emails.py
++++ b/shop/emails.py
+@@ -1,3 +1,4 @@
+ def mask(email):
++    """Mask the local part of an email address, keeping its first two characters and domain."""
+     name, _, domain = email.partition('@')
+     return name[:2] + '***@' + domain
+diff --git a/shop/invoice.py b/shop/invoice.py
+index 8e568cd..9d79af8 100644
+--- a/shop/invoice.py
++++ b/shop/invoice.py
+@@ -1,5 +1,7 @@
+ def line(name, qty, price):
++    """Format a single invoice line item as a fixed-width row."""
+     return f"{name:<20}{qty:>3} x {price:>8.2f}"
+ 
+ def total_line(total):
++    """Format the invoice total as a fixed-width row."""
+     return f"{'TOTAL':<26}{total:>8.2f}"
+diff --git a/shop/loyalty.py b/shop/loyalty.py
+index b269a4d..5a74cac 100644
+--- a/shop/loyalty.py
++++ b/shop/loyalty.py
+@@ -1,5 +1,7 @@
+ def points(amount):
++    """Return the loyalty points earned for an amount, at one point per 100 units."""
+     return int(amount // 100)
+ 
+ def redeem(points_have, points_use):
++    """Return the points remaining after redeeming points_use, never below zero."""
+     return max(0, points_have - points_use)
+diff --git a/shop/money.py b/shop/money.py
+index a86a0ca..d1e5db7 100644
+--- a/shop/money.py
++++ b/shop/money.py
+@@ -1,5 +1,7 @@
+ def to_paise(rupees):
++    """Convert an amount in rupees to whole paise, rounding to the nearest paise."""
+     return round(rupees * 100)
+ 
+ def from_paise(paise):
++    """Convert an amount in paise to rupees as a float."""
+     return paise / 100
+diff --git a/shop/orders.py b/shop/orders.py
+index 556a944..00b10cb 100644
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -1,5 +1,7 @@
+ def order_id(n):
++    """Format an integer order number as a zero-padded ORD-###### identifier."""
+     return f"ORD-{n:06d}"
+ 
+ def parse_id(oid):
++    """Extract the integer order number from an ORD-###### identifier."""
+     return int(oid.split('-')[1])
+diff --git a/shop/phone.py b/shop/phone.py
+index 55c9706..3a9bde7 100644
+--- a/shop/phone.py
++++ b/shop/phone.py
+@@ -1,6 +1,8 @@
+ def clean(number):
++    """Return the last 10 digits of the number, stripping all non-digit characters."""
+     digits = ''.join(c for c in number if c.isdigit())
+     return digits[-10:]
+ 
+ def is_mobile(number):
++    """Return True if the cleaned number is 10 digits long and starts with 6, 7, 8, or 9."""
+     return len(clean(number)) == 10 and clean(number)[0] in '6789'
+diff --git a/shop/pincode.py b/shop/pincode.py
+index 687898b..aa74081 100644
+--- a/shop/pincode.py
++++ b/shop/pincode.py
+@@ -1,5 +1,7 @@
+ def is_valid(pin):
++    """Return True if pin is a 6-digit numeric string that does not start with 0."""
+     return len(pin) == 6 and pin.isdigit() and pin[0] != '0'
+ 
+ def region(pin):
++    """Return the first digit of pin as an int, identifying its postal region."""
+     return int(pin[0])
+diff --git a/shop/ratings.py b/shop/ratings.py
+index 57a5e48..5ca96d8 100644
+--- a/shop/ratings.py
++++ b/shop/ratings.py
+@@ -1,5 +1,7 @@
+ def average(stars):
++    """Return the mean star rating rounded to one decimal, or 0.0 if there are no ratings."""
+     return round(sum(stars) / len(stars), 1) if stars else 0.0
+ 
+ def histogram(stars):
++    """Return a dict mapping each star value from 1 to 5 to how many ratings equal it."""
+     return {s: stars.count(s) for s in range(1, 6)}
+diff --git a/shop/refunds.py b/shop/refunds.py
+index f6323c6..b9ddec4 100644
+--- a/shop/refunds.py
++++ b/shop/refunds.py
+@@ -1,5 +1,7 @@
+ def refundable(days_since, limit=7):
++    """Return True if an order is within the refund window of `limit` days."""
+     return days_since <= limit
+ 
+ def refund_amount(paid, restocking=0.1):
++    """Return the refund owed after deducting the `restocking` fraction from `paid`, rounded to cents."""
+     return round(paid * (1 - restocking), 2)
+diff --git a/shop/report.py b/shop/report.py
+index 54534d7..38c77e1 100644
+--- a/shop/report.py
++++ b/shop/report.py
+@@ -1,6 +1,8 @@
+ def daily_total(orders):
++    """Return the sum of order totals, rounded to two decimal places."""
+     return round(sum(o['total'] for o in orders), 2)
+ 
+ def best_seller(orders):
++    """Return the most frequently ordered item name, or None if there are no orders."""
+     names = [o['item'] for o in orders]
+     return max(set(names), key=names.count) if names else None
+diff --git a/shop/search.py b/shop/search.py
+index 9b4defc..0019db7 100644
+--- a/shop/search.py
++++ b/shop/search.py
+@@ -1,5 +1,7 @@
+ def matches(query, name):
++    """Return True if query appears in name, ignoring case."""
+     return query.lower() in name.lower()
+ 
+ def filter_names(query, names):
++    """Return the names that contain query, ignoring case."""
+     return [n for n in names if matches(query, n)]
+diff --git a/shop/shipping.py b/shop/shipping.py
+index c1f91d0..ae76649 100644
+--- a/shop/shipping.py
++++ b/shop/shipping.py
+@@ -1,3 +1,4 @@
+ def fee(weight_kg, express=False):
++    """Return the shipping fee for a parcel, doubled when express is requested."""
+     base = 40 if weight_kg <= 1 else 40 + 20 * (weight_kg - 1)
+     return base * (2 if express else 1)
+diff --git a/shop/sizes.py b/shop/sizes.py
+index 1245709..d81b423 100644
+--- a/shop/sizes.py
++++ b/shop/sizes.py
+@@ -1,5 +1,6 @@
+ SIZES = ['XS', 'S', 'M', 'L', 'XL']
+ 
+ def next_size(size):
++    """Return the next larger size in SIZES, capping at the largest size."""
+     i = SIZES.index(size)
+     return SIZES[min(i + 1, len(SIZES) - 1)]
+diff --git a/shop/slug.py b/shop/slug.py
+index b31b7ed..e13f860 100644
+--- a/shop/slug.py
++++ b/shop/slug.py
+@@ -1,3 +1,4 @@
+ def slugify(text):
++    """Convert text to a lowercase, hyphen-separated URL slug."""
+     out = ''.join(c.lower() if c.isalnum() else '-' for c in text)
+     return '-'.join(p for p in out.split('-') if p)
+diff --git a/shop/stock.py b/shop/stock.py
+index 4e96877..755216b 100644
+--- a/shop/stock.py
++++ b/shop/stock.py
+@@ -1,6 +1,8 @@
+ def available(stock, sku, qty):
++    """Return True if at least qty units of sku are in stock."""
+     return stock.get(sku, 0) >= qty
+ 
+ def reserve(stock, sku, qty):
++    """Subtract qty units of sku from stock and return the remaining count."""
+     stock[sku] = stock.get(sku, 0) - qty
+     return stock[sku]
+diff --git a/shop/tax.py b/shop/tax.py
+index 6fb3212..7929c7a 100644
+--- a/shop/tax.py
++++ b/shop/tax.py
+@@ -1,5 +1,7 @@
+ def gst(amount, rate=0.18):
++    """Return the GST owed on an amount at the given rate, rounded to 2 decimals."""
+     return round(amount * rate, 2)
+ 
+ def with_gst(amount, rate=0.18):
++    """Return the amount plus GST at the given rate, rounded to 2 decimals."""
+     return round(amount + gst(amount, rate), 2)

@@ -1,0 +1,7 @@
+$ uv python install 3.15
+Downloading cpython-3.15.2-linux-x86_64-gnu (download) (36.5MiB)
+ Downloaded cpython-3.15.2-linux-x86_64-gnu (download)
+Extracting cpython-3.15.2-linux-x86_64-gnu (extract) (36.5MiB)
+ Extracted cpython-3.15.2-linux-x86_64-gnu (extract)
+Installed Python 3.15.2 in 4.02s
+ + cpython-3.15.2-linux-x86_64-gnu

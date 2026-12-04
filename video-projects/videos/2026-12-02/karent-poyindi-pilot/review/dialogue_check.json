@@ -1,0 +1,63 @@
+{
+ "model": "sarvam-105b-conversations",
+ "runs": [
+  {
+   "run": 1,
+   "text": "[\n  {\n    \"id\": \"s03_line\",\n    \"problem\": \"The mother sounds too abrupt and instructional, missing natural softening words expected in a calm maternal tone.\",\n    \"rewrite\": \"అరవొద్దు చిన్నా, ఆ లాంతరు తీసుకురా. అగ్గిపెట్టె అక్కడే ఉందిలే.\"\n  },\n  {\n    \"id\": \"s12_line\",\n    \"problem\": \"The mother uses a formal imperative 'తినండి' which is too respectful for a mother speaking to her own children.\",\n    \"rewrite\": \"సరే సరే, గొడవ పడకండి. ఇద్దరూ చెరో సగం తినేయండి.\"\n  }\n]",
+   "flags": [
+    {
+     "id": "s03_line",
+     "problem": "The mother sounds too abrupt and instructional, missing natural softening words expected in a calm maternal tone.",
+     "rewrite": "అరవొద్దు చిన్నా, ఆ లాంతరు తీసుకురా. అగ్గిపెట్టె అక్కడే ఉందిలే."
+    },
+    {
+     "id": "s12_line",
+     "problem": "The mother uses a formal imperative 'తినండి' which is too respectful for a mother speaking to her own children.",
+     "rewrite": "సరే సరే, గొడవ పడకండి. ఇద్దరూ చెరో సగం తినేయండి."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "text": "[\n  {\n    \"id\": \"s03_line\",\n    \"problem\": \"The phrase 'అగ్గిపెట్టె' is too bookish and clipped for a 1990s small-town mother speaking to her child.\",\n    \"rewrite\": \"అగ్గిపెట్టె అక్కడే ఉంది బాబూ.\"\n  },\n  {\n    \"id\": \"s07_line\",\n    \"problem\": \"The phrase 'మేడ మీదకి' is unnatural; native speakers usually say 'మేడ మీదకు' or simply 'పైకప్పు మీదకు'.\",\n    \"rewrite\": \"లోపల భలే ఉక్కపోతగా ఉంది. రండి, పైకప్పు మీదకు వెళ్దాం.\"\n  },\n  {\n    \"id\": \"s12_line\",\n    \"problem\": \"Telling a 6-year-old to 'eat half' ('తినండి') is too formal and respectful; a mother would use the intimate plural or singular imperative.\",\n    \"rewrite\": \"సరే సరే, గొడవ పడకండి. ఇద్దరూ చెరో సగం తినేయండి.\"\n  },\n  {\n    \"id\": \"s16_vo\",\n    \"problem\": \"The English phrase 'Tell us in the comments' is translated too literally and sounds like a direct English translation rather than natural Telugu social media phrasing.\",\n    \"rewrite\": \"మీ చిన్నప్పుడు కరెంట్ పోతే ఇంట్లో ఏం చేసేవాళ్ళు? కింద కామెంట్స్‌లో చెప్పండి.\"\n  }\n]",
+   "flags": [
+    {
+     "id": "s03_line",
+     "problem": "The phrase 'అగ్గిపెట్టె' is too bookish and clipped for a 1990s small-town mother speaking to her child.",
+     "rewrite": "అగ్గిపెట్టె అక్కడే ఉంది బాబూ."
+    },
+    {
+     "id": "s07_line",
+     "problem": "The phrase 'మేడ మీదకి' is unnatural; native speakers usually say 'మేడ మీదకు' or simply 'పైకప్పు మీదకు'.",
+     "rewrite": "లోపల భలే ఉక్కపోతగా ఉంది. రండి, పైకప్పు మీదకు వెళ్దాం."
+    },
+    {
+     "id": "s12_line",
+     "problem": "Telling a 6-year-old to 'eat half' ('తినండి') is too formal and respectful; a mother would use the intimate plural or singular imperative.",
+     "rewrite": "సరే సరే, గొడవ పడకండి. ఇద్దరూ చెరో సగం తినేయండి."
+    },
+    {
+     "id": "s16_vo",
+     "problem": "The English phrase 'Tell us in the comments' is translated too literally and sounds like a direct English translation rather than natural Telugu social media phrasing.",
+     "rewrite": "మీ చిన్నప్పుడు కరెంట్ పోతే ఇంట్లో ఏం చేసేవాళ్ళు? కింద కామెంట్స్‌లో చెప్పండి."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "text": "[\n  {\n    \"id\": \"s07_line\",\n    \"problem\": \"The phrase 'మేడ మీదకి వెళ్దాం' sounds slightly bookish and translated; in everyday Telangana/Andhra home Telugu, people usually say 'మేడ మీదకు వెళ్దాం' or simply 'మేడ మీదకు పోదాం'.\",\n    \"rewrite\": \"లోపల భలే ఉక్కపోతగా ఉంది. రండి, మేడ మీదకు పోదాం.\"\n  }\n]",
+   "flags": [
+    {
+     "id": "s07_line",
+     "problem": "The phrase 'మేడ మీదకి వెళ్దాం' sounds slightly bookish and translated; in everyday Telangana/Andhra home Telugu, people usually say 'మేడ మీదకు వెళ్దాం' or simply 'మేడ మీదకు పోదాం'.",
+     "rewrite": "లోపల భలే ఉక్కపోతగా ఉంది. రండి, మేడ మీదకు పోదాం."
+    }
+   ]
+  }
+ ],
+ "kept": [
+  "s03_line",
+  "s07_line",
+  "s12_line"
+ ]
+}

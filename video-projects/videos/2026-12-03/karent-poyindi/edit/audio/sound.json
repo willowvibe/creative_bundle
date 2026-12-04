@@ -1,0 +1,72 @@
+{
+ "sfx": {
+  "dog_far": {
+   "prompt": "A single dog barking a few times far away in a quiet Indian town at night",
+   "seconds": 4
+  },
+  "popu": {
+   "prompt": "Mustard seeds crackling and popping in hot oil in a small iron ladle, then poured into dal with a sizzle burst",
+   "seconds": 5
+  },
+  "oil_drip": {
+   "prompt": "A slotted ladle lifting fried papads out of hot oil, oil dripping back, a light crisp clatter on a steel plate",
+   "seconds": 4
+  },
+  "crunch": {
+   "prompt": "A little girl taking a crunchy bite of a crispy papad, then a tiny giggle",
+   "seconds": 3
+  },
+  "stairs": {
+   "prompt": "Bare feet climbing concrete stairs, steel vessels gently clinking",
+   "seconds": 5
+  },
+  "splash_hiss": {
+   "prompt": "Water splashed by hand onto hot concrete, a soft sizzling hiss",
+   "seconds": 4
+  },
+  "mat_unroll": {
+   "prompt": "A straw mat being unrolled on a concrete floor, then a steel jug set down",
+   "seconds": 4
+  },
+  "radio_far": {
+   "prompt": "A distant old transistor radio playing indistinct talk and faint music, heard across rooftops at night",
+   "seconds": 8
+  },
+  "kids_far": {
+   "prompt": "Children laughing and calling playfully far away across rooftops at night",
+   "seconds": 6
+  },
+  "cycle_bell": {
+   "prompt": "A bicycle bell ringing twice in a street far below",
+   "seconds": 2
+  },
+  "chewing": {
+   "prompt": "A little girl chewing happily, then a soft giggle",
+   "seconds": 3
+  },
+  "gasp_gulp": {
+   "prompt": "A boy gasping at spicy food, then gulping water from a steel tumbler",
+   "seconds": 4
+  },
+  "moths": {
+   "prompt": "Moths fluttering softly around a lantern, quiet crickets",
+   "seconds": 5
+  },
+  "mosquito": {
+   "prompt": "A single mosquito whine passing by and fading away",
+   "seconds": 3
+  },
+  "train_far": {
+   "prompt": "A distant train horn and a faint rumble across the night",
+   "seconds": 6
+  },
+  "hum": {
+   "prompt": "A woman softly humming a gentle South Indian lullaby melody, wordless, close and intimate",
+   "seconds": 7
+  },
+  "sheet_flap": {
+   "prompt": "A light cotton bedsheet being shaken out and draped softly",
+   "seconds": 2
+  }
+ }
+}

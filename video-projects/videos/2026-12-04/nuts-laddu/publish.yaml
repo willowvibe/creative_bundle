@@ -1,0 +1,63 @@
+# 2026-12-04: owner approved v2 ("looks good, continue") and asked for a channel watermark (v3 adds it).
+# Recipe from the owner's own footage, not a money long, so the 2-economics-longs/month cap doesn't apply.
+# Slot PROPOSED (owner: upload later, 2026-12-04): Sun 13 Dec 2026 18:00 IST (free Sunday between tiffin 6 Dec and biryani 20 Dec).
+# Studio: altered/synthetic content = Yes (AI voice + AI-enhanced thumbnail).
+# Upload goes through Studio in the owner's Chrome (the owner drags the master .mp4 in).
+video: nuts-laddu.mp4
+title: "Protein Bomb లడ్డూ 💪 Sugar లేకుండా, 10 రకాల Dry Fruits | No-Sugar Dry Fruits Laddu"
+description: |
+  Protein Bomb లడ్డూ! Sugar లేకుండా, అంతా బెల్లం తీపే — ఒక్క లడ్డూలో బాదం, పల్లీలు, జీడిపప్పు, మఖానా, చియా సీడ్స్, నల్ల నువ్వులతో పాటు పది రకాలు. ఇంట్లోనే ఈజీగా.
+  No sugar, only jaggery: a dry fruits and nuts laddu with 10 ingredients, every one dry-roasted separately, ground coarse and bound with melted jaggery.
+
+  ⏱️ Chapters
+  0:00 Sugar లేని లడ్డూ — No-sugar laddu
+  0:12 కావాల్సినవి — Ingredients
+  0:27 బాదం నానబెట్టి, తొక్క తీయడం — Soak and peel almonds
+  0:54 ఒక్కొక్కటి విడిగా dry roast — Dry roast, one by one
+  2:06 బరకగా grind, నల్ల నువ్వులు — Grind coarse, black sesame
+  2:32 నెయ్యి, ఎండు కొబ్బరి — Ghee and dry coconut
+  2:44 బెల్లం కరిగించడం — Melt the jaggery
+  3:01 కలిపి, ఉండలు చుట్టడం — Mix and shape
+  3:28 Ready!
+
+  🥜 కావాల్సినవి / Ingredients
+  బాదం (almonds), పల్లీలు (peanuts), గుమ్మడి గింజలు (pumpkin seeds), సన్‌ఫ్లవర్ సీడ్స్ (sunflower seeds), చియా సీడ్స్ (chia seeds), జీడిపప్పు (cashews), అటుకులు (poha), మఖానా (makhana), నల్ల నువ్వులు (black sesame), ఎండు కొబ్బరి (dry coconut), నెయ్యి (ghee), బెల్లం (jaggery).
+
+  Narration: AI voice (ElevenLabs) of the channel owner's own voice. All footage: our own kitchen. Thumbnail: AI-enhanced from our own photos.
+
+  మీరు ఏ dry fruits వేస్తారు? కామెంట్‌లో చెప్పండి 👇
+
+  #ProteinLaddu #DryFruitsLaddu #NoSugar #JaggeryLaddu #HealthySnacks #TeluguRecipes #DeveeKitchen
+language: te
+synthetic_media: true   # AI voice (cloned owner voice) — same as other DeveeKitchen longs
+captions:
+  te: nuts-laddu.te.srt
+youtube:
+  account: deveekitchen
+  kind: long
+  playlists:
+    - "Healthy recipes"   # existing legacy playlist (channel kit §2.4)
+  tags:
+    - protein laddu
+    - protein bomb laddu
+    - sugar free laddu
+    - ప్రోటీన్ లడ్డూ
+    - dry fruits laddu
+    - dry fruits laddu without sugar
+    - nuts laddu
+    - jaggery laddu
+    - no sugar laddu
+    - healthy laddu recipe
+    - makhana laddu
+    - dry fruits laddu telugu
+    - laddu recipe in telugu
+    - డ్రై ఫ్రూట్స్ లడ్డూ
+    - బెల్లం లడ్డూ
+    - తెలుగు వంటలు
+    - deveekitchen
+    - devee kitchen
+  category: 26
+  made_for_kids: false
+  privacy: private
+  publish_at: "2026-12-13T18:00:00+05:30"   # PROPOSED, owner to confirm
+  thumbnail: thumb/thumbnail-a.jpg   # owner pick 2026-12-04 (agy also picked A)

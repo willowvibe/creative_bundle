@@ -1,0 +1,11 @@
+{
+ "prompt": "Keep these exact laddus from the reference photo (same shape, texture, visible nuts, seeds and coconut). Restyle as a premium food-photography hero shot: four or five laddus stacked on a dark rustic wooden board, a few loose almonds, cashews, pumpkin seeds and a small piece of jaggery scattered beside them, warm golden side light, shallow depth of field, rich warm colours. Place the subject on the LEFT 55% of a 16:9 frame; the RIGHT 45% is a plain, dark warm-charcoal background with soft shadow and nothing on it, for text later. Photorealistic, appetising, crisp at small size. No people, no hands, no text, no letters, no numbers, no logos, no watermark.",
+ "model": "nano-banana-2.1",
+ "reference_images": [
+  "/home/harish/Videos/nuts and dry fruits laddu/PXL_20260609_121240403.jpg"
+ ],
+ "model_kwargs": {
+  "size": "16:9",
+  "resolution": "2K"
+ }
+}

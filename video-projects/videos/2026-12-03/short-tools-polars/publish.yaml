@@ -1,0 +1,42 @@
+# Python, decoded · Tools #3 (Shorts). Upload manifest for social-engine; channel @pythondecoder101.
+# NOT uploaded. Waits for the owner's yes. Plan: docs/superpowers/specs/2026-12-03-pythondecoder-december-shorts.md.
+video: out/tools_polars.mp4   # 1080x1920, 55.3 s, -15 LUFS; v3 after agy QA x2; make_short.py from runs/race-20261203-220748.jsonl
+title: "Polars Was 2× Faster Than pandas. One Word Made It 3.7×. #shorts"
+description: |
+  Same 1 GB CSV (17 million orders), same question (revenue per city, top 10), 10 runs each on a quiet laptop.
+
+  - pandas read_csv + groupby: 0.93 to 0.98 s, 3.12 GB of RAM.
+  - Polars read_csv + group_by: 0.49 to 0.54 s, 3.05 GB of RAM (about 12 cores busy; pandas used about 4).
+  - Polars scan_csv ... .collect(): 0.25 to 0.28 s, 1.20 to 1.21 GB of RAM.
+  All three gave the same top 10, down to the paisa.
+
+  The one word: read_csv → scan_csv (0.52 s → 0.26 s, 2× on its own; 3.7× against pandas). scan_csv is lazy: nothing runs until .collect(), so Polars plans the whole query first. Its plan says "PROJECT 2/7 COLUMNS": it keeps only the two columns the question needs (the CSV is still scanned row by row).
+
+  Ryzen 7 7735HS (16 threads), file already in the page cache, import time not counted. polars 2.2.0, pandas 3.1.2 with pyarrow 26.0.1, Python 3.15. DuckDB on the same file took 0.50 s (Tools #1). Your numbers will differ.
+
+  Python, decoded: one practical Python tool per Short. Next: Ruff against flake8.
+
+  #python #polars #pandas #dataengineering #shorts
+language: en
+synthetic_media: false  # channel rule: own voice clone + real data/screens → no disclosure
+captions:
+  en: out/tools_polars.en.srt
+youtube:
+  account: python-decoder
+  kind: short
+  tags:
+    - polars
+    - polars vs pandas
+    - pandas
+    - scan_csv
+    - polars lazy
+    - python data analysis
+    - large csv python
+    - data engineering
+    - python decoder
+  category: 28
+  made_for_kids: false
+  privacy: private
+  publish_at: "2026-12-22T18:30:00+05:30"   # Tue 22 Dec, 6:30 PM IST (December plan's Tuesday Tools slot)
+  playlists:
+    - Python, decoded

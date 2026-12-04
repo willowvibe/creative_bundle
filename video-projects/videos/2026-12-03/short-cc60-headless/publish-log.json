@@ -1,0 +1,22 @@
+{
+  "youtube": {
+    "account": "python-decoder",
+    "id": "afpSpDeHI-4",
+    "url": "https://youtube.com/shorts/afpSpDeHI-4",
+    "via": "browser",
+    "published_at": "2026-12-04T05:43:31.142051+00:00",
+    "history": [
+      {
+        "action": "publish",
+        "at": "2026-12-04T05:43:31.142051+00:00",
+        "changed": [
+          "publish"
+        ],
+        "warnings": [
+          "real ID read from the Studio list; scheduled 18 Dec 2026 18:30 IST (GMT+0530), playlist 'Claude Code in 60s', tags and manual English captions set in Studio over CDP (4 Dec)"
+        ]
+      }
+    ],
+    "caption_hashes": {}
+  }
+}

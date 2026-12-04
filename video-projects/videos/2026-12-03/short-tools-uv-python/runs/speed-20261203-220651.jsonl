@@ -1,0 +1,5 @@
+{"date":"2026-12-03T22:06:51+05:30","load":"1.78 1.38 1.32","cpu":"AMD Ryzen 7 7735HS with Radeon Graphics"}
+{"python": "3.12.16", "scale": 20, "task_median_s": {"nbody": 0.504, "words": 0.5, "fib": 0.162, "objects": 0.523, "sort": 1.193}, "median_s": 2.8912, "rounds": [2.8912, 2.8738, 2.9883]}
+{"python": "3.15.2", "scale": 20, "task_median_s": {"nbody": 0.508, "words": 0.455, "fib": 0.11, "objects": 0.339, "sort": 1.153}, "median_s": 2.5566, "rounds": [2.5566, 2.5536, 2.5908]}
+{"python": "3.12.16", "scale": 20, "task_median_s": {"nbody": 0.504, "words": 0.501, "fib": 0.161, "objects": 0.526, "sort": 1.192}, "median_s": 2.8887, "rounds": [2.8887, 2.9697, 2.8643]}
+{"python": "3.15.2", "scale": 20, "task_median_s": {"nbody": 0.504, "words": 0.458, "fib": 0.113, "objects": 0.34, "sort": 1.184}, "median_s": 2.6066, "rounds": [2.6067, 2.6066, 2.5858]}

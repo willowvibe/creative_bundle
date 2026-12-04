@@ -1,0 +1,22 @@
+{
+  "youtube": {
+    "account": "python-decoder",
+    "id": "n_jcvUSstuc",
+    "url": "https://youtu.be/n_jcvUSstuc",
+    "via": "browser",
+    "published_at": "2026-12-04T05:49:46.188866+00:00",
+    "history": [
+      {
+        "action": "publish",
+        "at": "2026-12-04T05:49:46.188866+00:00",
+        "changed": [
+          "publish"
+        ],
+        "warnings": [
+          "real ID read from the Studio list; scheduled 19 Dec 2026 18:30 IST (GMT+0530), playlist 'Modern Python 2026', 10 tags, thumbnail upi_06 (driver), manual captions published as the 'English (India)' track (video language) via Edit subtitles → Publish once processing finished; verified on the watch page (captionTracks en-IN manual), all in Studio over CDP (4 Dec)"
+        ]
+      }
+    ],
+    "caption_hashes": {}
+  }
+}

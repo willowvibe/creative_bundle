@@ -1,0 +1,13 @@
+Claude Code ignored four of my five team rules. Twelve lines of Markdown fixed it, and I never asked.
+
+Same prompt both times: add a Fahrenheit to Celsius helper. Top: no skill. Bottom: one skill file.
+
+Without it, Claude did a good job. A typed function, a test, the README. But it can't know our rules. No doctest. No rounding. One out of five.
+
+With the skill, Claude found it on its own, loaded it, and followed every rule. Five out of five, in both runs. Thirty-seven point eight, not thirty-seven point seven seven seven seven.
+
+A skill is a folder with one file: SKILL dot M D. A name, a one-line description, then your rules. Claude only reads the description until a task matches.
+
+The catch: nine turns instead of four. About three cents more per task.
+
+Put your team's rules in a skill. Next: a hook that stops Claude committing secrets.

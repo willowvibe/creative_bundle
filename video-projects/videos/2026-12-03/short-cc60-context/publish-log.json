@@ -1,0 +1,20 @@
+{
+  "youtube": {
+    "account": "python-decoder",
+    "id": "Iem-zEzsvfU",
+    "url": "https://youtube.com/shorts/Iem-zEzsvfU",
+    "via": "browser",
+    "published_at": "2026-12-04T13:00:00+00:00",
+    "history": [
+      {
+        "action": "publish",
+        "at": "2026-12-03",
+        "changed": ["publish"],
+        "warnings": [
+          "driver could not read the uploaded video id (saved as private draft); ID read from the Shorts list; scheduled 4 Dec 18:30 IST (GMT+0530), playlist 'Claude Code in 60s', 9 tags and manual English captions set in Studio over CDP"
+        ]
+      }
+    ],
+    "caption_hashes": {}
+  }
+}

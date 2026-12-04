@@ -1,0 +1,54 @@
+{
+ "sfx": {
+  "fan_hum": {
+   "prompt": "Old ceiling fan humming and ticking slowly in a small room at night, steady, no music",
+   "seconds": 6
+  },
+  "power_off": {
+   "prompt": "Ceiling fan and electric hum suddenly cut off in a power failure, the fan winds down to silence",
+   "seconds": 3
+  },
+  "crickets": {
+   "prompt": "Calm Indian village night ambience, crickets and distant frogs, very gentle breeze, no voices",
+   "seconds": 22
+  },
+  "stove_hiss": {
+   "prompt": "Kerosene pressure stove burning with a steady soft roaring hiss, close up",
+   "seconds": 6
+  },
+  "stove_pump": {
+   "prompt": "Two quick pumps of a brass kerosene stove plunger, then the flame roars louder",
+   "seconds": 4
+  },
+  "match": {
+   "prompt": "A single wooden match struck and flaring alight, then a small oil lamp wick catching fire",
+   "seconds": 3
+  },
+  "sizzle": {
+   "prompt": "Papad frying in hot oil in an iron pan, soft crackling sizzle only, no metal clinks, no utensil sounds",
+   "seconds": 6
+  },
+  "ladle": {
+   "prompt": "Steel ladle scooping cooked rice from a steel pot and tapping onto a steel plate",
+   "seconds": 3
+  },
+  "palm_fan": {
+   "prompt": "Slow soft whoosh of a hand-held palm leaf fan waving back and forth",
+   "seconds": 5
+  },
+  "lights_on": {
+   "prompt": "Distant electricity coming back on across a village at night: a tube light flickering and buzzing on",
+   "seconds": 4
+  },
+  "kids_groan": {
+   "prompt": "Children on a rooftop at night groaning playfully in disappointment, short",
+   "seconds": 2
+  }
+ },
+ "music": {
+  "task_id": "AYLKOML2HY2J9EVP",
+  "prompt": "Instrumental nostalgic lullaby for a 1990s South Indian village family night under the moon. Soft bansuri flute and gentle veena over a warm tanpura drone, very light hand percussion, tender, cozy, unhurried, a little playful. Quiet and spacious so dialogue sits on top. No vocals.",
+  "file": "music_bed.wav",
+  "credits": 20.0
+ }
+}

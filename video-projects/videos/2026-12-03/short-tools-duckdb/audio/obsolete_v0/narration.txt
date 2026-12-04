@@ -1,0 +1,13 @@
+pandas took twenty-eight seconds and three gigabytes of RAM on my one gigabyte CSV. DuckDB took six point six seconds, and under one gigabyte. Same answer.
+
+The file: seventeen million orders. The question: revenue per city, top ten.
+
+Top: pandas. Read the whole file into memory, then group by. Bottom: DuckDB. One line of SQL, run straight on the CSV. No database server. Just install duckdb.
+
+Both give the same top ten, down to the paisa.
+
+Why the gap? pandas parses on one core and loads all seven columns. DuckDB uses every core, and keeps only the two columns the query needs.
+
+The pandas fix is usecols. RAM drops under one gigabyte, but it still took thirty seconds.
+
+Three runs each, on my laptop. Your numbers will differ. Next: Python three fifteen next to three twelve, with uv.

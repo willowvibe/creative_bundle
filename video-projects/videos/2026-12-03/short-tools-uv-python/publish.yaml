@@ -1,0 +1,43 @@
+# Python, decoded · Tools #2 (Shorts). Upload manifest for social-engine; channel @pythondecoder101.
+# NOT uploaded. Waits for the owner's yes. Plan: docs/superpowers/specs/2026-12-03-pythondecoder-december-shorts.md.
+# Related video: the uv long (_kHwgFG5Ce8, public Sat 12 Dec) - set it in Studio after upload.
+video: out/tools_uv_python.mp4   # 1080x1920, 55.4 s, -15 LUFS; make_short.py from the logged runs in runs/ (v2, after agy QA)
+title: "Python 3.15 Ran My Script 13% Faster. Installing It Took 4 Seconds. #shorts"
+description: |
+  Same pure-Python script on Python 3.12 and 3.15, 5 pairs of runs: 2.93 s vs 2.56 s, 13% less time. 3.15 was quicker in every pair.
+  - Time saved per task: function calls 33%, objects 34%, dict counting 15%, sorting 5%.
+  - Float maths (an n-body loop): no change at all.
+
+  Installing 3.15 next to my 3.12 project: uv python install 3.15, 4.1 to 4.7 seconds in 3 cold tries, download included.
+  The project stays pinned to 3.12 (.python-version). The new lazy import runs on 3.15 and is a syntax error on 3.12.
+
+  One trap: inside a project, uv run --python 3.15 deletes the project's .venv and rebuilds it on 3.15 (and the next plain uv run rebuilds it again on 3.12). Add --isolated (or use --no-project) and the project's .venv is never touched.
+
+  My laptop (Ryzen 7 7735HS), uv 0.13.10, uv's own builds of CPython 3.12.16 and 3.15.2 (defaults: JIT off, GIL on). One small script, not a benchmark. Your numbers will differ.
+
+  Python, decoded: one practical Python tool per Short. Next: Polars against pandas on the same CSV.
+
+  #python #uv #python315 #shorts
+language: en
+synthetic_media: false  # channel rule: own voice clone + real data/screens -> no disclosure
+captions:
+  en: out/tools_uv_python.en.srt
+youtube:
+  account: python-decoder
+  kind: short
+  tags:
+    - python 3.15
+    - uv python
+    - uv python install
+    - python 3.15 vs 3.12
+    - python version manager
+    - pyenv alternative
+    - uv run isolated
+    - python performance
+    - python decoder
+  category: 28
+  made_for_kids: false
+  privacy: private
+  publish_at: "2026-12-15T18:30:00+05:30"   # Tue 15 Dec, 6:30 PM IST (December plan's Tuesday Tools slot)
+  playlists:
+    - Python, decoded

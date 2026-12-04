@@ -1,0 +1,11 @@
+Same script, two Pythons. Three twelve took about three seconds. Three fifteen took two and a half. Thirteen percent faster, in every run. Function calls got a third faster. Float maths didn't move at all.
+
+And installing three fifteen took four seconds, without touching my three twelve project.
+
+This project is pinned to three twelve. uv python install three fifteen. Four seconds, download included.
+
+The new lazy import runs on three fifteen. On the project's three twelve, it's a syntax error. The project never changed.
+
+One trap. uv run with python three fifteen, inside the project, deletes your venv and rebuilds it. Add the isolated flag, and the venv is never touched.
+
+One script, five pairs of runs, my laptop. Yours will differ. Next: Polars against pandas.

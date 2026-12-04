@@ -52,6 +52,7 @@ screen, choose the "1 video, 1 subscribe" layout and drag the elements onto the 
 
 ## Shorts (from 2026-11-30)
 
-Series, calendar and format rules: `docs/superpowers/specs/2026-11-29-pythondecoder-shorts-series.md` ("Claude Code
-in 60s" twice a week, "Python, decoded" weekly, long-video cut-downs the day after each long video). 1080×1920, no
+Series, calendar and format rules: `docs/superpowers/specs/2026-11-29-pythondecoder-shorts-series.md`; from 3 Dec
+the calendar is `docs/superpowers/specs/2026-12-03-pythondecoder-december-shorts.md` (2 a week: Tue tools/data/MCP,
+Fri "Claude Code in 60s"; cut-downs optional). 1080×1920, no
 channel intro, no avatar (screen only), result in the first frame, burned captions.

@@ -1,0 +1,42 @@
+# Claude Code in 60s #4 (Shorts). Upload manifest for social-engine; channel @pythondecoder101.
+# NOT uploaded. Waits for the owner's yes. Plan: docs/superpowers/specs/2026-12-03-pythondecoder-december-shorts.md
+# (swapped in for the secrets-hook topic, see ../short-cc60-secrets-hook/script.md).
+# Related video: the MCP long (R6XMc_unOYA) - set it in Studio after upload.
+video: out/cc60_headless.mp4   # 1080x1920, 54.6 s, -15 LUFS; v5: hook/problem/explain arc (owner note), agy QA; make_short.py from runs/ (3 logged runs)
+title: "Claude Code Documented 20 Files in 36 Seconds for 5¢ (claude -p) #shorts"
+description: |
+  20 small Python files, 36 functions, no docstrings. One bash loop running Claude Code headless (claude -p), one call per file:
+  "Add a one-line docstring to every function in $f. Edit only that file." with Haiku and only the Read and Edit tools.
+
+  - 4 at a time (xargs -P 4): 36.4 seconds, $0.054.
+  - One at a time: 135.6 s and 140.8 s (two runs), $0.052 and $0.053.
+  Every run: 36/36 functions documented, tests still pass, +36 lines / -0, 20 files changed, all inside shop/.
+
+  But read the diff: my shop counts paise, and Claude wrote "rounded to cents" three times, in every run.
+
+  Claude Code 2.1.333, Haiku 5.5; costs as Claude Code reports them (API-equivalent). A small demo repo, not a benchmark. Your numbers will differ.
+
+  Claude Code in 60s: one practical Claude Code tip per Short. #5 next: plan mode before a big change.
+language: en
+synthetic_media: false  # channel rule: own voice clone + real data/screens -> no disclosure
+captions:
+  en: out/cc60_headless.en.srt
+youtube:
+  account: python-decoder
+  kind: short
+  tags:
+    - claude code
+    - claude code headless
+    - claude -p
+    - claude code automation
+    - claude code bash
+    - ai coding
+    - docstrings
+    - claude haiku
+    - python decoder
+  category: 28
+  made_for_kids: false
+  privacy: private
+  publish_at: "2026-12-18T18:30:00+05:30"   # Fri 18 Dec, 6:30 PM IST (December plan's Friday CC60 slot)
+  playlists:
+    - Claude Code in 60s

@@ -1,0 +1,12 @@
+                    revenue
+city                       
+Lucknow    2,139,296,206.51
+Kolkata    2,137,949,206.05
+Hyderabad  2,136,161,885.17
+Chennai    2,135,733,043.58
+Delhi      2,135,715,155.97
+Bengaluru  2,135,395,259.22
+Kochi      2,134,799,245.22
+Mumbai     2,134,654,286.56
+Jaipur     2,134,418,958.62
+Chandigarh 2,133,925,238.55

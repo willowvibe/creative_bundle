@@ -1,0 +1,596 @@
+{
+  "script": "../video-projects/videos/2026-12-04/nuts-laddu/narration.md",
+  "api_url": "https://api.sarvam.ai/v1/chat/completions",
+  "model": "sarvam-105b-conversations",
+  "max_tokens": 8000,
+  "runs_requested": 3,
+  "min_votes": 2,
+  "sentences": [
+    {
+      "id": "s1.1",
+      "scene": "Scene 1 — Hook",
+      "text": "ఒక్క చెంచా sugar కూడా లేదు."
+    },
+    {
+      "id": "s1.2",
+      "scene": "Scene 1 — Hook",
+      "text": "అంతా బెల్లం తీపే."
+    },
+    {
+      "id": "s1.3",
+      "scene": "Scene 1 — Hook",
+      "text": "ఒక్క laddu లో పది రకాలు."
+    },
+    {
+      "id": "s1.4",
+      "scene": "Scene 1 — Hook",
+      "text": "Nuts, seeds అన్నీ."
+    },
+    {
+      "id": "s1.5",
+      "scene": "Scene 1 — Hook",
+      "text": "ఇంట్లోనే ఈజీగా ఎలా చేయాలో చూద్దాం."
+    },
+    {
+      "id": "s2.1",
+      "scene": "Scene 2 — అన్నీ ఒక ప్లేట్ లో",
+      "text": "బాదం, పల్లీలు, గుమ్మడి గింజలు, sunflower seeds, chia seeds."
+    },
+    {
+      "id": "s2.2",
+      "scene": "Scene 2 — అన్నీ ఒక ప్లేట్ లో",
+      "text": "జీడిపప్పు, అటుకులు, makhana, నల్ల నువ్వులు, ఎండు కొబ్బరి."
+    },
+    {
+      "id": "s2.3",
+      "scene": "Scene 2 — అన్నీ ఒక ప్లేట్ లో",
+      "text": "ఇంకా కొంచెం నెయ్యి, బెల్లం."
+    },
+    {
+      "id": "s2.4",
+      "scene": "Scene 2 — అన్నీ ఒక ప్లేట్ లో",
+      "text": "అంతే."
+    },
+    {
+      "id": "s3.1",
+      "scene": "Scene 3 — బాదం",
+      "text": "ముందు బాదం."
+    },
+    {
+      "id": "s3.2",
+      "scene": "Scene 3 — బాదం",
+      "text": "వేడి నీళ్ళలో వేసి కాసేపు నాననివ్వండి."
+    },
+    {
+      "id": "s3.3",
+      "scene": "Scene 3 — బాదం",
+      "text": "తర్వాత నీళ్ళు వంపేసి, తొక్క తీసేయండి."
+    },
+    {
+      "id": "s3.4",
+      "scene": "Scene 3 — బాదం",
+      "text": "వేళ్ళతో నొక్కితే చాలు, ఈజీగా వచ్చేస్తుంది."
+    },
+    {
+      "id": "s3.5",
+      "scene": "Scene 3 — బాదం",
+      "text": "తొక్క తీసిన బాదాన్ని కూడా కాసేపు వేయించాలి."
+    },
+    {
+      "id": "s4.1",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "ఇప్పుడు అసలు పని."
+    },
+    {
+      "id": "s4.2",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "ఒక్కొక్కటి విడిగా dry roast చేయాలి."
+    },
+    {
+      "id": "s4.3",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "నూనె, నెయ్యి ఏమీ వద్దు."
+    },
+    {
+      "id": "s4.4",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "ముందు పల్లీలు."
+    },
+    {
+      "id": "s4.5",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "Low flame మీద, కలుపుతూనే ఉండండి."
+    },
+    {
+      "id": "s4.6",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "ఎందుకు విడిగా అంటే, ఒక్కోటి ఒక్కో టైమ్ కి వేగుతుంది."
+    },
+    {
+      "id": "s4.7",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "అన్నీ కలిపి వేస్తే, కొన్ని మాడిపోతాయి, కొన్ని పచ్చిగా ఉంటాయి."
+    },
+    {
+      "id": "s4.8",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "తర్వాత గుమ్మడి గింజలు."
+    },
+    {
+      "id": "s4.9",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "Sunflower seeds."
+    },
+    {
+      "id": "s4.10",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "Chia seeds చిన్నవి కదా, త్వరగా వేగుతాయి."
+    },
+    {
+      "id": "s4.11",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "జాగ్రత్త."
+    },
+    {
+      "id": "s4.12",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "జీడిపప్పు, light golden రంగు వచ్చేదాకా."
+    },
+    {
+      "id": "s4.13",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "అటుకులు crispy అయ్యేదాకా."
+    },
+    {
+      "id": "s4.14",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "Makhana కూడా."
+    },
+    {
+      "id": "s4.15",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "ఒకటి తీసి నొక్కితే, పుటుక్కున విరగాలి."
+    },
+    {
+      "id": "s4.16",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "అప్పుడే ready."
+    },
+    {
+      "id": "s4.17",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "text": "వేగినవన్నీ ఒక పెద్ద ప్లేట్ లో పక్కన పెట్టండి."
+    },
+    {
+      "id": "s5.1",
+      "scene": "Scene 5 — Grind",
+      "text": "చల్లారాక, mixer jar లో వేసి grind చేయండి."
+    },
+    {
+      "id": "s5.2",
+      "scene": "Scene 5 — Grind",
+      "text": "మరీ మెత్తగా వద్దు, కొంచెం బరకగా."
+    },
+    {
+      "id": "s5.3",
+      "scene": "Scene 5 — Grind",
+      "text": "అప్పుడే laddu లో crunch ఉంటుంది."
+    },
+    {
+      "id": "s6.1",
+      "scene": "Scene 6 — నల్ల నువ్వులు",
+      "text": "నల్ల నువ్వులు కూడా వేయించి, ఈ powder లో కలిపేయండి."
+    },
+    {
+      "id": "s7.1",
+      "scene": "Scene 7 — నెయ్యి, కొబ్బరి",
+      "text": "ఇప్పుడు పాన్ లో కొంచెం నెయ్యి వేసి, ఎండు కొబ్బరి వేయించండి."
+    },
+    {
+      "id": "s7.2",
+      "scene": "Scene 7 — నెయ్యి, కొబ్బరి",
+      "text": "కొబ్బరి వాసన రాగానే, దీన్ని కూడా అన్నిటితో కలిపేయండి."
+    },
+    {
+      "id": "s8.1",
+      "scene": "Scene 8 — బెల్లం",
+      "text": "చివరగా బెల్లం."
+    },
+    {
+      "id": "s8.2",
+      "scene": "Scene 8 — బెల్లం",
+      "text": "పాన్ లో బెల్లం వేసి, కొంచెం నీళ్ళు పోసి కరిగించండి."
+    },
+    {
+      "id": "s8.3",
+      "scene": "Scene 8 — బెల్లం",
+      "text": "బెల్లం మొత్తం కరిగి, syrup లా అయ్యేదాకా."
+    },
+    {
+      "id": "s9.1",
+      "scene": "Scene 9 — కలిపి, ఉండలు",
+      "text": "ఈ syrup లో mix మొత్తం వేసి, బాగా కలపండి."
+    },
+    {
+      "id": "s9.2",
+      "scene": "Scene 9 — కలిపి, ఉండలు",
+      "text": "గోరువెచ్చగా ఉన్నప్పుడే, చేత్తో గట్టిగా నొక్కుతూ ఉండలు చుట్టండి."
+    },
+    {
+      "id": "s9.3",
+      "scene": "Scene 9 — కలిపి, ఉండలు",
+      "text": "చల్లారిపోతే ఉండ కట్టదు."
+    },
+    {
+      "id": "s10.1",
+      "scene": "Scene 10 — Ready",
+      "text": "ఇదిగో, nuts and dry fruits laddu ready."
+    },
+    {
+      "id": "s10.2",
+      "scene": "Scene 10 — Ready",
+      "text": "Sugar లేదు, అంతా బెల్లం తీపే."
+    },
+    {
+      "id": "s10.3",
+      "scene": "Scene 10 — Ready",
+      "text": "పిల్లలకి snack గా పెట్టండి."
+    },
+    {
+      "id": "s10.4",
+      "scene": "Scene 10 — Ready",
+      "text": "మీరు కూడా try చేసి, ఎలా వచ్చిందో comment లో చెప్పండి."
+    }
+  ],
+  "flagged": [
+    {
+      "id": "s1.3",
+      "scene": "Scene 1 — Hook",
+      "original": "ఒక్క laddu లో పది రకాలు.",
+      "votes": 2,
+      "problems": "The number 'పది' is read unnaturally in this fast-paced hook. It sounds like a translated list rather than natural spoken Telugu.; The number 'పది' is read unnaturally in this fast-paced hook.",
+      "rewrite": "ఒక్క laddu లో రకరకాల పది రకాలు."
+    },
+    {
+      "id": "s2.2",
+      "scene": "Scene 2 — అన్నీ ఒక ప్లేట్ లో",
+      "original": "జీడిపప్పు, అటుకులు, makhana, నల్ల నువ్వులు, ఎండు కొబ్బరి.",
+      "votes": 2,
+      "problems": "The phrase 'అటుకులు' is a bit bookish and hard to say aloud naturally in a cooking context; 'అటుకులు' (poha/flattened rice) is better replaced with a more conversational term or phrasing.; The list of items reads like a translated grocery list and is hard to say aloud naturally.",
+      "rewrite": "జీడిపప్పు, అటుకులు, makhana, నల్ల నువ్వులు, ఎండు కొబ్బరి."
+    },
+    {
+      "id": "s3.5",
+      "scene": "Scene 3 — బాదం",
+      "original": "తొక్క తీసిన బాదాన్ని కూడా కాసేపు వేయించాలి.",
+      "votes": 2,
+      "problems": "The phrase 'తొక్క తీసిన బాదాన్ని కూడా' is clunky and hard to say aloud smoothly.; The phrasing is a bit bookish and translated.",
+      "rewrite": "తొక్క తీసిన బాదం ముక్కల్ని కూడా కాసేపు వేయించాలి."
+    },
+    {
+      "id": "s4.2",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "original": "ఒక్కొక్కటి విడిగా dry roast చేయాలి.",
+      "votes": 2,
+      "problems": "The English word 'dry' mixed into Telugu script ('dry roast') reads unnaturally and is hard to say aloud as 'డ్రై రోస్ట్'.; The English loanword 'dry roast' is used in a slightly stiff, translated way.",
+      "rewrite": "ఒక్కొక్కటి విడిగా వేయించాలి."
+    },
+    {
+      "id": "s4.5",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "original": "Low flame మీద, కలుపుతూనే ఉండండి.",
+      "votes": 2,
+      "problems": "The English term 'Low flame' is hard to say aloud naturally in Telugu narration.; The phrase mixes English and Telugu in a slightly clipped way.",
+      "rewrite": "ముందు పల్లీలు. చిన్న మంట మీద, కలుపుతూనే ఉండండి."
+    },
+    {
+      "id": "s4.12",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "original": "జీడిపప్పు, light golden రంగు వచ్చేదాకా.",
+      "votes": 2,
+      "problems": "The English term 'light golden' is hard to say aloud naturally in Telugu narration.; The phrase is a fragment missing a verb, making it hard to say aloud naturally.",
+      "rewrite": "జీడిపప్పు, లేత బంగారు రంగు వచ్చేదాకా."
+    },
+    {
+      "id": "s4.13",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "original": "అటుకులు crispy అయ్యేదాకా.",
+      "votes": 2,
+      "problems": "The English word 'crispy' is hard to say aloud naturally in Telugu narration.; The phrase is a fragment missing a verb, making it hard to say aloud naturally.",
+      "rewrite": "అటుకులు కరకరలాడేదాకా."
+    },
+    {
+      "id": "s4.14",
+      "scene": "Scene 4 — ఒక్కొక్కటి విడిగా",
+      "original": "Makhana కూడా.",
+      "votes": 2,
+      "problems": "The English word 'Makhana' is hard to say aloud naturally in Telugu narration.; The phrase is a fragment missing a verb, making it hard to say aloud naturally.",
+      "rewrite": "Makhana కూడా."
+    },
+    {
+      "id": "s5.1",
+      "scene": "Scene 5 — Grind",
+      "original": "చల్లారాక, mixer jar లో వేసి grind చేయండి.",
+      "votes": 2,
+      "problems": "The English word 'Grind' mixed into Telugu script reads unnaturally and is hard to say aloud.; The phrase 'mixer jar లో వేసి' sounds like a translated instruction.",
+      "rewrite": "చల్లారాక, మిక్సర్ జార్ లో వేసి మెత్తగా పొడి చేయండి."
+    },
+    {
+      "id": "s5.3",
+      "scene": "Scene 5 — Grind",
+      "original": "అప్పుడే laddu లో crunch ఉంటుంది.",
+      "votes": 2,
+      "problems": "The English word 'crunch' is hard to say aloud naturally in Telugu narration.; The phrasing 'అప్పుడే laddu లో crunch ఉంటుంది' is a bit stiff and translated.",
+      "rewrite": "అప్పుడే laddu లో కరకరలాడుతూ ఉంటుంది."
+    },
+    {
+      "id": "s6.1",
+      "scene": "Scene 6 — నల్ల నువ్వులు",
+      "original": "నల్ల నువ్వులు కూడా వేయించి, ఈ powder లో కలిపేయండి.",
+      "votes": 2,
+      "problems": "The English word 'powder' is hard to say aloud naturally in Telugu narration.; The phrasing 'ఈ powder లో కలిపేయండి' is slightly bookish/translated.",
+      "rewrite": "నల్ల నువ్వులు కూడా వేయించి, ఈ పొడిలో కలిపేయండి."
+    },
+    {
+      "id": "s8.2",
+      "scene": "Scene 8 — బెల్లం",
+      "original": "పాన్ లో బెల్లం వేసి, కొంచెం నీళ్ళు పోసి కరిగించండి.",
+      "votes": 2,
+      "problems": "The English word 'syrup' is hard to say aloud naturally in Telugu narration.; The phrase is a fragment missing a main verb, making it hard to say aloud naturally.",
+      "rewrite": "పాన్ లో బెల్లం వేసి, కొంచెం నీళ్ళు పోసి కరిగించండి. బెల్లం మొత్తం కరిగి, పాకం లా అయ్యేదాకా."
+    },
+    {
+      "id": "s8.3",
+      "scene": "Scene 8 — బెల్లం",
+      "original": "బెల్లం మొత్తం కరిగి, syrup లా అయ్యేదాకా.",
+      "votes": 2,
+      "problems": "The English word 'syrup' is hard to say aloud naturally in Telugu narration.; The phrase is a fragment missing a main verb, making it hard to say aloud naturally.",
+      "rewrite": "ఈ పాకంలో మిశ్రమం మొత్తం వేసి, బాగా కలపండి."
+    },
+    {
+      "id": "s10.1",
+      "scene": "Scene 10 — Ready",
+      "original": "ఇదిగో, nuts and dry fruits laddu ready.",
+      "votes": 2,
+      "problems": "The English term 'nuts and dry fruits' is hard to say aloud naturally in Telugu narration.; The phrase 'nuts and dry fruits laddu ready' reads like a translated caption.",
+      "rewrite": "ఇదిగో, డ్రై ఫ్రూట్స్ laddu రెడీ."
+    },
+    {
+      "id": "s10.4",
+      "scene": "Scene 10 — Ready",
+      "original": "మీరు కూడా try చేసి, ఎలా వచ్చిందో comment లో చెప్పండి.",
+      "votes": 2,
+      "problems": "The English word 'try' is hard to say aloud naturally in Telugu narration.; The phrase 'ఎలా వచ్చిందో comment లో చెప్పండి' sounds slightly translated.",
+      "rewrite": "మీరు కూడా చేసి చూడండి, ఎలా వచ్చిందో కామెంట్ లో చెప్పండి."
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "reply": "[\n  {\"id\": \"s1.3\", \"problem\": \"The word 'laddu' is written in English script, which feels unnatural when mixed with Telugu script in a voice-over.\", \"rewrite\": \"ఒక్క లడ్డూ లో పది రకాలు.\"},\n  {\"id\": \"s2.1\", \"problem\": \"The list of ingredients reads like a written recipe rather than natural spoken Telugu.\", \"rewrite\": \"బాదం, పల్లీలు, గుమ్మడి గింజలు, సన్‌ఫ్లవర్ సీడ్స్, చియా సీడ్స్.\"},\n  {\"id\": \"s2.2\", \"problem\": \"The phrase reads like a translated list; 'makhana' is fine but the flow is slightly clipped.\", \"rewrite\": \"జీడిపప్పు, అటుకులు, మఖానా, నల్ల నువ్వులు, ఎండు కొబ్బరి.\"},\n  {\"id\": \"s4.2\", \"problem\": \"The English phrase 'dry roast' is translated directly and sounds bookish/clipping in spoken Telugu.\", \"rewrite\": \"ఒక్కొక్కటి విడిగా వేయించాలి.\"},\n  {\"id\": \"s4.5\", \"problem\": \"The phrase 'Low flame' is English but 'మీద' makes it sound slightly translated; it is okay to keep but can be smoother.\", \"rewrite\": \"మంట తక్కువలో పెట్టి, కలుపుతూనే ఉండండి.\"},\n  {\"id\": \"s4.12\", \"problem\": \"The phrase is a fragment, missing a verb, making it hard to say aloud naturally as a continuous sentence.\", \"rewrite\": \"జీడిపప్పు లైట్ గోల్డెన్ రంగు వచ్చేదాకా వేయించాలి.\"},\n  {\"id\": \"s4.13\", \"problem\": \"The phrase is a fragment, missing a verb, making it hard to say aloud naturally as a continuous sentence.\", \"rewrite\": \"అటుకులు క్రిస్పీ అయ్యేదాకా వేయించాలి.\"},\n  {\"id\": \"s4.15\", \"problem\": \"The phrase is a fragment, missing a verb, making it hard to say aloud naturally as a continuous sentence.\", \"rewrite\": \"ఒకటి తీసి నొక్కితే, పుటుక్కున విరగాలి అంటే అది రెడీ.\"},\n  {\"id\": \"s5.1\", \"problem\": \"The English word 'grind' is used directly; while common, it can be replaced with a natural Telugu verb for better flow.\", \"rewrite\": \"చల్లారాక, మిక్సర్ జార్ లో వేసి మెత్తగా పొడి చేయండి.\"},\n  {\"id\": \"s9.1\", \"problem\": \"The word 'mix' is used as a noun/adjective in a translated way, sounding unnatural.\", \"rewrite\": \"ఈ సిరప్ లో అన్నీ వేసి, బాగా కలపండి.\"},\n  {\"id\": \"s10.1\", \"problem\": \"The English phrase 'nuts and dry fruits laddu' sounds like a direct translation.\", \"rewrite\": \"ఇదిగో, డ్రై ఫ్రూట్స్ లడ్డూ రెడీ.\"\n]",
+      "error": "reply contains no JSON array"
+    },
+    {
+      "run": 2,
+      "reply": "[\n  {\n    \"id\": \"s1.3\",\n    \"problem\": \"The number 'పది' is read unnaturally in this fast-paced hook. It sounds like a translated list rather than natural spoken Telugu.\",\n    \"rewrite\": \"ఒక్క laddu లో రకరకాల పది రకాలు.\"\n  },\n  {\n    \"id\": \"s2.2\",\n    \"problem\": \"The phrase 'అటుకులు' is a bit bookish and hard to say aloud naturally in a cooking context; 'అటుకులు' (poha/flattened rice) is better replaced with a more conversational term or phrasing.\",\n    \"rewrite\": \"జీడిపప్పు, అటుకులు, makhana, నల్ల నువ్వులు, ఎండు కొబ్బరి.\"\n  },\n  {\n    \"id\": \"s3.5\",\n    \"problem\": \"The phrase 'తొక్క తీసిన బాదాన్ని కూడా' is clunky and hard to say aloud smoothly.\",\n    \"rewrite\": \"తొక్క తీసిన బాదం ముక్కల్ని కూడా కాసేపు వేయించాలి.\"\n  },\n  {\n    \"id\": \"s4.2\",\n    \"problem\": \"The English word 'dry' mixed into Telugu script ('dry roast') reads unnaturally and is hard to say aloud as 'డ్రై రోస్ట్'.\",\n    \"rewrite\": \"ఒక్కొక్కటి విడిగా వేయించాలి.\"\n  },\n  {\n    \"id\": \"s4.5\",\n    \"problem\": \"The English term 'Low flame' is hard to say aloud naturally in Telugu narration.\",\n    \"rewrite\": \"ముందు పల్లీలు. చిన్న మంట మీద, కలుపుతూనే ఉండండి.\"\n  },\n  {\n    \"id\": \"s4.9\",\n    \"problem\": \"The English term 'Sunflower seeds' is hard to say aloud naturally in Telugu narration.\",\n    \"rewrite\": \"తర్వాత గుమ్మడి గింజలు. Sunflower seeds.\"\n  },\n  {\n    \"id\": \"s4.12\",\n    \"problem\": \"The English term 'light golden' is hard to say aloud naturally in Telugu narration.\",\n    \"rewrite\": \"జీడిపప్పు, లేత బంగారు రంగు వచ్చేదాకా.\"\n  },\n  {\n    \"id\": \"s4.13\",\n    \"problem\": \"The English word 'crispy' is hard to say aloud naturally in Telugu narration.\",\n    \"rewrite\": \"అటుకులు కరకరలాడేదాకా.\"\n  },\n  {\n    \"id\": \"s4.14\",\n    \"problem\": \"The English word 'Makhana' is hard to say aloud naturally in Telugu narration.\",\n    \"rewrite\": \"Makhana కూడా.\"\n  },\n  {\n    \"id\": \"s5.1\",\n    \"problem\": \"The English word 'Grind' mixed into Telugu script reads unnaturally and is hard to say aloud.\",\n    \"rewrite\": \"చల్లారాక, మిక్సర్ జార్ లో వేసి మెత్తగా పొడి చేయండి.\"\n  },\n  {\n    \"id\": \"s5.2\",\n    \"problem\": \"The English word 'బర్కగా' is a translated/bookish term that is hard to say aloud naturally.\",\n    \"rewrite\": \"మరీ మెత్తగా వద్దు, కొంచెం బరకగా ఉండాలి.\"\n  },\n  {\n    \"id\": \"s5.3\",\n    \"problem\": \"The English word 'crunch' is hard to say aloud naturally in Telugu narration.\",\n    \"rewrite\": \"అప్పుడే laddu లో కరకరలాడుతూ ఉంటుంది.\"\n  },\n  {\n    \"id\": \"s6.1\",\n    \"problem\": \"The English word 'powder' is hard to say aloud naturally in Telugu narration.\",\n    \"rewrite\": \"నల్ల నువ్వులు కూడా వేయించి, ఈ పొడిలో కలిపేయండి.\"\n  },\n  {\n    \"id\": \"s8.2\",\n    \"problem\": \"The English word 'syrup' is hard to say aloud naturally in Telugu narration.\",\n    \"rewrite\": \"పాన్ లో బెల్లం వేసి, కొంచెం నీళ్ళు పోసి కరిగించండి. బెల్లం మొత్తం కరిగి, పాకం లా అయ్యేదాకా.\"\n  },\n  {\n    \"id\": \"s8.3\",\n    \"problem\": \"The English word 'syrup' is hard to say aloud naturally in Telugu narration.\",\n    \"rewrite\": \"ఈ పాకంలో మిశ్రమం మొత్తం వేసి, బాగా కలపండి.\"\n  },\n  {\n    \"id\": \"s10.1\",\n    \"problem\": \"The English term 'nuts and dry fruits' is hard to say aloud naturally in Telugu narration.\",\n    \"rewrite\": \"ఇదిగో, డ్రై ఫ్రూట్స్ laddu రెడీ.\"\n  },\n  {\n    \"id\": \"s10.4\",\n    \"problem\": \"The English word 'try' is hard to say aloud naturally in Telugu narration.\",\n    \"rewrite\": \"మీరు కూడా చేసి చూడండి, ఎలా వచ్చిందో కామెంట్ లో చెప్పండి.\"\n  }\n]",
+      "flagged": [
+        {
+          "id": "s1.3",
+          "problem": "The number 'పది' is read unnaturally in this fast-paced hook. It sounds like a translated list rather than natural spoken Telugu.",
+          "rewrite": "ఒక్క laddu లో రకరకాల పది రకాలు."
+        },
+        {
+          "id": "s2.2",
+          "problem": "The phrase 'అటుకులు' is a bit bookish and hard to say aloud naturally in a cooking context; 'అటుకులు' (poha/flattened rice) is better replaced with a more conversational term or phrasing.",
+          "rewrite": "జీడిపప్పు, అటుకులు, makhana, నల్ల నువ్వులు, ఎండు కొబ్బరి."
+        },
+        {
+          "id": "s3.5",
+          "problem": "The phrase 'తొక్క తీసిన బాదాన్ని కూడా' is clunky and hard to say aloud smoothly.",
+          "rewrite": "తొక్క తీసిన బాదం ముక్కల్ని కూడా కాసేపు వేయించాలి."
+        },
+        {
+          "id": "s4.2",
+          "problem": "The English word 'dry' mixed into Telugu script ('dry roast') reads unnaturally and is hard to say aloud as 'డ్రై రోస్ట్'.",
+          "rewrite": "ఒక్కొక్కటి విడిగా వేయించాలి."
+        },
+        {
+          "id": "s4.5",
+          "problem": "The English term 'Low flame' is hard to say aloud naturally in Telugu narration.",
+          "rewrite": "ముందు పల్లీలు. చిన్న మంట మీద, కలుపుతూనే ఉండండి."
+        },
+        {
+          "id": "s4.9",
+          "problem": "The English term 'Sunflower seeds' is hard to say aloud naturally in Telugu narration.",
+          "rewrite": "తర్వాత గుమ్మడి గింజలు. Sunflower seeds."
+        },
+        {
+          "id": "s4.12",
+          "problem": "The English term 'light golden' is hard to say aloud naturally in Telugu narration.",
+          "rewrite": "జీడిపప్పు, లేత బంగారు రంగు వచ్చేదాకా."
+        },
+        {
+          "id": "s4.13",
+          "problem": "The English word 'crispy' is hard to say aloud naturally in Telugu narration.",
+          "rewrite": "అటుకులు కరకరలాడేదాకా."
+        },
+        {
+          "id": "s4.14",
+          "problem": "The English word 'Makhana' is hard to say aloud naturally in Telugu narration.",
+          "rewrite": "Makhana కూడా."
+        },
+        {
+          "id": "s5.1",
+          "problem": "The English word 'Grind' mixed into Telugu script reads unnaturally and is hard to say aloud.",
+          "rewrite": "చల్లారాక, మిక్సర్ జార్ లో వేసి మెత్తగా పొడి చేయండి."
+        },
+        {
+          "id": "s5.2",
+          "problem": "The English word 'బర్కగా' is a translated/bookish term that is hard to say aloud naturally.",
+          "rewrite": "మరీ మెత్తగా వద్దు, కొంచెం బరకగా ఉండాలి."
+        },
+        {
+          "id": "s5.3",
+          "problem": "The English word 'crunch' is hard to say aloud naturally in Telugu narration.",
+          "rewrite": "అప్పుడే laddu లో కరకరలాడుతూ ఉంటుంది."
+        },
+        {
+          "id": "s6.1",
+          "problem": "The English word 'powder' is hard to say aloud naturally in Telugu narration.",
+          "rewrite": "నల్ల నువ్వులు కూడా వేయించి, ఈ పొడిలో కలిపేయండి."
+        },
+        {
+          "id": "s8.2",
+          "problem": "The English word 'syrup' is hard to say aloud naturally in Telugu narration.",
+          "rewrite": "పాన్ లో బెల్లం వేసి, కొంచెం నీళ్ళు పోసి కరిగించండి. బెల్లం మొత్తం కరిగి, పాకం లా అయ్యేదాకా."
+        },
+        {
+          "id": "s8.3",
+          "problem": "The English word 'syrup' is hard to say aloud naturally in Telugu narration.",
+          "rewrite": "ఈ పాకంలో మిశ్రమం మొత్తం వేసి, బాగా కలపండి."
+        },
+        {
+          "id": "s10.1",
+          "problem": "The English term 'nuts and dry fruits' is hard to say aloud naturally in Telugu narration.",
+          "rewrite": "ఇదిగో, డ్రై ఫ్రూట్స్ laddu రెడీ."
+        },
+        {
+          "id": "s10.4",
+          "problem": "The English word 'try' is hard to say aloud naturally in Telugu narration.",
+          "rewrite": "మీరు కూడా చేసి చూడండి, ఎలా వచ్చిందో కామెంట్ లో చెప్పండి."
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "reply": "[\n  {\n    \"id\": \"s1.1\",\n    \"problem\": \"The word 'sugar' is in English but the sentence structure is a bit clipped for natural Telugu narration.\",\n    \"rewrite\": \"ఒక్క చెంచా sugar కూడా లేదు.\"\n  },\n  {\n    \"id\": \"s1.3\",\n    \"problem\": \"The number 'పది' is read unnaturally in this fast-paced hook.\",\n    \"rewrite\": \"ఒక్క laddu లో పది రకాలు.\"\n  },\n  {\n    \"id\": \"s2.1\",\n    \"problem\": \"The list of English terms reads like a translated grocery list and is hard to say aloud naturally.\",\n    \"rewrite\": \"బాదం, పల్లీలు, గుమ్మడి గింజలు, sunflower seeds, chia seeds.\"\n  },\n  {\n    \"id\": \"s2.2\",\n    \"problem\": \"The list of items reads like a translated grocery list and is hard to say aloud naturally.\",\n    \"rewrite\": \"జీడిపప్పు, అటుకులు, makhana, నల్ల నువ్వులు, ఎండు కొబ్బరి.\"\n  },\n  {\n    \"id\": \"s3.5\",\n    \"problem\": \"The phrasing is a bit bookish and translated.\",\n    \"rewrite\": \"తొక్క తీసిన బాదాన్ని కూడా కాసేపు వేయించాలి.\"\n  },\n  {\n    \"id\": \"s4.1\",\n    \"problem\": \"The phrase 'అసలు పని' sounds slightly bookish/translated in this context.\",\n    \"rewrite\": \"ఇప్పుడు అసలు పని.\"\n  },\n  {\n    \"id\": \"s4.2\",\n    \"problem\": \"The English loanword 'dry roast' is used in a slightly stiff, translated way.\",\n    \"rewrite\": \"ఒక్కొక్కటి విడిగా dry roast చేయాలి.\"\n  },\n  {\n    \"id\": \"s4.5\",\n    \"problem\": \"The phrase mixes English and Telugu in a slightly clipped way.\",\n    \"rewrite\": \"Low flame మీద, కలుపుతూనే ఉండండి.\"\n  },\n  {\n    \"id\": \"s4.6\",\n    \"problem\": \"The phrase 'ఎందుకు విడిగా అంటే' sounds like a direct translation of 'Why separately because'.\",\n    \"rewrite\": \"ఎందుకు విడిగా అంటే, ఒక్కోటి ఒక్కో టైమ్ కి వేగుతుంది.\"\n  },\n  {\n    \"id\": \"s4.12\",\n    \"problem\": \"The phrase is a fragment missing a verb, making it hard to say aloud naturally.\",\n    \"rewrite\": \"జీడిపప్పు, light golden రంగు వచ్చేదాకా వేయించండి.\"\n  },\n  {\n    \"id\": \"s4.13\",\n    \"problem\": \"The phrase is a fragment missing a verb, making it hard to say aloud naturally.\",\n    \"rewrite\": \"అటుకులు crispy అయ్యేదాకా వేయించండి.\"\n  },\n  {\n    \"id\": \"s4.14\",\n    \"problem\": \"The phrase is a fragment missing a verb, making it hard to say aloud naturally.\",\n    \"rewrite\": \"Makhana కూడా వేయించండి.\"\n  },\n  {\n    \"id\": \"s5.1\",\n    \"problem\": \"The phrase 'mixer jar లో వేసి' sounds like a translated instruction.\",\n    \"rewrite\": \"చల్లారాక, mixer jar లో వేసి grind చేయండి.\"\n  },\n  {\n    \"id\": \"s5.3\",\n    \"problem\": \"The phrasing 'అప్పుడే laddu లో crunch ఉంటుంది' is a bit stiff and translated.\",\n    \"rewrite\": \"అప్పుడే laddu లో crunch వస్తుంది.\"\n  },\n  {\n    \"id\": \"s6.1\",\n    \"problem\": \"The phrasing 'ఈ powder లో కలిపేయండి' is slightly bookish/translated.\",\n    \"rewrite\": \"నల్ల నువ్వులు కూడా వేయించి, ఈ పొడిలో కలిపేయండి.\"\n  },\n  {\n    \"id\": \"s7.1\",\n    \"problem\": \"The phrase 'ఎండు కొబ్బరి వేయించండి' sounds slightly bookish/translated.\",\n    \"rewrite\": \"ఇప్పుడు పాన్ లో కొంచెం నెయ్యి వేసి, ఎండు కొబ్బరి వేయించండి.\"\n  },\n  {\n    \"id\": \"s7.2\",\n    \"problem\": \"The phrase 'దీన్ని కూడా అన్నిటితో కలిపేయండి' is a bit stiff.\",\n    \"rewrite\": \"కొబ్బరి వాసన రాగానే, దీన్ని కూడా అన్నిటితో కలిపేయండి.\"\n  },\n  {\n    \"id\": \"s8.1\",\n    \"problem\": \"The phrase 'చివరగా బెల్లం' is a fragment missing a verb, making it hard to say aloud naturally.\",\n    \"rewrite\": \"చివరగా బెల్లం వేయండి.\"\n  },\n  {\n    \"id\": \"s8.2\",\n    \"problem\": \"The phrase is a fragment missing a main verb, making it hard to say aloud naturally.\",\n    \"rewrite\": \"పాన్ లో బెల్లం వేసి, కొంచెం నీళ్ళు పోసి కరిగించండి.\"\n  },\n  {\n    \"id\": \"s8.3\",\n    \"problem\": \"The phrase is a fragment missing a main verb, making it hard to say aloud naturally.\",\n    \"rewrite\": \"బెల్లం మొత్తం కరిగి, syrup లా అయ్యేదాకా చూడండి.\"\n  },\n  {\n    \"id\": \"s9.1\",\n    \"problem\": \"The phrase 'ఈ syrup లో mix మొత్తం వేసి' is a bit stiff and translated.\",\n    \"rewrite\": \"ఈ syrup లో mix అంతా వేసి, బాగా కలపండి.\"\n  },\n  {\n    \"id\": \"s9.2\",\n    \"problem\": \"The phrase 'చేత్తో గట్టిగా నొక్కుతూ ఉండలు చుట్టండి' is a bit bookish.\",\n    \"rewrite\": \"గోరువెచ్చగా ఉన్నప్పుడే, చేత్తో గట్టిగా నొక్కుతూ ఉండలు చుట్టండి.\"\n  },\n  {\n    \"id\": \"s9.3\",\n    \"problem\": \"The phrase 'ఉండ కట్టదు' is slightly clipped/incomplete for natural narration.\",\n    \"rewrite\": \"చల్లారిపోతే ఉండ కట్టదు.\"\n  },\n  {\n    \"id\": \"s10.1\",\n    \"problem\": \"The phrase 'nuts and dry fruits laddu ready' reads like a translated caption.\",\n    \"rewrite\": \"ఇదిగో, nuts and dry fruits laddu రెడీ.\"\n  },\n  {\n    \"id\": \"s10.4\",\n    \"problem\": \"The phrase 'ఎలా వచ్చిందో comment లో చెప్పండి' sounds slightly translated.\",\n    \"rewrite\": \"మీరు కూడా try చేసి, ఎలా వచ్చిందో comment లో చెప్పండి.\"\n  }\n]",
+      "flagged": [
+        {
+          "id": "s1.1",
+          "problem": "The word 'sugar' is in English but the sentence structure is a bit clipped for natural Telugu narration.",
+          "rewrite": "ఒక్క చెంచా sugar కూడా లేదు."
+        },
+        {
+          "id": "s1.3",
+          "problem": "The number 'పది' is read unnaturally in this fast-paced hook.",
+          "rewrite": "ఒక్క laddu లో పది రకాలు."
+        },
+        {
+          "id": "s2.1",
+          "problem": "The list of English terms reads like a translated grocery list and is hard to say aloud naturally.",
+          "rewrite": "బాదం, పల్లీలు, గుమ్మడి గింజలు, sunflower seeds, chia seeds."
+        },
+        {
+          "id": "s2.2",
+          "problem": "The list of items reads like a translated grocery list and is hard to say aloud naturally.",
+          "rewrite": "జీడిపప్పు, అటుకులు, makhana, నల్ల నువ్వులు, ఎండు కొబ్బరి."
+        },
+        {
+          "id": "s3.5",
+          "problem": "The phrasing is a bit bookish and translated.",
+          "rewrite": "తొక్క తీసిన బాదాన్ని కూడా కాసేపు వేయించాలి."
+        },
+        {
+          "id": "s4.1",
+          "problem": "The phrase 'అసలు పని' sounds slightly bookish/translated in this context.",
+          "rewrite": "ఇప్పుడు అసలు పని."
+        },
+        {
+          "id": "s4.2",
+          "problem": "The English loanword 'dry roast' is used in a slightly stiff, translated way.",
+          "rewrite": "ఒక్కొక్కటి విడిగా dry roast చేయాలి."
+        },
+        {
+          "id": "s4.5",
+          "problem": "The phrase mixes English and Telugu in a slightly clipped way.",
+          "rewrite": "Low flame మీద, కలుపుతూనే ఉండండి."
+        },
+        {
+          "id": "s4.6",
+          "problem": "The phrase 'ఎందుకు విడిగా అంటే' sounds like a direct translation of 'Why separately because'.",
+          "rewrite": "ఎందుకు విడిగా అంటే, ఒక్కోటి ఒక్కో టైమ్ కి వేగుతుంది."
+        },
+        {
+          "id": "s4.12",
+          "problem": "The phrase is a fragment missing a verb, making it hard to say aloud naturally.",
+          "rewrite": "జీడిపప్పు, light golden రంగు వచ్చేదాకా వేయించండి."
+        },
+        {
+          "id": "s4.13",
+          "problem": "The phrase is a fragment missing a verb, making it hard to say aloud naturally.",
+          "rewrite": "అటుకులు crispy అయ్యేదాకా వేయించండి."
+        },
+        {
+          "id": "s4.14",
+          "problem": "The phrase is a fragment missing a verb, making it hard to say aloud naturally.",
+          "rewrite": "Makhana కూడా వేయించండి."
+        },
+        {
+          "id": "s5.1",
+          "problem": "The phrase 'mixer jar లో వేసి' sounds like a translated instruction.",
+          "rewrite": "చల్లారాక, mixer jar లో వేసి grind చేయండి."
+        },
+        {
+          "id": "s5.3",
+          "problem": "The phrasing 'అప్పుడే laddu లో crunch ఉంటుంది' is a bit stiff and translated.",
+          "rewrite": "అప్పుడే laddu లో crunch వస్తుంది."
+        },
+        {
+          "id": "s6.1",
+          "problem": "The phrasing 'ఈ powder లో కలిపేయండి' is slightly bookish/translated.",
+          "rewrite": "నల్ల నువ్వులు కూడా వేయించి, ఈ పొడిలో కలిపేయండి."
+        },
+        {
+          "id": "s7.1",
+          "problem": "The phrase 'ఎండు కొబ్బరి వేయించండి' sounds slightly bookish/translated.",
+          "rewrite": "ఇప్పుడు పాన్ లో కొంచెం నెయ్యి వేసి, ఎండు కొబ్బరి వేయించండి."
+        },
+        {
+          "id": "s7.2",
+          "problem": "The phrase 'దీన్ని కూడా అన్నిటితో కలిపేయండి' is a bit stiff.",
+          "rewrite": "కొబ్బరి వాసన రాగానే, దీన్ని కూడా అన్నిటితో కలిపేయండి."
+        },
+        {
+          "id": "s8.1",
+          "problem": "The phrase 'చివరగా బెల్లం' is a fragment missing a verb, making it hard to say aloud naturally.",
+          "rewrite": "చివరగా బెల్లం వేయండి."
+        },
+        {
+          "id": "s8.2",
+          "problem": "The phrase is a fragment missing a main verb, making it hard to say aloud naturally.",
+          "rewrite": "పాన్ లో బెల్లం వేసి, కొంచెం నీళ్ళు పోసి కరిగించండి."
+        },
+        {
+          "id": "s8.3",
+          "problem": "The phrase is a fragment missing a main verb, making it hard to say aloud naturally.",
+          "rewrite": "బెల్లం మొత్తం కరిగి, syrup లా అయ్యేదాకా చూడండి."
+        },
+        {
+          "id": "s9.1",
+          "problem": "The phrase 'ఈ syrup లో mix మొత్తం వేసి' is a bit stiff and translated.",
+          "rewrite": "ఈ syrup లో mix అంతా వేసి, బాగా కలపండి."
+        },
+        {
+          "id": "s9.2",
+          "problem": "The phrase 'చేత్తో గట్టిగా నొక్కుతూ ఉండలు చుట్టండి' is a bit bookish.",
+          "rewrite": "గోరువెచ్చగా ఉన్నప్పుడే, చేత్తో గట్టిగా నొక్కుతూ ఉండలు చుట్టండి."
+        },
+        {
+          "id": "s9.3",
+          "problem": "The phrase 'ఉండ కట్టదు' is slightly clipped/incomplete for natural narration.",
+          "rewrite": "చల్లారిపోతే ఉండ కట్టదు."
+        },
+        {
+          "id": "s10.1",
+          "problem": "The phrase 'nuts and dry fruits laddu ready' reads like a translated caption.",
+          "rewrite": "ఇదిగో, nuts and dry fruits laddu రెడీ."
+        },
+        {
+          "id": "s10.4",
+          "problem": "The phrase 'ఎలా వచ్చిందో comment లో చెప్పండి' sounds slightly translated.",
+          "rewrite": "మీరు కూడా try చేసి, ఎలా వచ్చిందో comment లో చెప్పండి."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+out/_*
+out/*.mp4
+rec/*.mkv
+# the real TUI stills the renderer composites are source, not renders: keep them
+!rec/shots/*.png
+audio/narration_raw.mp3
+audio/narration.wav
+**/.pytest_cache/
+**/__pycache__/
+**/.venv/
+demo/pricing-app/.pytest_cache/

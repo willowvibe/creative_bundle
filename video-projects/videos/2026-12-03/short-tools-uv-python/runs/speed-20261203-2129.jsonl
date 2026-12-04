@@ -1,0 +1,11 @@
+{"date":"2026-12-03T21:29:45+05:30","load":"1.89 1.51 1.16","cpu":"AMD Ryzen 7 7735HS with Radeon Graphics"}
+{"python": "3.12.16", "scale": 20, "task_median_s": {"nbody": 0.51, "words": 0.54, "fib": 0.16, "objects": 0.521, "sort": 1.179}, "median_s": 2.9281, "rounds": [2.9291, 2.9281, 2.8796]}
+{"python": "3.15.2", "scale": 20, "task_median_s": {"nbody": 0.505, "words": 0.445, "fib": 0.109, "objects": 0.344, "sort": 1.138}, "median_s": 2.5378, "rounds": [2.6266, 2.5378, 2.5218]}
+{"python": "3.12.16", "scale": 20, "task_median_s": {"nbody": 0.508, "words": 0.521, "fib": 0.165, "objects": 0.531, "sort": 1.216}, "median_s": 3.0268, "rounds": [3.0279, 2.8923, 3.0268]}
+{"python": "3.15.2", "scale": 20, "task_median_s": {"nbody": 0.512, "words": 0.446, "fib": 0.109, "objects": 0.346, "sort": 1.126}, "median_s": 2.5581, "rounds": [2.5581, 2.5783, 2.5416]}
+{"python": "3.12.16", "scale": 20, "task_median_s": {"nbody": 0.502, "words": 0.522, "fib": 0.165, "objects": 0.524, "sort": 1.199}, "median_s": 2.9184, "rounds": [2.9184, 2.9693, 2.9131]}
+{"python": "3.15.2", "scale": 20, "task_median_s": {"nbody": 0.509, "words": 0.452, "fib": 0.109, "objects": 0.339, "sort": 1.14}, "median_s": 2.5411, "rounds": [2.6089, 2.5411, 2.5359]}
+{"python": "3.12.16", "scale": 20, "task_median_s": {"nbody": 0.506, "words": 0.505, "fib": 0.163, "objects": 0.518, "sort": 1.24}, "median_s": 2.9444, "rounds": [2.9444, 2.8461, 2.9747]}
+{"python": "3.15.2", "scale": 20, "task_median_s": {"nbody": 0.503, "words": 0.442, "fib": 0.11, "objects": 0.342, "sort": 1.147}, "median_s": 2.5554, "rounds": [2.5554, 2.535, 2.5955]}
+{"python": "3.12.16", "scale": 20, "task_median_s": {"nbody": 0.511, "words": 0.51, "fib": 0.163, "objects": 0.518, "sort": 1.184}, "median_s": 2.8865, "rounds": [2.8833, 2.9985, 2.8865]}
+{"python": "3.15.2", "scale": 20, "task_median_s": {"nbody": 0.513, "words": 0.439, "fib": 0.109, "objects": 0.335, "sort": 1.177}, "median_s": 2.568, "rounds": [2.5537, 2.6221, 2.568]}

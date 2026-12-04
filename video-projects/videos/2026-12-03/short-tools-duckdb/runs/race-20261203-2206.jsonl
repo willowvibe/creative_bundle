@@ -1,0 +1,5 @@
+{"cpu": "AMD Ryzen 7 7735HS with Radeon Graphics", "cores": 16, "ram_gb": 30, "csv_bytes": 1001853183, "versions": "duckdb 2.0.1, pandas 3.1.2, pyarrow 26.0.1, python 3.15.2"}
+{"engine": "pandas", "import_s": 0.25, "seconds": 0.96, "read_s": 0.56, "avg_cores": 3.5, "peak_rss_mb": 2973, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "duckdb", "import_s": 0.06, "seconds": 0.59, "read_s": null, "avg_cores": 9.8, "peak_rss_mb": 701, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "pandas", "import_s": 0.3, "seconds": 0.97, "read_s": 0.58, "avg_cores": 3.6, "peak_rss_mb": 2973, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "duckdb", "import_s": 0.06, "seconds": 0.5, "read_s": null, "avg_cores": 11.2, "peak_rss_mb": 763, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}

@@ -1,0 +1,51 @@
+
+ ▐▛███▛█   Claude Code v2.1.333
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   /tmp/opencode/cc60skill_work/rec-B
+
+
+❯ Add a function apply_discount(total, percent) to src/pricing/discount.py that returns the total after a percentage
+  discount, and add a test for it in tests/test_discount.py. Then run the tests, and print the result of
+  apply_discount(19.99, 15) so I can see the exact number.
+
+● Skill(pricing-house-style)
+  ⎿  Loaded skill
+
+  Ran 3 shell commands · 2 failed
+
+● I added apply_discount and its tests. All 5 tests pass, including the existing cart test.
+
+  apply_discount(19.99, 15) = 16.99
+
+  The exact value is 16.9915, which rounds to 16.99. With plain floats you'd get 16.991500000000002.
+
+  I followed the project's pricing house-style rules, which affect how the function behaves:
+  - Money is Decimal, not float. The function is typed for Decimal. If you pass a float, it is converted with
+    Decimal(...), so call it with strings like apply_discount(Decimal("19.99"), Decimal("15")) to avoid float noise.
+  - Rounded to 2 decimal places, half up, using quantize, not round().
+  - A percent outside 0–100 raises ValueError.
+  - Exported from src/pricing/__init__.py. The function has type hints and a one-line docstring.
+
+  The tests in tests/test_discount.py cover the 19.99 / 15% case, 0% and 100%, and rejecting -1 and 100.01.
+
+  Two things about running it here: there's no python command, only python3, and pyproject.toml doesn't put src on the
+  import path. So I ran the tests with PYTHONPATH=src python3 -m pytest. If you want plain pytest to work, I can add
+  pythonpath = ["src"] to pyproject.toml.
+
+✻ Crunched for 28s · done 1:34 PM
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ add pythonpath to pyproject.toml
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)

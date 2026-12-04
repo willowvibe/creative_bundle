@@ -1,0 +1,15 @@
+Claude wrote me a discount function. It returned sixteen point nine nine one five. The right answer is sixteen ninety nine.
+
+Same prompt, same repo. One extra file in the project, and Claude got it right. It even loaded that file on its own.
+
+Without it, Claude used plain floats. Money with four decimals. With it, Decimal, rounded to the cent. Exact.
+
+That file is a skill. One folder, one SKILL.md. Claude picks it up when the task matches.
+
+Five money cases. Without the skill, all five wrong. With it, all five right.
+
+So write your rules down. Decimal for money. Round half up. Type hints. One file, and Claude Code follows them every time.
+
+It cost eleven percent more per run.
+
+Next: a full MCP server.

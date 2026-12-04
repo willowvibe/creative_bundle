@@ -1,0 +1,6 @@
+                   revenue  orders
+city                              
+Lucknow   2,139,296,206.51  851728
+Kolkata   2,137,949,206.05  851277
+Hyderabad 2,136,161,885.17  850478
+time 12.8 s · RAM 3.05 GB

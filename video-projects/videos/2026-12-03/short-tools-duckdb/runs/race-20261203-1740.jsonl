@@ -1,0 +1,16 @@
+{"cpu": "AMD Ryzen 7 7735HS with Radeon Graphics", "cores": 16, "ram_gb": 30, "csv_bytes": 1001853183, "versions": "duckdb 2.0.1, pandas 3.1.2, pyarrow 26.0.1, python 3.15.2"}
+{"engine": "pandas", "import_s": 2.48, "seconds": 14.8, "peak_rss_mb": 2976, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "pandas_usecols", "import_s": 2.54, "seconds": 18.86, "peak_rss_mb": 905, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "duckdb", "import_s": 0.63, "seconds": 5.14, "peak_rss_mb": 980, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "pandas", "import_s": 2.48, "seconds": 15.39, "peak_rss_mb": 2976, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "pandas_usecols", "import_s": 2.5, "seconds": 19.0, "peak_rss_mb": 906, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "duckdb", "import_s": 0.62, "seconds": 4.84, "peak_rss_mb": 920, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "pandas", "import_s": 2.42, "seconds": 13.72, "peak_rss_mb": 2976, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "pandas_usecols", "import_s": 2.5, "seconds": 18.93, "peak_rss_mb": 905, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "duckdb", "import_s": 0.6, "seconds": 5.35, "peak_rss_mb": 919, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "pandas", "import_s": 2.54, "seconds": 14.52, "peak_rss_mb": 2976, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "pandas_usecols", "import_s": 2.53, "seconds": 19.05, "peak_rss_mb": 905, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "duckdb", "import_s": 0.62, "seconds": 5.07, "peak_rss_mb": 919, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "pandas", "import_s": 2.48, "seconds": 13.45, "peak_rss_mb": 2976, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "pandas_usecols", "import_s": 2.48, "seconds": 19.01, "peak_rss_mb": 905, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}
+{"engine": "duckdb", "import_s": 0.64, "seconds": 5.04, "peak_rss_mb": 989, "top3": [["Lucknow", 2139296206.51, 851728], ["Kolkata", 2137949206.05, 851277], ["Hyderabad", 2136161885.17, 850478]]}

@@ -15,7 +15,8 @@ trend evidence in `docs/superpowers/specs/2026-11-14-deveekitchen-first-3-videos
 `docs/research/2026-11-26-deveekitchen-trend-scan.md`; channel page, playlists and upload defaults in `docs/channels/deveekitchen.md`), Python Decoder
 (@pythondecoder101, English coding tutorials with the talking avatar; plan in
 `docs/superpowers/specs/2026-11-24-pythondecoder-channel-first-3-videos.md`, EP1 in
-`videos/2026-11-24/python-315-features/`, recipe `../video-editor/docs/TECH_TUTORIALS.md`).
+`videos/2026-11-24/python-315-features/`, Shorts plan `docs/superpowers/specs/2026-12-03-pythondecoder-december-shorts.md`,
+recipe `../video-editor/docs/TECH_TUTORIALS.md`).
 
 `video-editor` reaches this content through two symlinks (`videos`, `shorts`), so commands such as
 `uv run ve explain videos/2026-11-10/india-geography/script.md` still run from the engine folder.

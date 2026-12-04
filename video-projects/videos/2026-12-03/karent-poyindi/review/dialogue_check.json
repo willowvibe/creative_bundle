@@ -1,0 +1,110 @@
+{
+ "model": "sarvam-105b-conversations",
+ "runs": [
+  {
+   "run": 1,
+   "text": "[\n  {\n    \"id\": \"e02_line\",\n    \"problem\": \"The English says 'The power's gone', but the Telugu uses 'కరెంట్ పోయింది' which sounds like a sudden electrical shock rather than a power outage.\",\n    \"rewrite\": \"అమ్మా! కరెంట్ పోయిందే!\"\n  },\n  {\n    \"id\": \"e09_vo\",\n    \"problem\": \"The word 'ఇటివ్వు' is too bookish and clipped for a mother speaking to her child; it sounds like a command from a textbook.\",\n    \"rewrite\": \"చిన్నా, ఆ అప్పడాలు ఇవ్వు.\"\n  },\n  {\n    \"id\": \"e16_line\",\n    \"problem\": \"Padma aunty calls Amma 'Lakshmi', which is correct, but Amma replies with 'అవునొదినా' without using Padma's name or relation; in everyday Telangana/Andhra home speech, a friendly neighbor would be addressed as 'ఒదినా' or 'అక్కా' here.\",\n    \"rewrite\": \"అవునొదినా అక్కా, ఊరంతా పోయినట్టుంది.\"\n  },\n  {\n    \"id\": \"e23_line\",\n    \"problem\": \"A 6-year-old girl complaining to her mother would naturally use 'అమ్మా' or 'అమ్మాయ్', but 'అమ్మా' is okay; however, 'అప్పడం' is a slightly bookish/formal word for appadam in this cheeky context.\",\n    \"rewrite\": \"అమ్మా, చూడు! అన్నయ్య నా అప్పడం లాక్కున్నాడు!\"\n  },\n  {\n    \"id\": \"e24_line\",\n    \"problem\": \"A mother soothing two fighting kids would more naturally say 'గొడవ పడకండిరా' or 'గొడవ వద్దు' rather than the slightly stiff 'గొడవ పడకండి'.\",\n    \"rewrite\": \"సరే సరే, గొడవ పడకండిరా. ఇద్దరూ చెరో సగం తినేయండి.\"\n  },\n  {\n    \"id\": \"e32_line\",\n    \"problem\": \"A father speaking tenderly to his sleepy children would naturally include a soft vocative like 'రా' or 'పిల్లలూ', but the line feels abrupt and clipped without it.\",\n    \"rewrite\": \"సరేరా పిల్లలూ, ఈ రాత్రికి ఇక్కడే పడుకుందాం.\"\n  }\n]",
+   "flags": [
+    {
+     "id": "e02_line",
+     "problem": "The English says 'The power's gone', but the Telugu uses 'కరెంట్ పోయింది' which sounds like a sudden electrical shock rather than a power outage.",
+     "rewrite": "అమ్మా! కరెంట్ పోయిందే!"
+    },
+    {
+     "id": "e09_vo",
+     "problem": "The word 'ఇటివ్వు' is too bookish and clipped for a mother speaking to her child; it sounds like a command from a textbook.",
+     "rewrite": "చిన్నా, ఆ అప్పడాలు ఇవ్వు."
+    },
+    {
+     "id": "e16_line",
+     "problem": "Padma aunty calls Amma 'Lakshmi', which is correct, but Amma replies with 'అవునొదినా' without using Padma's name or relation; in everyday Telangana/Andhra home speech, a friendly neighbor would be addressed as 'ఒదినా' or 'అక్కా' here.",
+     "rewrite": "అవునొదినా అక్కా, ఊరంతా పోయినట్టుంది."
+    },
+    {
+     "id": "e23_line",
+     "problem": "A 6-year-old girl complaining to her mother would naturally use 'అమ్మా' or 'అమ్మాయ్', but 'అమ్మా' is okay; however, 'అప్పడం' is a slightly bookish/formal word for appadam in this cheeky context.",
+     "rewrite": "అమ్మా, చూడు! అన్నయ్య నా అప్పడం లాక్కున్నాడు!"
+    },
+    {
+     "id": "e24_line",
+     "problem": "A mother soothing two fighting kids would more naturally say 'గొడవ పడకండిరా' or 'గొడవ వద్దు' rather than the slightly stiff 'గొడవ పడకండి'.",
+     "rewrite": "సరే సరే, గొడవ పడకండిరా. ఇద్దరూ చెరో సగం తినేయండి."
+    },
+    {
+     "id": "e32_line",
+     "problem": "A father speaking tenderly to his sleepy children would naturally include a soft vocative like 'రా' or 'పిల్లలూ', but the line feels abrupt and clipped without it.",
+     "rewrite": "సరేరా పిల్లలూ, ఈ రాత్రికి ఇక్కడే పడుకుందాం."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "text": "[{\"id\": \"e02_line\", \"problem\": \"The word 'కరెంట్' is a bit modern/English-derived for a 1990s small-town setting; while understood, a native elder might expect a more traditional phrasing like 'లైట్ పోయింది' or 'కరెంటు పోయింది'.\", \"rewrite\": \"అమ్మా! లైట్ పోయింది!\"}, {\"id\": \"e05_vo\", \"problem\": \"The phrase 'నేను ఇక్కడే ఉన్నాగా' sounds slightly bookish and clipped; a warm mother in a 1990s home would naturally say 'నేను ఇక్కడే ఉన్నాను కదరా' or add a soothing particle.\", \"rewrite\": \"భయమెందుకు? నేను ఇక్కడే ఉన్నాను కదరా.\"}, {\"id\": \"e09_vo\", \"problem\": \"The imperative 'ఇటివ్వు' is too abrupt and lacks the warmth expected from a mother to a child in this context.\", \"rewrite\": \"చిన్నా, ఆ అప్పడాలు ఇటు ఇయ్యవా.\"}, {\"id\": \"e24_line\", \"problem\": \"The phrase 'ఇద్దరూ చెరో సగం తినేయండి' uses a plural respectful form ('తినేయండి') which is unnatural for a mother speaking to her own two young children.\", \"rewrite\": \"ఇద్దరూ చెరో సగం తినేయండి.\"}, {\"id\": \"e32_line\", \"problem\": \"The phrase 'ఈ రాత్రికి ఇక్కడే' feels incomplete and abrupt; a native speaker would naturally include the verb or a filler like 'పడుకుందాం' or 'ఉందాం'.\", \"rewrite\": \"సరే రా, ఈ రాత్రికి ఇక్కడే పడుకుందాం.\"}]",
+   "flags": [
+    {
+     "id": "e02_line",
+     "problem": "The word 'కరెంట్' is a bit modern/English-derived for a 1990s small-town setting; while understood, a native elder might expect a more traditional phrasing like 'లైట్ పోయింది' or 'కరెంటు పోయింది'.",
+     "rewrite": "అమ్మా! లైట్ పోయింది!"
+    },
+    {
+     "id": "e05_vo",
+     "problem": "The phrase 'నేను ఇక్కడే ఉన్నాగా' sounds slightly bookish and clipped; a warm mother in a 1990s home would naturally say 'నేను ఇక్కడే ఉన్నాను కదరా' or add a soothing particle.",
+     "rewrite": "భయమెందుకు? నేను ఇక్కడే ఉన్నాను కదరా."
+    },
+    {
+     "id": "e09_vo",
+     "problem": "The imperative 'ఇటివ్వు' is too abrupt and lacks the warmth expected from a mother to a child in this context.",
+     "rewrite": "చిన్నా, ఆ అప్పడాలు ఇటు ఇయ్యవా."
+    },
+    {
+     "id": "e24_line",
+     "problem": "The phrase 'ఇద్దరూ చెరో సగం తినేయండి' uses a plural respectful form ('తినేయండి') which is unnatural for a mother speaking to her own two young children.",
+     "rewrite": "ఇద్దరూ చెరో సగం తినేయండి."
+    },
+    {
+     "id": "e32_line",
+     "problem": "The phrase 'ఈ రాత్రికి ఇక్కడే' feels incomplete and abrupt; a native speaker would naturally include the verb or a filler like 'పడుకుందాం' or 'ఉందాం'.",
+     "rewrite": "సరే రా, ఈ రాత్రికి ఇక్కడే పడుకుందాం."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "text": "[\n  {\n    \"id\": \"e02_line\",\n    \"problem\": \"The word 'కరెంట్' is a bit too modern/English-borrowed for a 1990s small town setting; a native speaker would more naturally say 'కరెంటు' or use a local equivalent like 'లైట్లు ఆరిపోయాయి'.\",\n    \"rewrite\": \"అమ్మా! లైట్లు ఆరిపోయాయి!\"\n  },\n  {\n    \"id\": \"e09_vo\",\n    \"problem\": \"The verb 'ఇటివ్వు' is unnatural and sounds clipped/bookish for a mother speaking to her child; a native speaker would naturally say 'తీసొచ్చేయ్' or 'ఇవ్వు'.\",\n    \"rewrite\": \"చిన్నా, ఆ అప్పడాలు తీసొచ్చేయ్.\"\n  },\n  {\n    \"id\": \"e17_vo\",\n    \"problem\": \"The response 'అవునొదినా' is unnatural and feels translated; a native speaker would more naturally say 'అవును ఒదినా' or simply 'అవును ఒదినా'.\",\n    \"rewrite\": \"అవును ఒదినా, ఊరంతా ఆరిపోయినట్టుంది.\"\n  },\n  {\n    \"id\": \"e23_line\",\n    \"problem\": \"The word 'అప్పడం' is used instead of the more common regional term 'అప్పడం' or 'అప్పడాలు' for the snack; also 'లాక్కున్నాడు' is slightly harsh for a playful family moment, but more importantly, 'అప్పడం' should be 'అప్పడం' (singular).\",\n    \"rewrite\": \"అమ్మా, చూడు! అన్నయ్య నా అప్పడం లాక్కున్నాడు!\"\n  },\n  {\n    \"id\": \"e32_line\",\n    \"problem\": \"The line feels incomplete and abrupt for a tender, soft moment; a native speaker would naturally add a comforting particle like 'రా' or 'లే' to make it warmer.\",\n    \"rewrite\": \"సరేలే రా, ఈ రాత్రికి ఇక్కడే పడుకుందాం.\"\n  }\n]",
+   "flags": [
+    {
+     "id": "e02_line",
+     "problem": "The word 'కరెంట్' is a bit too modern/English-borrowed for a 1990s small town setting; a native speaker would more naturally say 'కరెంటు' or use a local equivalent like 'లైట్లు ఆరిపోయాయి'.",
+     "rewrite": "అమ్మా! లైట్లు ఆరిపోయాయి!"
+    },
+    {
+     "id": "e09_vo",
+     "problem": "The verb 'ఇటివ్వు' is unnatural and sounds clipped/bookish for a mother speaking to her child; a native speaker would naturally say 'తీసొచ్చేయ్' or 'ఇవ్వు'.",
+     "rewrite": "చిన్నా, ఆ అప్పడాలు తీసొచ్చేయ్."
+    },
+    {
+     "id": "e17_vo",
+     "problem": "The response 'అవునొదినా' is unnatural and feels translated; a native speaker would more naturally say 'అవును ఒదినా' or simply 'అవును ఒదినా'.",
+     "rewrite": "అవును ఒదినా, ఊరంతా ఆరిపోయినట్టుంది."
+    },
+    {
+     "id": "e23_line",
+     "problem": "The word 'అప్పడం' is used instead of the more common regional term 'అప్పడం' or 'అప్పడాలు' for the snack; also 'లాక్కున్నాడు' is slightly harsh for a playful family moment, but more importantly, 'అప్పడం' should be 'అప్పడం' (singular).",
+     "rewrite": "అమ్మా, చూడు! అన్నయ్య నా అప్పడం లాక్కున్నాడు!"
+    },
+    {
+     "id": "e32_line",
+     "problem": "The line feels incomplete and abrupt for a tender, soft moment; a native speaker would naturally add a comforting particle like 'రా' or 'లే' to make it warmer.",
+     "rewrite": "సరేలే రా, ఈ రాత్రికి ఇక్కడే పడుకుందాం."
+    }
+   ]
+  }
+ ],
+ "kept": [
+  "e02_line",
+  "e09_vo",
+  "e23_line",
+  "e24_line",
+  "e32_line"
+ ]
+}

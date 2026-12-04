@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" overflow="visible">
+<g class="sk-key">
+<path d="M14 44v-6a18 6 0 0 1 36 0v6a18 6 0 0 1-36 0z M18 30v-6a14 5 0 0 1 28 0v6a14 5 0 0 1-28 0z M22 18v-5a10 4 0 0 1 20 0v5a10 4 0 0 1-20 0z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="1"/>
+</g>
+<g class="sk-art">
+<path d="M14 38v6a18 6 0 0 0 36 0v-6z" fill="#D38D12"/><ellipse cx="32" cy="38" rx="18" ry="6" fill="#F4B92A"/>
+<path d="M18 24v6a14 5 0 0 0 28 0v-6z" fill="#D38D12"/><ellipse cx="32" cy="24" rx="14" ry="5" fill="#F7C948"/>
+<path d="M22 13v5a10 4 0 0 0 20 0v-5z" fill="#D38D12"/><ellipse cx="32" cy="13" rx="10" ry="4" fill="#FAD46A"/>
+<text x="32" y="42" font-size="9" font-weight="800" text-anchor="middle" fill="#8A5A08" font-family="'Noto Sans','DejaVu Sans',system-ui,sans-serif">TOK</text>
+</g>
+</svg>

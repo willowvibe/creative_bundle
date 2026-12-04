@@ -1,0 +1,11 @@
+Twenty files. Thirty-six functions. Not one docstring. One bash loop with Claude Code, headless: thirty-six seconds, about five cents. Every function documented, nothing else touched.
+
+The loop: claude dash p, one call per file. Add a one-line docstring to every function. Edit only that file. Haiku, with only the read and edit tools.
+
+One file at a time took over two minutes. Four at a time: thirty-six seconds. Same five cents.
+
+Then I checked. All thirty-six docstrings. Tests still pass. Thirty-six lines added, zero removed.
+
+But read the diff. My shop counts paise. Claude wrote cents. Three times.
+
+Three runs, costs as Claude Code reports them. Yours will differ. Next: plan mode before a big change.

@@ -1,0 +1,57 @@
+# Python Decoder · Long: first data analysis project (UPI data). Upload manifest for social-engine; channel @pythondecoder101.
+# NOT uploaded. Waits for the owner's yes. Brief: docs/superpowers/specs/2026-11-30-pythondecoder-next-set.md.
+video: out/upi_v3.mp4   # = upi-data-analysis.mp4, 5:47.7, −16.8 LUFS; v5 after agy QA ×2
+title: "Your First Data Analysis Project in Python (Real UPI Data, Beginner Step by Step)"
+description: |
+  Build your first real data analysis project in Python: every UPI payment in India, month by month, from NPCI's own numbers.
+
+  What the code found (128 months, April 2016 to November 2026):
+  - October 2026 was the biggest month ever: 2,547 crore UPI payments, ₹31.5 lakh crore.
+  - UPI grew 47× from November 2018 to November 2026.
+  - The average payment keeps shrinking: ₹1,836 (Nov 2021) → ₹1,260 (Nov 2026).
+  - The February trap: since 2021, totals dip every February, but per day they go up. February has only 28 days (29 in a leap year).
+
+  Chapters
+  0:00 Intro
+  0:04 The answer first
+  0:26 Why real data
+  1:04 Step 1: read the CSV with plain Python
+  1:47 Step 2: three questions
+  3:10 Step 3: one chart with matplotlib
+  3:33 The catch: February lies
+  4:32 The same project in pandas
+  5:09 The data analyst path
+
+  Data: NPCI UPI Product Statistics (monthly), npci.org.in/product/upi/product-statistics, pulled 4 Dec 2026. Volume in
+  millions converted to crore (÷ 10); value in ₹ crore as published.
+  Tools: Python 3.15, uv, matplotlib, pandas.
+
+  Watch next: file handling in Python https://youtu.be/NKB2pA5kC1U · lists https://youtu.be/rPsqDTDHlqc ·
+  Part 1 https://youtu.be/PYPYApR2_uA
+
+  #python #dataanalysis #upi #pandas #beginners
+language: en
+synthetic_media: false  # channel rule: own voice clone + real data/screens -> no disclosure
+thumbnail: thumb/flow/upi_06_1280.jpg   # owner's pick, 4 Dec
+captions:
+  en: out/upi.en.srt
+youtube:
+  account: python-decoder
+  kind: long
+  tags:
+    - python data analysis project
+    - data analyst project
+    - python project for beginners
+    - first data analysis project
+    - upi data analysis
+    - npci upi statistics
+    - pandas tutorial
+    - matplotlib
+    - python for data analysis
+    - python decoder
+  category: 27
+  made_for_kids: false
+  privacy: private
+  publish_at: "2026-12-19T18:30:00+05:30"   # Sat 19 Dec, 6:30 PM IST (long-video slot)
+  playlists:
+    - Modern Python 2026

@@ -1,0 +1,13 @@
+Ten runs on a one gigabyte CSV. Duck DB took half a second, every single time. pandas took nearly twice as long, and almost four times the RAM. Same answer.
+
+The file: seventeen million orders. The question: revenue per city, top ten.
+
+Top: pandas. Read the whole file into memory, then group by. Bottom: Duck DB. One SQL query, run straight on the CSV. No database server. Just install it.
+
+Both give the same top ten, down to the paisa.
+
+My first runs were ten times slower, for both. The laptop was busy. The memory never moved. pandas held three gigabytes in every run, busy or quiet.
+
+I tried the pandas fixes too. Only two columns: a third of the RAM, but twice as slow. The pyarrow engine: also slower.
+
+Ten runs, a quiet laptop. Yours will differ. Next: Python three fifteen next to three twelve, with uv.

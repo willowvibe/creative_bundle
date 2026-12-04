@@ -261,7 +261,7 @@ karaoke captions and ducked music. This is the reusable form of the
   keyline and drop shadow, drawn at about 1.5x the line size, colours kept.
   Names: `tea-glass`, `cup-soda`, `milk`, `truck`, `store`, `lpg-cylinder`,
   `sugarcane`, `candy`, `leaf`, `factory`, `calendar`, `indian-rupee`, `farmer`,
-  `helper`, `plucker`; `farmer`/`helper`/`plucker` are line aliases for
+  `helper`, `plucker`, and for Claude Code Shorts `token-coins`, `broom`, `context-meter`, `flame`, `robot-helper` (2026-12-03; no line aliases, and no idle loop in `IDLE_LOOPS` yet: they pop and draw in, and the CC60 #2 Pillow renderer animates them itself); `farmer`/`helper`/`plucker` are line aliases for
   `user`/`hand-helping`/`sprout`. A name outside the chosen set fails at script
   load and lists that set. Sticker icons animate from their item's reveal time
   (CSS keyframes, seekable): pop (0.45 s, 0 to 1.14 to 1, -14 to 3 to 0 degrees), drawn-in

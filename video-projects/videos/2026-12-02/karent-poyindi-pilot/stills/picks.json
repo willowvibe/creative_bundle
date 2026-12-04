@@ -1,0 +1,117 @@
+{
+ "picks": {
+  "s01": "s01b",
+  "s02": "s02a",
+  "s03": "q_f636e55bf453",
+  "s04": "q_b9d7d0565cde",
+  "s05": "s06b",
+  "s06": "q_4b6d22e71838",
+  "s07": "s08b",
+  "s08": "s08a",
+  "s09": "q_adb70c11f7a8",
+  "s10": "s09b",
+  "s11": "r_50a3a2482b5d",
+  "s12": "s11a",
+  "s13": "s13a",
+  "s14": "s14a",
+  "s15": "r_c437c7b05811",
+  "s16": "s16a"
+ },
+ "takes_by_shot": {
+  "s01": [
+   "s01a",
+   "s01b"
+  ],
+  "s02": [
+   "s02a",
+   "s02b"
+  ],
+  "s03": [
+   "q_f636e55bf453",
+   "q_3a541cf6ecaa",
+   "s03a",
+   "s03b"
+  ],
+  "s04": [
+   "q_b9d7d0565cde",
+   "q_3444c0138b46",
+   "s06a",
+   "s05a"
+  ],
+  "s05": [
+   "s06b",
+   "s04b"
+  ],
+  "s06": [
+   "q_4b6d22e71838",
+   "q_d590ce8248a0",
+   "s05b",
+   "s04a"
+  ],
+  "s07": [
+   "s08b",
+   "s07b"
+  ],
+  "s08": [
+   "s08a",
+   "s07a"
+  ],
+  "s09": [
+   "q_adb70c11f7a8",
+   "q_c5be63e69aa1",
+   "s10a",
+   "s10b"
+  ],
+  "s10": [
+   "s09b",
+   "s09a"
+  ],
+  "s11": [
+   "r_50a3a2482b5d",
+   "r_039bcbe3a40b",
+   "s13b",
+   "s12a"
+  ],
+  "s12": [
+   "s11a",
+   "s11b"
+  ],
+  "s13": [
+   "s13a",
+   "s12b"
+  ],
+  "s14": [
+   "s14a",
+   "s14b"
+  ],
+  "s15": [
+   "r_c437c7b05811",
+   "r_d120de958675",
+   "s15a",
+   "s15b"
+  ],
+  "s16": [
+   "s16a",
+   "s16b"
+  ]
+ },
+ "notes": {
+  "s01": "b: a has a wall-calendar picture (no-deity rule)",
+  "s04": "agy retake: globe up; faint glow inside remains -> motion prompt 'wick catches and brightens'",
+  "s07": "face large for lip-sync",
+  "s11": "retake: no white border, face large; first takes framed",
+  "s15": "retake: full moon (first takes crescent), windows dark",
+  "s13": "a: b has a white border",
+  "s03": "agy retake: no lit lantern, steel pot of dal",
+  "s06": "agy retake: kerosene pump stove, not chulha",
+  "s09": "agy retake: Nanna in banian+lungi"
+ },
+ "sheets": {
+  "amma": "sheets/amma.webp",
+  "nanna": "sheets/nanna.webp",
+  "chinna": "sheets/chinna.webp",
+  "bujji": "sheets/bujji.webp"
+ },
+ "flow_project": "https://flow.google.com/project/01979d8e-37c0-41e9-a03e-001319b6645f",
+ "credits": 0
+}

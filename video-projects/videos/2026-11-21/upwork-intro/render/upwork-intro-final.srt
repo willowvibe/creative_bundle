@@ -1,0 +1,135 @@
+1
+00:00:00,000 --> 00:00:00,480
+Hi,
+
+2
+00:00:00,480 --> 00:00:02,760
+I'm Harish.
+
+3
+00:00:02,760 --> 00:00:05,280
+I help teams get answers from their own
+
+4
+00:00:05,280 --> 00:00:06,040
+documents,
+
+5
+00:00:06,040 --> 00:00:09,680
+and keep their data pipelines from breaking.
+
+6
+00:00:09,680 --> 00:00:11,160
+This is one of my open-source tools.
+
+7
+00:00:11,160 --> 00:00:12,430
+You ask a question,
+
+8
+00:00:12,430 --> 00:00:15,080
+and it answers from your documents,
+
+9
+00:00:15,080 --> 00:00:17,410
+with citations to the exact passage.
+
+10
+00:00:17,410 --> 00:00:19,270
+I test that with an eval you can
+
+11
+00:00:19,270 --> 00:00:20,120
+rerun:
+
+12
+00:00:20,130 --> 00:00:22,890
+it finds the correct source in the top
+
+13
+00:00:22,890 --> 00:00:26,110
+five results 87.5% of the time.
+
+14
+00:00:26,110 --> 00:00:27,170
+On the pipeline side,
+
+15
+00:00:27,170 --> 00:00:28,270
+I built PipelineProbe.
+
+16
+00:00:28,270 --> 00:00:30,310
+One read-only command checks Airflow,
+
+17
+00:00:30,310 --> 00:00:33,920
+dbt and your warehouse,
+
+18
+00:00:33,920 --> 00:00:36,660
+and scores your whole setup from 0 to
+
+19
+00:00:36,660 --> 00:00:37,180
+100,
+
+20
+00:00:37,180 --> 00:00:38,740
+with a list of fixes.
+
+21
+00:00:38,740 --> 00:00:41,610
+I have worked in Python and data engineering
+
+22
+00:00:41,610 --> 00:00:43,440
+for more than seven years.
+
+23
+00:00:43,440 --> 00:00:46,090
+My main tools are Airflow,
+
+24
+00:00:46,090 --> 00:00:46,700
+dbt,
+
+25
+00:00:46,700 --> 00:00:47,840
+Postgres,
+
+26
+00:00:47,840 --> 00:00:50,350
+Snowflake and BigQuery.
+
+27
+00:00:50,350 --> 00:00:54,640
+I charge a fixed price with milestones for
+
+28
+00:00:54,640 --> 00:00:56,590
+every project.
+
+29
+00:00:56,590 --> 00:01:00,520
+I document everything so your team can run
+
+30
+00:01:00,520 --> 00:01:02,200
+it without me.
+
+31
+00:01:02,200 --> 00:01:04,160
+If your pipelines are flaky,
+
+32
+00:01:04,160 --> 00:01:07,430
+or you want to ask your documents questions,
+
+33
+00:01:07,430 --> 00:01:09,250
+send me a message here on Upwork and
+
+34
+00:01:09,250 --> 00:01:10,890
+I'll reply with a plan.

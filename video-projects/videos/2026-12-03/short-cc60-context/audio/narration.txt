@@ -1,0 +1,13 @@
+I cut Claude Code's context from ninety-three thousand tokens to thirty-two thousand. The bill didn't move.
+
+Here's the test. Claude reads a thirteen-hundred-line log to find a bug. Then I ask for one small change.
+
+Top: I just keep going. Bottom: I type slash clear first. Ninety-three thousand tokens in context, versus thirty-two.
+
+The small change cost twelve cents either way. Why? Claude Code caches your old context, so reading it again is cheap. Slash clear throws that cache away, and rebuilding it costs money.
+
+On a short session it was worse: clearing made the next task fifty percent more expensive.
+
+So what is clear for? Room. When the window fills up, Claude compacts it into a summary and details get lost. Clear between unrelated tasks, not to save money.
+
+Next: your first Claude Code skill.

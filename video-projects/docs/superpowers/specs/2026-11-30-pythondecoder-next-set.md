@@ -1,5 +1,7 @@
 # Python Decoder: next set (14–27 Dec 2026)
 
+> **Superseded for Shorts from 3 Dec 2026:** calendar now in `2026-12-03-pythondecoder-december-shorts.md` (2 a week: Tue tools/data, Fri Claude Code). MCP long moved to Sat 5 Dec, uv to Sat 12 Dec.
+
 *2026-11-30. Draft for the owner. Built from the four vidIQ ideas the owner pasted on 30 Nov, checked against vidIQ
 keyword data the same day. Extends the calendar in `2026-11-29-pythondecoder-shorts-series.md`, which ends on 13 Dec.
 The 14 Dec Shorts review can still change Shorts cadence; the long-video slots stay weekly (Sat 18:30 IST).*

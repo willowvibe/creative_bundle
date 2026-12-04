@@ -1,0 +1,45 @@
+# Claude Code in 60s #2 (Shorts). Upload manifest for social-engine; channel @pythondecoder101.
+# Uploaded 2026-12-03: https://youtube.com/shorts/Iem-zEzsvfU, scheduled 4 Dec 2026 18:30 IST; tags, "Claude Code in 60s"
+# playlist and manual English captions set in Studio over CDP. TODO after Sat 5 Dec 18:30 IST: set Related video to the
+# MCP video (R6XMc_unOYA) once it is public (Studio only lists public videos). Plan: docs/superpowers/specs/2026-12-03-pythondecoder-december-shorts.md.
+video: out/cc60_context.mp4   # 1080x1920, 52.9 s, -15 LUFS; make_short.py from the logged runs in runs/ (v2, after agy QA)
+title: "I Cut Claude Code's Context From 93K to 32K Tokens. The Bill Didn't Move. #shorts"
+description: |
+  I expected /clear to save money. In my runs it didn't.
+
+  The test: Claude Code reads a 1,290-line log to find why a nightly job failed, then I ask for one small, unrelated change (a Celsius-to-Kelvin helper with a test).
+  - Keep going in the same session: the small change starts with 92,960 tokens in context and cost $0.116.
+  - /clear first: it starts with 32,096 tokens and cost $0.120.
+  With a short investigation (+2.8K tokens), /clear made the next task cost 49% more ($0.074 vs $0.110).
+
+  Why: Claude Code caches the conversation it has already sent, and re-reading the cache is cheap. /clear throws the cache away, and writing it again costs more than reading it.
+  What /clear is for: room. When the context window fills up, Claude Code compacts it into a summary and details get lost. Clear between unrelated tasks; just don't expect it to cut the next bill. Over a long session the old context is re-read on every turn, so the picture can change.
+
+  One run each, Claude Code 2.1.333 with Opus 5.5, costs as reported by Claude Code (API-equivalent). Your numbers will differ.
+
+  Claude Code in 60s: one practical Claude Code tip per Short. #3 next: your first Claude Code skill.
+
+  #claudecode #aicoding #python #shorts
+language: en
+synthetic_media: false  # channel rule: own voice clone + real data/screens -> no disclosure
+captions:
+  en: out/cc60_context.en.srt
+youtube:
+  account: python-decoder
+  kind: short
+  tags:
+    - claude code
+    - claude code tokens
+    - claude code context
+    - claude code /clear
+    - claude code tips
+    - claude code tutorial
+    - claude code subagents
+    - ai coding
+    - python decoder
+  category: 28
+  made_for_kids: false
+  privacy: private
+  publish_at: "2026-12-04T18:30:00+05:30"   # Fri 4 Dec, 6:30 PM IST (December plan's Friday CC60 slot)
+  playlists:
+    - Claude Code in 60s

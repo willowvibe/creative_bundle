@@ -1,0 +1,48 @@
+# Speech bubbles for the UPI long: key or fun points only, about one a minute. Times from audio/words.json.
+- time: 10.73          # "getting smaller"
+  text: "Smaller each year?"
+  emoji: "🤔"
+  hold: 2.0
+- time: 44.62          # "128 months"
+  text: "128 months of real data"
+  emoji: "📊"
+  hold: 2.2
+- time: 84.97          # "10 million"
+  text: "1 crore = 10 million"
+  emoji: "🇮🇳"
+  hold: 2.2
+- time: 121.34          # "47 times"
+  text: "47× bigger!"
+  emoji: "🚀"
+  hold: 2.0
+- time: 183.38          # "it's for chai"
+  text: "UPI for chai"
+  emoji: "☕"
+  hold: 2.0
+- time: 220.55          # "only 28"
+  text: "Only 28 days!"
+  emoji: "📅"
+  hold: 2.0
+- time: 242.18          # "it went up"
+  text: "February went UP"
+  emoji: "📈"
+  hold: 2.2
+- time: 295.12          # "same answers"
+  text: "Same answers"
+  emoji: "✅"
+  hold: 2.0
+- time: 330.58          # "in the comments"
+  text: "Tell me what you find"
+  emoji: "💬"
+  hold: 1.0
+
+# Avatar-only actions
+- time: 67.16          # "we import"
+  action: glance
+  hold: 1.2
+- time: 216.02          # "do people stop"
+  action: brows
+  hold: 1.0
+- time: 277.08          # "here's the same"
+  action: glance
+  hold: 1.2

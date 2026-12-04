@@ -1,19 +1,22 @@
 # Archive
 
+## Week of 2026-11-30
+DeveeKitchen tiffin teardown on stock footage (v5, 9:20, −14 LUFS, 13 labelled AI stills). Engine gained NVIDIA profile, `shots:` spec, no-repeat stock, round-robin retries, caption overlay, RENDERING doc; agy/Flow removed from image chain. Multi-CLI (agy) QA mandated for all stages; Swiggy biryani rendered at 5:11 with QA fixes.
+
 ## Week of 2026-11-23
-Lip-sync: Rhubarb-based `ve talking-avatar` default (Rhubarb v1.14.0); v2 adds speech bubbles, stressed-syllable mouths; 20 vs 40 ms lead pick pending. Shipped 7-min interview vlog, `phone-vlog-edit` and `tech-tutorial-video` skills; EP1 uploaded private (public 28 Nov 18:30 IST, AI disclosure No); EP2/EP3 built, committed; hybrid lip-sync security review (gap: Inf/NaN crash `fix`). Tiffin-teardown: NVENC profile, multi-shot, stock fallback, Telugu caption fix; agy out of image chain; v5 done.
+Rhubarb lip-sync default (v2 pending); interview vlog, phone-vlog-edit and tech-tutorial skills shipped; EP1 uploaded private; lip-sync security gap (Inf/NaN); tiffin NVENC/multi-shot, v5 done.
 
 ## Week of 2026-11-16
-Om ×108 v5 uploaded private, scheduled 13 Nov. DeveeKitchen Telugu-only spec, no spend. Cheap Agent 1.4.3 on Ollama. Upwork intro via Google Flow: 419/1050 credits spent; D2a verified, 9 takes trimmed, B3 reworded, C2 pace-up planned. Interview vlog trimmed to 10:29, then cut to 7-min limit. Reviewed 7 repos; adopted ffmpeg-skill QC/sync/loudness ideas, skipped whisper.
+Om ×108 v5 uploaded (sched 13 Nov); DeveeKitchen Telugu spec; Cheap Agent 1.4.3 on Ollama; Upwork Google Flow intro (419/1050 credits); interview vlog cut to 7 min; ffmpeg-skill QC/loudness ideas adopted.
 
 ## Week of 2026-11-09
-Audited 7 ext repos; adopted QC/sync/loudness packs. Shipped editorial explainer stack; malacca-3 pilot 20/20 QA; Om ×108 chant. Open: #370 agy save-path bug.
+Audited 7 repos; editorial explainer stack shipped; malacca-3 pilot 20/20 QA; Om ×108 chant; open #370 agy save-path bug.
 
 ## Week of 2026-11-02
-Ep1 master done (−14.9 LUFS); repo audit Phases 0–2; Manifold MCP (113 tools).
+Ep1 master (−14.9 LUFS); repo audit Phases 0–2; Manifold MCP (113 tools).
 
 ## Week of 2026-10-26
-HyperFrames slice 1; audits → Phases 0–2; Mantra Ep1 6-gate pipeline; video-editor Phases 0–5.
+HyperFrames slice 1; audits Phases 0–2; Mantra Ep1 6-gate pipeline; video-editor Phases 0–5.
 
 ## Week of 2026-10-19
 Motion-QA bugs #240–#271 closed; explainer_stills; Saju Video 2; Composition IR spec.
@@ -28,7 +31,7 @@ Vlogger Tasks 17–21 (shorts_factory, thumbnail, beat_sync, 9 MCP tools).
 Pricing registry + BudgetGovernor cost gates; FableCut preview pipeline.
 
 ## Week of 2026-07-27
-Phases F–J (providers, MCP server, SQLite job queue, E2E test); 51-finding audit closed.
+Phases F–J (providers, MCP server, SQLite queue, E2E); 51-finding audit closed.
 
 ## Week of 2026-07-20
 Phases A–C (Kokoro TTS, xfade, YAML templates, budget governance).

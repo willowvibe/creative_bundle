@@ -1,0 +1,23 @@
+I didn't write a single line of this tool. Claude Code wrote it, tested it with thirty-two tests, and fixed a bug it found along the way. I typed four prompts. It cost about forty cents. By the end of this video, you'll know exactly how to do the same thing on your own project.
+
+If you've used ChatGPT or Claude in a browser to write code, you know the routine. You ask, it gives you code, you copy it into a file, you run it, it breaks, you paste the error back, and round you go. Claude Code is different. It runs in your terminal, inside your project folder. It can read your files, create new ones, run commands, and see what happened. And before it changes anything, it asks you.
+
+Here's our project. In my last video, we analysed India's UPI payments with plain Python. Today we'll turn that into a real tool. I type a month, and it prints that month's payments, the money moved, and the average payment, compares them with the month before and the year before, and saves a chart. Our folder has just one file: the CSV with the data.
+
+To start, open a terminal in your project folder and type claude. The first time, it asks whether you trust this folder. Say yes only for your own projects. You'll also see the mode at the bottom: manual mode means Claude asks before every edit and every command. That's the best mode to learn in.
+
+Step one: give Claude some memory. Type slash init. Claude reads the folder, and before it writes anything, it asks: do you want to create CLAUDE.md? Yes. This file is like a note you leave for Claude. It's read at the start of every session, so you don't have to explain your project again. It already knows the columns, the units, and that the first three months are zeros. Now add your own rules. I'm adding two: use uv for everything, and show payments in crore and money in rupees. Then restart Claude, so it reads the new rules.
+
+Step two: plan before code. Press Shift and Tab until you see plan mode. In plan mode, Claude can look, but it can't touch anything. Now I describe the tool in plain English, just like I would to a friend. And here's the plan. It read my rules: payments in crore, money in rupees, with Indian commas. It lists the edge cases, like months before UPI launched, and how it will check its own work. Read the plan. This is the cheapest moment to change your mind. I want the chart to show only the last twenty-four months, so I choose: tell Claude what to change. One line. It updates the plan, and I approve it, with manual approval for edits, so we see every step.
+
+Step three: it builds. First it asks to create the file. Yes. Then it asks to run it. Each command shows up before it runs, so you always know what's happening. It runs the tool for October twenty twenty-six, then it tries the awkward cases: a month before UPI existed, a month that isn't in the data, and input that isn't a month at all. One of those broke the chart, and Claude fixed it on its own. It even noticed that its plan had guessed the average payment slightly wrong, and told me.
+
+Step four: tests. I ask for tests, and it writes thirty-two of them: the calculations, the Indian number format, and every error case. Then it runs them. All thirty-two pass. This is the important habit. Green tests are proof. An AI saying "done" is not.
+
+Now, here's something you should know. Before recording this, I did a practice run with the exact same prompts. Same data, same rules. And that time, the numbers were right, but the money came out as three million, one hundred fifty-two thousand, with American commas. In India we write thirty-one lakh, fifty-two thousand. Nothing crashed. No test failed. I only caught it because I read the output. One prompt fixed it. So the same prompt can give you a different result each time. Always read what it made.
+
+Here's the finished tool. October twenty twenty-six: two thousand five hundred and forty-seven crore payments, up almost six percent on September, and twenty-three percent on last year. And the average payment is down six percent, the same shrinking payment we found last time. I checked every number against my own calculation. They all match.
+
+So, what did it cost? Four prompts, under three minutes of Claude working, and about forty cents, as Claude Code reports it. Your numbers will differ.
+
+Four habits to take away. Give Claude a CLAUDE.md with your rules. Plan before it codes. Make it write tests. And read what it made, every time. Next week, we'll race Polars, pandas and DuckDB on the same big file, to see which one you should learn. See you there.

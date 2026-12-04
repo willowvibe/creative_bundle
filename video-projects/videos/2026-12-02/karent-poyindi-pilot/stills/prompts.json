@@ -1,0 +1,102 @@
+{
+ "s01": {
+  "refs": [
+   "amma"
+  ],
+  "prompt": "The woman from the reference image, cooking at night in a small 1990s Indian village kitchen. She sits at a low platform beside a small brass stove with a blue flame, stirring a steel pot of yellow dal. A single warm bulb and a ceiling fan above, steel vessels on a wooden shelf, a window with moonlight. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s02": {
+  "refs": [
+   "chinna"
+  ],
+  "prompt": "The boy from the reference image standing in a dark kitchen doorway at night, moonlight from a window falling on his face, eyes wide, mouth closed, 1990s Indian village house. Medium shot, face clear. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s03": {
+  "refs": [
+   "amma"
+  ],
+  "prompt": "The woman from the reference image at a small brass stove in a dark village kitchen, lit from below by the blue stove flame, turning her head toward the doorway with a calm half-smile, mouth closed. Medium close-up, face clear. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s04": {
+  "refs": [
+   "nanna",
+   "chinna"
+  ],
+  "prompt": "Dark front room of a 1990s Indian village house lit only by moonlight. The man from the reference holds a glass hurricane lantern with its glass raised and a lit match beside the wick; the boy from the reference stands next to him watching. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s05": {
+  "refs": [
+   "amma"
+  ],
+  "prompt": "Close-up of a small brass pump stove on a low kitchen platform, a steel pot of yellow dal simmering on it, the woman's hand with green saree sleeve and glass bangles on the pump handle, a glowing hurricane lantern on a wooden shelf behind. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s06": {
+  "refs": [
+   "amma"
+  ],
+  "prompt": "Lantern-lit village kitchen at night: round papads frying in a black iron kadai, the woman's hand with glass bangles holding a slotted ladle above the oil, a big steel rice pot steaming beside it, a hurricane lantern on the shelf. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s07": {
+  "refs": [
+   "nanna"
+  ],
+  "prompt": "The man from the reference image standing in a kitchen doorway at night, warm lantern light from inside on his face, towel on his shoulder, mouth closed, looking at his family off screen. Medium shot, face and hands clear. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s08": {
+  "refs": [],
+  "prompt": "Wide view of a flat concrete rooftop terrace of a 1990s Indian village house at night: a straw mat with a glowing hurricane lantern and a steel water jug, a sky full of stars and a big full moon, neighbouring flat roofs around with small lantern glows. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s09": {
+  "refs": [
+   "amma",
+   "chinna",
+   "bujji"
+  ],
+  "prompt": "On a straw mat on a flat rooftop at night by lantern light: the woman kneels serving rice from a big steel pot, the boy and the girl sit cross-legged with steel plates in front of them; only a man's shoulder and arm at the left edge. Stars above. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s10": {
+  "refs": [],
+  "prompt": "Close-up of one steel plate on a straw mat by lantern light: a mound of hot white rice, a scoop of yellow dal, a spoon of red mango pickle, a dollop of ghee and one golden round papad. Steam rising. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s11": {
+  "refs": [
+   "bujji",
+   "chinna"
+  ],
+  "prompt": "On a straw mat on a rooftop at night by lantern light: the girl from the reference in the foreground facing the camera, pouting, pointing back over her shoulder, mouth closed, face clear; the boy from the reference small in the background, turned half away, hiding a papad behind his back. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s12": {
+  "refs": [
+   "amma"
+  ],
+  "prompt": "Close shot of the woman from the reference image sitting on a straw mat on a rooftop at night by lantern light, smiling, holding two halves of a round papad out toward someone off screen, mouth closed, face clear. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s13": {
+  "refs": [
+   "nanna",
+   "chinna",
+   "bujji"
+  ],
+  "prompt": "The man from the reference sitting on a straw mat on a rooftop at night, fanning the boy and the girl with a round palm-leaf hand fan while they eat rice from steel plates with their hands; big moon overhead, lantern beside them. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s14": {
+  "refs": [
+   "bujji",
+   "amma",
+   "chinna"
+  ],
+  "prompt": "On a straw mat on a rooftop at night: the girl dozing with her head on the woman's lap, the boy lying on his back pointing up at the stars, lantern glowing beside them. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s15": {
+  "refs": [],
+  "prompt": "Dark moonlit neighbourhood of flat-roofed houses in a 1990s Indian village at night, all windows dark except a few faint lantern glows, no electric lights, starry sky. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ },
+ "s16": {
+  "refs": [
+   "amma",
+   "nanna",
+   "chinna"
+  ],
+  "prompt": "Seen from slightly behind: the woman, the man and the boy sitting on a straw mat on a flat rooftop under a big full moon, the little girl in a yellow frock with two plaits and red ribbons asleep with her head on the woman's lap, a lantern beside them, stars filling the top of the frame. Wide 16:9 scene. Hand-painted 2D storybook illustration, soft gouache textures, clean outlines, gentle cel shading, warm amber and deep indigo palette, non-photoreal. No text."
+ }
+}

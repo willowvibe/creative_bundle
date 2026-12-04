@@ -1,0 +1,22 @@
+{
+  "youtube": {
+    "account": "python-decoder",
+    "id": "vWPLZhcTZSI",
+    "url": "https://youtube.com/shorts/vWPLZhcTZSI",
+    "via": "browser",
+    "published_at": "2026-12-04T05:39:37.700770+00:00",
+    "history": [
+      {
+        "action": "publish",
+        "at": "2026-12-04T05:39:37.700770+00:00",
+        "changed": [
+          "publish"
+        ],
+        "warnings": [
+          "real ID read from the Studio list; scheduled 15 Dec 2026 18:30 IST (GMT+0530), playlist 'Python, decoded', tags and manual English captions set in Studio over CDP (4 Dec)"
+        ]
+      }
+    ],
+    "caption_hashes": {}
+  }
+}

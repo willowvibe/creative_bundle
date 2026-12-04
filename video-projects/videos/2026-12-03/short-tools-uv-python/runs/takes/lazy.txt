@@ -1,0 +1,8 @@
+$ uv run --isolated --python 3.15 try315.py
+Installed 1 package in 3ms
+lazy import works on Python 3.15.2
+$ uv run try315.py
+  File "/mnt/data2/git_repos/creative_repos/video-projects/videos/2026-12-03/short-tools-uv-python/demo/shop/try315.py", line 1
+    lazy import json
+         ^^^^^^
+SyntaxError: invalid syntax

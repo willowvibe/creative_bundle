@@ -222,3 +222,35 @@ captions were set afterwards over CDP.
 - **Shorts extras:** edit page → `Related video` → "Choose specific video" list → click the title → Save. New playlist
   from the playlist picker: `New playlist` button → `New playlist` menu item → title → Create (defaults: Public,
   newest first).
+
+### 2026-12-03 — CC60 #2 Short (`Iem-zEzsvfU`, scheduled 4 Dec 2026 18:30 IST)
+
+- The driver again exited with "could not read the uploaded video id"; the upload was complete and saved as a private
+  **draft**. Read the ID from the Shorts list row (`vi/<id>` in the thumbnail URL) instead of rerunning.
+- **Finishing a draft:** edit page → `Edit draft` opens `ytcp-uploads-dialog`. Its host element reports as hidden to
+  Playwright; wait on `#next-button` inside it. `#step-badge-3` clicks time out: use `#next-button` until
+  `workflow-step="REVIEW"`. At REVIEW the Next button is gone and `#done-button` reads "Schedule".
+- **Time zone is now a button** (`Time zone`) next to the time field. It opens a list whose highlighted first item was
+  "(GMT+0530) Local Time"; click it explicitly before Schedule.
+- The dialog survived a CDP disconnect at the REVIEW step this time (state kept), unlike earlier dialogs.
+- Captions: `Upload manual` → `With timing` → Continue (file chooser) → row shows "1 draft" → click `English` →
+  ⋮ on Manual subtitles (no text label) → `Publish` → `Update` → "1 published".
+- Related video can't be the scheduled MCP video until it is public.
+
+### 2026-12-04 — five Shorts and the UPI long for `python-decoder`
+
+IDs: `5S3seFy86co`, `F8Au0VihNOw`, `vWPLZhcTZSI`, `afpSpDeHI-4`, `DiGQsDwqoUM` (Shorts), `n_jcvUSstuc` (long), all
+scheduled 18:30 IST on their dates.
+
+- **Same driver gaps as 3 Dec:** every `publish --yes` reported `YouTube accepted the schedule action` but read the
+  wrong ID (EP1's `zDa-6B-8f-s`) and left a private **Draft**. Read the ID from the Content list row, then finish the
+  draft (`#next-button` to REVIEW → Schedule → date, `HH:MM` item, time-zone item `(GMT+0530) Local Time` → Schedule).
+- **Start from the Content page.** A Studio tab left on an edit page made the upload dialog's file input miss
+  (empty "Select files" screen, nothing uploaded).
+- **Upload bar text** is "N minutes left" in the Content row; wait until it is gone before navigating that tab.
+- **Long video captions:** while Studio shows "Still processing / Generating automatic subtitles", a manual upload
+  is accepted but nothing shows. After processing, the uploaded file is the **video-language track** ("English
+  (India)"), not a row in the Translations table (Shorts got a separate "English" row). Publish it from
+  `Edit subtitles` → check the first cue → `Publish`. Verify on the watch page: `ytInitialPlayerResponse.captions…
+  captionTracks` lists `en-IN` with no `kind` (manual).
+- The driver did set the long's custom thumbnail from the manifest's top-level `thumbnail:`.

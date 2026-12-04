@@ -46,3 +46,14 @@ Channel bumpers: `../video-projects/brand/python-decoder/make_bumpers.py`.
 6. Thumbnail concepts (3), user picks; `publish.yaml` (`synthetic_media: false`), `youtube.md` checklist.
 7. `social publish` private → Studio (Claude in Chrome on the owner's account): tags, playlist, captions (publish
    the manual draft), schedule. Record the video id in `youtube.md`.
+
+## Shorts (no avatar)
+
+Plan: `../video-projects/docs/superpowers/specs/2026-12-03-pythondecoder-december-shorts.md` (Tue tools/data/MCP,
+Fri Claude Code in 60s). Recipe and lessons: `docs/TECH_TUTORIALS.md` → "Shorts". Template:
+`videos/2026-12-03/short-cc60-context/` (logged `claude -p` runs → `make_short.py`).
+
+- Log the real runs **before** the hook; if the claim fails, tell the owner and offer the honest result as the story.
+- Quote Claude run costs per scenario and re-quote before extra runs (big-context runs re-read the file every turn).
+- Burned captions on Shorts (muted viewing), unlike the long videos; result/twist on screen in the first ~2.5 s.
+- agy QA on every render version; upload private, then schedule/tags/playlist/captions in Studio over CDP.

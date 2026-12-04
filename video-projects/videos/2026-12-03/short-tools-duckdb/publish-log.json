@@ -1,0 +1,22 @@
+{
+  "youtube": {
+    "account": "python-decoder",
+    "id": "5S3seFy86co",
+    "url": "https://youtube.com/shorts/5S3seFy86co",
+    "via": "browser",
+    "published_at": "2026-12-04T05:30:00.477929+00:00",
+    "history": [
+      {
+        "action": "publish",
+        "at": "2026-12-04T05:30:00.477929+00:00",
+        "changed": [
+          "publish"
+        ],
+        "warnings": [
+          "driver read the wrong video id (zDa-6B-8f-s, EP1) and left a private draft; real ID from the Shorts list; scheduled 8 Dec 2026 18:30 IST (GMT+0530), playlist 'Python, decoded', 9 tags, manual English captions published, all in Studio over CDP (4 Dec)"
+        ]
+      }
+    ],
+    "caption_hashes": {}
+  }
+}

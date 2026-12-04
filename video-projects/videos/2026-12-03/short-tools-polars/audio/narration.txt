@@ -1,0 +1,13 @@
+Same one gigabyte CSV. pandas took about a second. Polars, half a second. Then I changed one word: read CSV became scan CSV. A quarter of a second, and less than half the RAM. Same answer.
+
+Seventeen million orders. The question: revenue per city, top ten.
+
+Top: pandas. Read the CSV, then group by. Middle: Polars, read CSV. Same idea, but it kept twelve cores busy. pandas used about four.
+
+Bottom: scan CSV. Nothing runs until collect. Polars plans the whole query first, and keeps only the two columns it needs.
+
+All three give the same top ten, down to the paisa.
+
+Read CSV loads the whole file: three gigabytes, for pandas and for Polars. Scan CSV peaked at one point two.
+
+Ten runs each, a quiet laptop, the file already in memory. Yours will differ. Next: Ruff against flake8.

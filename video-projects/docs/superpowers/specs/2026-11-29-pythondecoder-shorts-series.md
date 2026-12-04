@@ -1,5 +1,7 @@
 # Python Decoder (@pythondecoder101): Shorts series plan
 
+> **Superseded for Shorts from 3 Dec 2026:** calendar now in `2026-12-03-pythondecoder-december-shorts.md` (2 a week: Tue tools/data, Fri Claude Code). MCP long moved to Sat 5 Dec, uv to Sat 12 Dec.
+
 *2026-11-29. Status (30 Nov): approved by the owner. Decoded #1 is scheduled (`X12xq_1j7nI`, 30 Nov 18:30,
 playlist "Python, decoded" created, related video = the 3.15 video). For CC60 #1 the demo project is built
 (`videos/2026-11-30/short-cc60-claude-md/demo/weather-app/`: 2 tests fail without `WEATHER_OFFLINE=1`, 3 pass with it).

@@ -1,0 +1,9 @@
+SORT BY [slice: (0, 10), dynamic_pred: a7f78791-7b67-4aca-b2d2-d6b8fa98652e, descending: [true]] [col("revenue")]
+  FILTER col("revenue").dynamic_predicate()
+  FROM
+    AGGREGATE[maintain_order: false]
+      [col("amount").sum().alias("revenue")] BY [col("city")]
+      FROM
+      Csv SCAN [data/orders.csv]
+      PROJECT 2/7 COLUMNS
+      ESTIMATED ROWS: 17576372

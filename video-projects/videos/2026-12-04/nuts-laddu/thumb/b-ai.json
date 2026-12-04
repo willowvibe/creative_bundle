@@ -1,0 +1,11 @@
+{
+ "prompt": "Keep this exact steel plate of roasted ingredients from the reference photo (peanuts, pumpkin seeds, cashews, makhana, sunflower seeds, poha, chia seeds) and add three finished dry-fruit laddus in front of the plate. Restyle as a premium overhead food-photography shot on a dark slate surface, warm golden light, gentle shadows, rich warm colours. Place the subject on the LEFT 55% of a 16:9 frame; the RIGHT 45% is a plain, dark warm-charcoal background with soft shadow and nothing on it, for text later. Photorealistic, appetising, crisp at small size. No people, no hands, no text, no letters, no numbers, no logos, no watermark.",
+ "model": "nano-banana-2.1",
+ "reference_images": [
+  "/home/harish/Videos/nuts and dry fruits laddu/PXL_20260609_112739629.jpg"
+ ],
+ "model_kwargs": {
+  "size": "16:9",
+  "resolution": "2K"
+ }
+}

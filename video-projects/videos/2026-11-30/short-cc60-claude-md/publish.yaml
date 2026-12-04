@@ -1,7 +1,7 @@
 # Claude Code in 60s #1 (Shorts). Upload manifest for social-engine; channel @pythondecoder101.
 # Uploaded 2026-11-30: https://youtube.com/shorts/gXimK1YgOB4 (v2), scheduled 2 Dec 2026 18:30 IST; tags, "Claude Code in 60s"
-# playlist (created, Public) and en captions set in Studio over CDP. TODO 12 Dec: set Related video to the MCP video
-# (R6XMc_unOYA) once it is public. Plan: docs/superpowers/specs/2026-11-29-pythondecoder-shorts-series.md.
+# playlist (created, Public) and en captions set in Studio over CDP. TODO after 5 Dec: set Related video to the MCP video
+# (R6XMc_unOYA) once it is public (MCP moved to Sat 5 Dec 18:30 IST). Plan: docs/superpowers/specs/2026-11-29-pythondecoder-shorts-series.md.
 video: out/cc60_claude_md_v2.mp4   # 1080x1920, 46.4 s, -15 LUFS; make_short_v2.py from the rec/ screen recordings (v1: out/cc60_claude_md.mp4)
 title: "This One Line Makes Claude Code 3× Faster and Saves 60% Tokens #shorts"   # set in Studio 30 Nov (hook pass); was "One Line in CLAUDE.md Made Claude Code 3× Faster on My Repo #shorts"
 description: |

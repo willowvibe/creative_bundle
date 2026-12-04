@@ -13,7 +13,9 @@ description: >
 
 Plain FFmpeg + one build script per video in
 `video-projects/videos/<date>/<slug>/build.sh` (renders in `out/`, untracked).
-Worked example: `videos/2026-11-22/interview-vlog/` (`build.sh`, `NOTES.md`).
+Worked example: `videos/2026-11-22/interview-vlog/` (`build.sh`, `NOTES.md`). For overhead cooking/B-roll
+footage with voiceover, zooms, transitions and labels, use `videos/2026-12-04/nuts-laddu/build.py` (GPU path,
+`docs/RENDERING.md` → "Raw-footage edits").
 
 ## 1. Probe first
 

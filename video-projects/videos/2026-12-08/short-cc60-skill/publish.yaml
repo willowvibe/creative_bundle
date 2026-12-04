@@ -1,0 +1,44 @@
+# Claude Code in 60s #3 (Shorts). Upload manifest for social-engine; channel @pythondecoder101.
+# NOT YET UPLOADED. Plan: docs/superpowers/specs/2026-12-03-pythondecoder-december-shorts.md (Fri 11 Dec CC60 slot).
+# Related video: the MCP long (R6XMc_unOYA, public Sat 5 Dec) - set it in Studio after upload.
+video: out/cc60_skill.mp4   # 1080x1920, 49.7 s, -15 LUFS; make_short.py from the logged runs in runs/ and the real TUI takes in rec/
+title: "Claude Got My Discount Function Wrong. One File Fixed It. #shorts"
+description: |
+  Claude Code wrote me a discount function. It returned 16.9915. I wanted 16.99.
+
+  The test: a tiny Python pricing app. One task - write a discount function and a test. Same prompt, same repo, two runs. The only difference was one extra file in the project.
+  - Without it: Claude used plain floats. 16.9915 instead of 16.99, and 5 of my 5 money cases came out wrong (0.025 instead of 0.03, 66.9932... instead of 66.99). 0 of 4 house rules followed.
+  - With it: Decimal, rounded half up to the cent. 16.99 exactly. 4 of 4 house rules followed, 0 of 5 money cases wrong.
+
+  That extra file is a Claude Code skill: one folder, one SKILL.md, with a name and a description that tells Claude when to use it and the rules to follow. Claude loaded it by itself - the prompt never mentioned it.
+
+  The skill cost 11% more per run ($0.121 vs $0.134) and bought four correct rules. Money is Decimal, never float. Round half up, not round(). Type hints on every public function. Fail loudly on bad input.
+
+  Two run pairs, Claude Code 2.1.333 with Opus 5.5, costs as reported by Claude Code (API-equivalent). Your numbers will differ.
+
+  Claude Code in 60s: one practical Claude Code tip per Short. #4 next: a hook that stops Claude committing secrets.
+
+  #claudecode #aicoding #python #shorts
+language: en
+synthetic_media: false  # channel rule: own voice clone + real data/screens -> no disclosure
+captions:
+  en: out/cc60_skill.en.srt
+youtube:
+  account: python-decoder
+  kind: short
+  tags:
+    - claude code
+    - claude code skill
+    - claude code skills
+    - claude code SKILL.md
+    - claude code tips
+    - claude code tutorial
+    - ai coding
+    - python decimal
+    - python decoder
+  category: 28
+  made_for_kids: false
+  privacy: private
+  publish_at: "2026-12-11T18:30:00+05:30"   # Fri 11 Dec, 6:30 PM IST (December plan's Friday CC60 slot)
+  playlists:
+    - Claude Code in 60s

@@ -1,0 +1,42 @@
+{
+ "s02": {
+  "seed": 42,
+  "line_s": 2.151,
+  "voice_end_s": 1.836,
+  "clip_s": 2.333,
+  "out_s": 2.333,
+  "prompt": "Chinna, a 9-year-old Telugu boy in a faded red shirt shouts excitedly to his mother in the kitchen in Telugu; only they speak and their lips follow the speech exactly. standing in a dark kitchen doorway at night, moonlight on his face. Eyes stay open and steady, no blinking, no winking; head and body stay still. Lips close in every pause between phrases. After the last word they fall silent, lips closed, until the end. Static camera. Hand-painted 2D storybook style. Audio: only the voice, no music.",
+  "file": "s02.mp4",
+  "wall_s": 94.2
+ },
+ "s11": {
+  "seed": 7,
+  "line_s": 3.992,
+  "voice_end_s": 3.675,
+  "clip_s": 3.75,
+  "out_s": 3.992,
+  "prompt": "Bujji, a 6-year-old Telugu girl in a yellow frock with two plaits complains loudly to her mother, her mouth opening wide on the very first word Amma in Telugu; only they speak and their lips follow the speech exactly. Anyone else in frame stays silent and still. on a straw mat on a rooftop at night by lantern light. Eyes stay open and steady, no blinking, no winking; head and body stay still. Lips close in every pause between phrases. After the last word they fall silent, lips closed, until the end. Static camera. Hand-painted 2D storybook style. Audio: only the voice, no music.",
+  "file": "s11.mp4",
+  "wall_s": 130.5
+ },
+ "s12": {
+  "seed": 7,
+  "line_s": 4.96,
+  "voice_end_s": 4.753,
+  "clip_s": 5.167,
+  "out_s": 5.167,
+  "prompt": "Amma, a Telugu woman in a green saree with jasmine in her hair speaks soothingly to her two children, smiling, holding out two halves of a papad; her lips rest closed in the pause in Telugu; only they speak and their lips follow the speech exactly. on a straw mat on a rooftop at night by lantern light. Eyes stay open and steady, no blinking, no winking; head and body stay still. Lips close in every pause between phrases. After the last word they fall silent, lips closed, until the end. Static camera. Hand-painted 2D storybook style. Audio: only the voice, no music.",
+  "file": "s12.mp4",
+  "wall_s": 160.0
+ },
+ "s07": {
+  "seed": 42,
+  "line_s": 5.36,
+  "voice_end_s": 5.176,
+  "clip_s": 5.875,
+  "out_s": 5.875,
+  "prompt": "Nanna, a Telugu man with a thick moustache, white vest and towel on his shoulder speaks to his family, first tired from the heat, then cheerful in Telugu; only they speak and their lips follow the speech exactly. standing in a kitchen doorway at night, warm lantern light from inside. Eyes stay open and steady, no blinking, no winking; head and body stay still. Lips close in every pause between phrases. After the last word they fall silent, lips closed, until the end. Static camera. Hand-painted 2D storybook style. Audio: only the voice, no music.",
+  "file": "s07.mp4",
+  "wall_s": 175.8
+ }
+}

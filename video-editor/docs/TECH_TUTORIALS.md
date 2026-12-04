@@ -67,10 +67,38 @@ be merged into `outputs.json` without re-running the old steps (`capture_outputs
 - Schedule from Visibility → Schedule (time zone defaults to GMT+05:30); until the channel has audience data, aim at
   the Indian evening and US morning (EP1: Sat 18:30 IST).
 
+## Shorts (Claude Code in 60s and the Tuesday tools slot)
+
+Plan and calendar: `../video-projects/docs/superpowers/specs/2026-12-03-pythondecoder-december-shorts.md` (2 a week:
+Tue tools/data/MCP, Fri Claude Code). Newest template: `videos/2026-12-08/short-cc60-skill/` (`make_short.py`,
+a Pillow frame = f(t) renderer, with real TUI stills composited in from `rec/shots/`); the real-TUI-recording
+template is `videos/2026-11-30/short-cc60-claude-md/` (`make_short_v2.py`). Results so far: CC60 #1 1.2K views
+in 12 h, 45.5% average viewed; Python-news Shorts ~15 views.
+
+| Step | How | Lesson |
+|---|---|---|
+| Evidence | `demo/run_p.sh` runs each scenario with `claude -p --output-format stream-json`; `summarise.py` reads context at the start of a step, tokens, cost | On `--resume`, `total_cost_usd` and `modelUsage` are **cumulative** for the session: a step's cost is t2 − t1 |
+| Test the claim first | Log the runs before writing the hook | CC60 #2's planned claim ("/clear saves tokens") failed: Claude only `tail`ed/`grep`ped the log (+2.8K tokens), and caching made the follow-up cost the same at 93K vs 32K. The owner chose the honest result as the story |
+| Cost | Quote per scenario; a run that puts a big file in context re-reads it on every turn | The 93K pair cost $1.40 against a $0.40 guess: re-quote before any extra runs |
+| Footage | Real TUI takes (xterm on Xvfb :77, tmux send-keys, x11grab), or a replay drawn from the run logs at $0 | Show the prompt that was really used |
+| Hook | `social-media-skills:hook-writer`, vidIQ wording; the twist must be on screen in the first ~2.5 s muted | |
+| Narration | ElevenLabs API with `video-editor/.env` (voice "Harish- Professional" `ATYMJR0SnaN1mSrsnZEi`, v2, speed 1.08); faster-whisper `medium.en` for `words.json` | The ElevenLabs MCP key is invalid (401). Whisper can put a word inside a pause: check the onset in the waveform |
+| Captions | Align the narration **text** to whisper's timings instead of using whisper's words directly (`audio/align_words.py`): walk the narration, match each token in the whisper stream, keep the narration's spelling and punctuation | Whisper heard "sixteen point nine nine one five" as `16` / `.9915.` and split "SKILL.md" into three tokens. It also gives **overlapping** timings (a long token tail running into the next word), which makes the caption switch early — clamp every word's end to the next word's start |
+| Visual grammar | Navy CC60 look + house stickers (pop, keyline-first, idle loop) + techniques from reference Shorts: striped context bars, tilted pills with a hard black shadow, dim the idle panel, caption pill on the active word | Fit captions to width; exactly one active word; no lone "Top:" phrases. Fit text to the box width (`fit_text`) and size code cards to their content, so nothing is clipped or floats in dead space |
+| QA | agy (`Ask-Antigravity`) watches the render with the script | It caught edge-clipped captions, a mismatched difference, garbled log lines and a prompt that wasn't the one used. Budget **3 passes**: it finds overlap and timing defects that only show on the settled frame, not in a still |
+| Upload | `social publish … --via browser --yes`, then finish the draft in Studio over CDP | Driver can't read the id: take it from the Shorts list. Steps: social-engine `docs/live-verification.md` (2026-12-03) |
+| SRT | Write the caption cues from the same phrases the burned captions use, and clamp each cue's end to the next cue's start | Overlapping cues are rejected by Studio and confuse the auto-caption engine. A one-word cue reads badly — fold it into the phrase before it |
+| Scene change | Dip the frame to navy and back over ~0.2 s | A horizontal slide pushes a long headline off the frame edge (it clips for 2 frames); a cross-fade shows two headlines on top of each other. A dip reads as a cut and never clips |
+
 ## Open items
 
 - `#372`: the screen-track renderer, diagram engine, SFX and music mix are still per-project scripts (copied EP1 → EP2
-  → EP3); three videos now reuse them, so port them into the engine as a `ve tutorial` command.
+  → EP3); three videos now reuse them, so port them into the engine as a `ve tutorial` command. **Recommended route
+  (2026-12-02):** build the scenes on HyperFrames, now 0.9.7 on `main` (8f193c2). Studio's timeline editor then fixes
+  cue and callout timing by drag, writing `data-start` into the scene. `render --start/--end` re-renders only a part
+  (useful for inserting a use case), and `snapshot` replaces the still renders. Other ranked ideas (Shorts per episode,
+  SoundCraft mix template, VectorCraft charts, EffectCraft bumpers, AniCraft gestures, carousel):
+  `plans/2026-12-02-new-video-types.md`.
 - Thumbnails in Flow through Claude in Chrome: a prompt containing "@" (e.g. `@mcp.tool`) silently doesn't submit;
   the uploaded photo may be missing from the ingredient picker, so add it from its tile menu (⋮ → Add to prompt).
 - `#373`: flow-mcp generation is broken by Flow renaming its "Agent" button to "Flow agent" (`~/flow-mcp/src/flow.ts`).

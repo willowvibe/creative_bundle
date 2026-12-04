@@ -1,0 +1,19 @@
+<!doctype html><!-- Laddu thumbnail, 1280x720, AI-restyled from the owner's photos (make_bg.py, nano-banana-2.1 edit). ?v=a (laddus close) | ?v=b (ingredient plate).
+     Render: google-chrome --headless --hide-scrollbars --window-size=1280,720 --screenshot=thumbnail-a.png "file://$PWD/thumb.html?v=a" -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;font-family:"Noto Sans Telugu","Noto Sans",sans-serif;background:#1d1b19}
+#bga{position:absolute;inset:0;width:1280px;height:720px;object-fit:cover}
+#bgb{position:absolute;inset:0;width:1280px;height:720px;object-fit:cover}
+.g{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,12,10,0) 45%,rgba(15,12,10,.45) 70%)}
+.t{position:absolute;right:44px;top:70px;width:720px;text-align:right;color:#fff}
+.a{font-size:76px;font-weight:800;line-height:1.15;text-shadow:0 4px 14px #000}
+.b{display:inline-block;margin-top:22px;background:#E0283F;color:#fff;font-weight:800;font-size:74px;padding:6px 26px;font-family:"Noto Sans",sans-serif;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}
+.c{margin-top:30px;font-size:46px;white-space:nowrap;font-weight:800;color:#FFD34D;text-shadow:0 4px 14px #000}
+.w{position:absolute;left:28px;bottom:22px;font:700 26px "Noto Sans",sans-serif;color:rgba(255,255,255,.55);text-shadow:0 2px 6px #000}
+</style></head><body>
+<img id="bga" src="bg-ai-a.png"><img id="bgb" src="bg-ai-b.png" style="display:none"><div class="g"></div>
+<div class="t" id="ta"><div class="a">Sugar లేని లడ్డూ</div><div class="b">Protein Bomb 💪</div><div class="c" style="font-size:52px">10 రకాల dry fruits · బెల్లం</div></div>
+<div class="t" id="tb" style="display:none"><div class="a">ఒక్క లడ్డూ =</div><div class="b">Protein Power!</div><div class="c">Sugar లేదు · బెల్లం మాత్రమే</div></div>
+<div class="w">DeveeKitchen</div>
+<script>const v=new URLSearchParams(location.search).get("v")||"a";
+if(v==="b"){bga.style.display="none";bgb.style.display="";ta.style.display="none";tb.style.display="";}</script></body></html>

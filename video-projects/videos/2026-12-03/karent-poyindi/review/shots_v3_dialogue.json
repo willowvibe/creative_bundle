@@ -1,0 +1,623 @@
+{
+ "title": "కరెంట్ పోయింది — 90s Kitchen Stories, episode 1",
+ "format": {
+  "aspect": "16:9",
+  "size": [
+   1920,
+   1080
+  ],
+  "target_seconds": 190,
+  "language": "te-IN",
+  "subtitles": "Telugu .te.srt sidecar (no burned captions)"
+ },
+ "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+ "characters": {
+  "amma": "Lakshmi (Amma), about 35, Telugu woman, slim, wheatish skin, hair in a long plait with jasmine, red bindi, green cotton saree with a thin maroon border, glass bangles, small gold studs",
+  "nanna": "Ramu (Nanna), about 40, Telugu man, thick black moustache, short black hair, white cotton banian and checked blue lungi, towel on one shoulder",
+  "chinna": "Chinna, 9-year-old Telugu boy, short messy hair, big eyes, faded red half-sleeve shirt and khaki school shorts",
+  "bujji": "Bujji, 6-year-old Telugu girl, two short plaits with red ribbons, round face, yellow frock with small flowers",
+  "padma": "Padma aunty (neighbour), about 45, Telugu woman, plump, hair in a bun, orange cotton saree, big red bindi, holds a hurricane lantern"
+ },
+ "voices": {
+  "narrator": "owner's cloned voice ATYMJR0SnaN1mSrsnZEi, eleven_v4, te",
+  "amma": "ElevenLabs library, female ~35, warm",
+  "nanna": "ElevenLabs library, male ~40, easy-going",
+  "chinna": "ElevenLabs library, boy ~9",
+  "bujji": "ElevenLabs library, girl ~6",
+  "padma": "ElevenLabs library, female ~45, warm, friendly, a little loud (calling across roofs)"
+ },
+ "voice_engine": "ElevenLabs eleven_v4 for every voice (emotion as inline tags); Sarvam is only the text reviewer",
+ "shots": [
+  {
+   "id": "e01",
+   "kind": "motion",
+   "seconds": 6,
+   "who": [
+    "amma"
+   ],
+   "image": "Night kitchen of a small flat-roofed house: Amma at a brass kerosene pump stove on the floor-level platform, a pot of pappu simmering, one bare incandescent bulb and a ceiling fan above, steel vessels on a wooden shelf.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Fan turns, steam rises, Amma stirs the pot; after 2 seconds the room goes dark except the blue stove flame. single continuous take, no cuts, no camera changes, and nobody else in frame.",
+   "vo": {
+    "who": "chinna",
+    "te": "అయ్యో!",
+    "en": "Oh no!",
+    "also": [
+     "bujji"
+    ]
+   },
+   "emotion": "both kids together, surprised",
+   "sfx": "ceiling fan hum, crickets, stove hiss; fan winding down at the cut",
+   "vo_note": "record \"అయ్యో!\" in both kids' voices and overlay them at the cut",
+   "reuse": "pilot s01"
+  },
+  {
+   "id": "e02",
+   "kind": "lipsync",
+   "seconds": 4,
+   "who": [
+    "chinna"
+   ],
+   "image": "Chinna standing in the kitchen doorway in the dark, moonlight from a window on his face, mouth closed, eyes wide.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "line": {
+    "te": "అమ్మా! కరెంట్ పోయింది!",
+    "en": "Amma! The power's gone!"
+   },
+   "speaker": "chinna",
+   "emotion": "shouting, excited more than scared",
+   "sfx": "crickets",
+   "motion": "spoken exactly as written.",
+   "reuse": "pilot s02"
+  },
+  {
+   "id": "e03",
+   "kind": "lipsync",
+   "seconds": 5,
+   "who": [
+    "amma"
+   ],
+   "image": "Amma at the stove, lit from below by the blue kerosene flame, turning her head toward the doorway, calm half-smile, mouth closed.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "line": {
+    "te": "అరవొద్దు చిన్నా, ఆ లాంతరు తీసుకురా. అగ్గిపెట్టె అక్కడే ఉందిలే.",
+    "en": "Don't shout, Chinna, bring that lantern. The matchbox is right there."
+   },
+   "speaker": "amma",
+   "emotion": "calm, used to it",
+   "sfx": "stove hiss",
+   "motion": "spoken exactly as written.",
+   "reuse": "pilot s03"
+  },
+  {
+   "id": "e04",
+   "kind": "lipsync",
+   "seconds": 5,
+   "who": [
+    "bujji",
+    "amma"
+   ],
+   "image": "Bujji in the dark kitchen clutching the end of Amma's green saree, scared, big eyes, lit by the blue stove flame, face clear, mouth closed; only Amma's saree and arm at the edge.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "spoken exactly as written.",
+   "sfx": "",
+   "emotion": "scared, small voice",
+   "line": {
+    "te": "అమ్మా… చీకటిగా ఉంది, భయమేస్తోంది.",
+    "en": "Amma… it's dark, I'm scared."
+   },
+   "speaker": "bujji"
+  },
+  {
+   "id": "e05",
+   "kind": "motion",
+   "seconds": 5,
+   "who": [
+    "amma",
+    "bujji"
+   ],
+   "image": "Amma kneels and hugs Bujji close in the dark kitchen, seen over Amma's shoulder from behind: Amma's back and plait to camera, Bujji's face resting on her shoulder in blue stove light.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Amma pulls Bujji into a hug and strokes her head.",
+   "sfx": "",
+   "emotion": "soothing",
+   "vo": {
+    "who": "amma",
+    "te": "భయమెందుకు? నేను ఇక్కడే ఉన్నాగా.",
+    "en": "Why be scared? I'm right here."
+   }
+  },
+  {
+   "id": "e06",
+   "kind": "lipsync",
+   "seconds": 4,
+   "who": [
+    "chinna",
+    "nanna"
+   ],
+   "image": "Chinna in the moonlit front room reaching up toward a matchbox in Nanna's hand, eager grin, mouth closed.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "spoken exactly as written.",
+   "sfx": "crickets",
+   "emotion": "eager, pleading",
+   "line": {
+    "te": "నాన్నా, అగ్గిపుల్ల నేను గీస్తా!",
+    "en": "Nanna, let me strike the match!"
+   },
+   "speaker": "chinna"
+  },
+  {
+   "id": "e07",
+   "kind": "motion",
+   "seconds": 8,
+   "who": [
+    "chinna",
+    "nanna"
+   ],
+   "image": "Dark front room lit only by moonlight: Nanna holds a glass kerosene hurricane lantern with its glass already raised, a lit match in his other hand right beside the wick; Chinna stands next to him watching.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Nanna touches the match to the wick and warm amber lantern light blooms across the room. single continuous take, no cuts, no camera changes, and nobody else in frame.",
+   "sfx": "match strike, glass clink, soft whoomp of the wick",
+   "reuse": "pilot s04",
+   "vo": {
+    "who": "nanna",
+    "te": "ఉండరా, చేయి కాల్చుకుంటావ్.",
+    "en": "Wait, you'll burn your hand."
+   },
+   "emotion": "laughing"
+  },
+  {
+   "id": "e08",
+   "kind": "motion",
+   "seconds": 8,
+   "who": [
+    "amma"
+   ],
+   "image": "Close on a brass kerosene pump stove on a low kitchen platform: a steel pot of yellow pappu simmering on it, Amma's hand on the pump plunger, the hurricane lantern glowing on the wooden shelf behind.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Amma pumps the plunger twice and the blue flame roars taller under the simmering pappu. single continuous take, no cuts, no camera changes, and nobody else in frame.",
+   "sfx": "pump squeaks, flame roar, pappu bubbling",
+   "reuse": "pilot s05"
+  },
+  {
+   "id": "e09",
+   "kind": "motion",
+   "seconds": 4,
+   "who": [
+    "chinna"
+   ],
+   "image": "Chinna holding out a stack of raw round appadalu toward the lantern-lit stove.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Chinna hands the appadalu over.",
+   "sfx": "",
+   "emotion": "busy, warm",
+   "vo": {
+    "who": "amma",
+    "te": "చిన్నా, ఆ అప్పడాలు కాస్త ఇటు ఇయ్యి.",
+    "en": "Chinna, pass me those appadalu."
+   }
+  },
+  {
+   "id": "e10",
+   "kind": "motion",
+   "seconds": 8,
+   "who": [
+    "amma"
+   ],
+   "image": "Lantern-lit kitchen: appadalu frying in a black iron kadai, Amma's hand holding a slotted ladle just above the oil, a big steel rice pot steaming beside it, the lantern on the shelf.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Appadalu puff up and curl in the hot oil while rice steam drifts across the lantern glow. single continuous take, no cuts, no camera changes, and nobody else in frame.",
+   "sfx": "oil crackle, appadam crisp",
+   "reuse": "pilot s06"
+  },
+  {
+   "id": "e11",
+   "kind": "motion",
+   "seconds": 5,
+   "who": [
+    "bujji"
+   ],
+   "image": "Bujji crouched by a plate of fresh golden appadalu in the lantern-lit kitchen, sneaking one, blowing on it.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Bujji grabs a hot appadam, blows on it, shakes her fingers.",
+   "sfx": "",
+   "emotion": "laughing warning",
+   "vo": {
+    "who": "amma",
+    "te": "వేడిగా ఉంది, ఆగు బుజ్జీ!",
+    "en": "It's hot, wait Bujji!"
+   }
+  },
+  {
+   "id": "e12",
+   "kind": "lipsync",
+   "seconds": 5,
+   "who": [
+    "nanna"
+   ],
+   "image": "Nanna standing in the kitchen doorway, lit by warm spill from the lantern inside, towel resting on his shoulder, face and hands clear, mouth closed, looking at the family.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "line": {
+    "te": "లోపల మహా ఉక్కపోతగా ఉంది. రండి, మేడ మీదకి పోదాం.",
+    "en": "It's so stuffy inside. Come, let's go up to the roof."
+   },
+   "speaker": "nanna",
+   "emotion": "tired from the heat, then decides cheerfully",
+   "sfx": "crickets",
+   "motion": "spoken exactly as written.",
+   "reuse": "pilot s07"
+  },
+  {
+   "id": "e13",
+   "kind": "motion",
+   "seconds": 5,
+   "who": [
+    "nanna",
+    "chinna",
+    "bujji"
+   ],
+   "image": "Narrow concrete stairs up to the roof at night: Nanna with the rice pot, Chinna with a rolled straw mat, Bujji hugging a steel water jug, lantern light on the wall.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "The family climbs the stairs carrying dinner up to the roof.",
+   "sfx": "",
+   "emotion": ""
+  },
+  {
+   "id": "e14",
+   "kind": "motion",
+   "seconds": 5,
+   "who": [
+    "nanna",
+    "chinna"
+   ],
+   "image": "On the flat roof at night, low angle: water splashing from Nanna's hand onto the hot concrete floor, Chinna's bare feet hopping on the wet floor, faces out of frame.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Water splashes on the warm floor, faint steam rises, Chinna hops.",
+   "sfx": "",
+   "emotion": "hopping, laughing",
+   "vo": {
+    "who": "chinna",
+    "te": "నాన్నా, నేల ఇంకా వేడిగానే ఉంది!",
+    "en": "Nanna, the floor's still hot!"
+   }
+  },
+  {
+   "id": "e15",
+   "kind": "move",
+   "seconds": 5,
+   "who": [],
+   "image": "Wide view of the flat roof at night: a straw mat with the lantern, a steel water jug, a sky full of stars and a big moon, neighbours' flat roofs around with small lantern glows.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "move": "slow push in from the stairs toward the mat",
+   "sfx": "crickets, distant dog bark, neighbours' faint chatter",
+   "reuse": "pilot s08"
+  },
+  {
+   "id": "e16",
+   "kind": "lipsync",
+   "seconds": 5,
+   "who": [
+    "padma"
+   ],
+   "image": "Padma aunty on the neighbouring flat roof holding a lantern, calling across, mouth closed, moonlight and stars behind.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "spoken exactly as written.",
+   "sfx": "",
+   "emotion": "calling across, friendly",
+   "line": {
+    "te": "లక్ష్మీ! మీక్కూడా పోయిందా కరెంట్?",
+    "en": "Lakshmi! Did your power go too?"
+   },
+   "speaker": "padma"
+  },
+  {
+   "id": "e17",
+   "kind": "motion",
+   "seconds": 5,
+   "who": [
+    "amma"
+   ],
+   "image": "Amma seen from behind on the family roof, facing the neighbour's roof across the gap, lantern beside her, the neighbour aunty small across the way.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Amma waves to the neighbour as she calls back.",
+   "sfx": "",
+   "emotion": "cheerful",
+   "vo": {
+    "who": "amma",
+    "te": "అవునొదినా, ఊరంతా పోయినట్టుంది.",
+    "en": "Yes, akka, looks like the whole town's out."
+   }
+  },
+  {
+   "id": "e18",
+   "kind": "motion",
+   "seconds": 5,
+   "who": [],
+   "image": "Wide view: a row of flat roofs at night, a family on each roof with a lantern and a mat, children waving across, big full moon.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Children wave across roofs, lanterns flicker, a gentle breeze.",
+   "sfx": "",
+   "emotion": ""
+  },
+  {
+   "id": "e19",
+   "kind": "motion",
+   "seconds": 8,
+   "who": [
+    "amma",
+    "chinna",
+    "bujji"
+   ],
+   "image": "On the straw mat on the flat roof by lantern light: Amma kneels with the steel rice pot, Chinna and Bujji sit with steel plates in front of them; Nanna is only a shoulder and arm at the left edge, his face out of frame.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Amma scoops one ladle of hot rice onto Chinna's plate while steam rises and the kids lean in. single continuous take, no cuts, no camera changes, and nobody else in frame except Nanna's shoulder at the edge.",
+   "sfx": "ladle on steel, crickets",
+   "reuse": "pilot s09"
+  },
+  {
+   "id": "e20",
+   "kind": "motion",
+   "seconds": 8,
+   "who": [],
+   "image": "Close-up hero shot of one steel plate on the mat by lantern light: a mound of hot white rice, a scoop of yellow mudda pappu, a spoon of red avakaya mango pickle, a dollop of ghee, one golden appadam.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "The ghee slowly melts into the hot rice and pappu, steam curls up, lantern light flickers. single continuous take, no cuts, no camera changes, and nobody else in frame.",
+   "sfx": "soft steam, crickets",
+   "reuse": "pilot s10"
+  },
+  {
+   "id": "e21",
+   "kind": "lipsync",
+   "seconds": 5,
+   "who": [
+    "nanna",
+    "bujji"
+   ],
+   "image": "Nanna on the mat holding out a round morsel of rice and dal in his fingers toward the camera, smiling, face clear, mouth closed, lantern light; only Bujji's shoulder and plait at the near edge.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "spoken exactly as written.",
+   "sfx": "",
+   "emotion": "loving, playful",
+   "line": {
+    "te": "ఇదిగో, నాన్న చేతి ముద్ద. ఆ… నోరు తెరువు.",
+    "en": "Here, a bite from Nanna's hand. Open wide."
+   },
+   "speaker": "nanna"
+  },
+  {
+   "id": "e22",
+   "kind": "motion",
+   "seconds": 5,
+   "who": [
+    "bujji",
+    "chinna"
+   ],
+   "image": "Bujji chewing happily with puffed cheeks in lantern light; Chinna's hand reaching in from the edge of frame toward the plate.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Bujji chews happily, Chinna's hand reaches for the rice.",
+   "sfx": "",
+   "emotion": "whiny, cute",
+   "vo": {
+    "who": "chinna",
+    "te": "నాకూ కావాలి!",
+    "en": "I want one too!"
+   }
+  },
+  {
+   "id": "e23",
+   "kind": "lipsync",
+   "seconds": 5,
+   "who": [
+    "bujji",
+    "chinna"
+   ],
+   "image": "Bujji in the foreground on the mat facing the camera, pouting, pointing back over her shoulder, mouth closed and face clear; Chinna small in the background, turned half away, hiding an appadam behind his back.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "line": {
+    "te": "అమ్మా, చూడు! అన్నయ్య నా అప్పడం లాక్కున్నాడు!",
+    "en": "Amma, look! Big brother grabbed my appadam!"
+   },
+   "speaker": "bujji",
+   "emotion": "complaining, half crying",
+   "sfx": "crickets",
+   "motion": "spoken exactly as written.",
+   "reuse": "pilot s11"
+  },
+  {
+   "id": "e24",
+   "kind": "lipsync",
+   "seconds": 6,
+   "who": [
+    "amma"
+   ],
+   "image": "Close shot of Amma on the mat by lantern light, smiling, holding the two halves of an appadam out toward the kids (out of frame), mouth closed, face clear.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "line": {
+    "te": "సరే సరే, గొడవ పడకండి. ఇద్దరూ చెరో సగం తినేయండి.",
+    "en": "Okay okay, don't fight. Both of you have half each."
+   },
+   "speaker": "amma",
+   "emotion": "amused, gentle",
+   "sfx": "crickets",
+   "motion": "spoken exactly as written.",
+   "reuse": "pilot s12"
+  },
+  {
+   "id": "e25",
+   "kind": "lipsync",
+   "seconds": 5,
+   "who": [
+    "chinna"
+   ],
+   "image": "Chinna holding a bite of rice with red avakaya mango pickle, eyes watering, cheeks red, face clear, mouth closed, a steel tumbler of water beside him.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "spoken exactly as written.",
+   "sfx": "",
+   "emotion": "spluttering, funny",
+   "line": {
+    "te": "అమ్మో, కారం!",
+    "en": "Ouch, spicy!"
+   },
+   "speaker": "chinna"
+  },
+  {
+   "id": "e26",
+   "kind": "motion",
+   "seconds": 8,
+   "who": [
+    "nanna",
+    "chinna",
+    "bujji"
+   ],
+   "image": "Nanna sitting on the mat fanning Chinna and Bujji with a round palm-leaf hand fan while the kids eat rice with their hands, big moon overhead, lantern beside them.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Nanna waves the fan slowly, the lantern flame sways and the kids eat happily. single continuous take, no cuts, no camera changes, and nobody else in frame.",
+   "sfx": "fan swish, crickets",
+   "reuse": "pilot s13"
+  },
+  {
+   "id": "e27",
+   "kind": "lipsync",
+   "seconds": 4,
+   "who": [
+    "chinna"
+   ],
+   "image": "Chinna lying on his back on the mat pointing up at a bright star, face clear in lantern light, mouth closed.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "spoken exactly as written.",
+   "sfx": "",
+   "emotion": "curious",
+   "line": {
+    "te": "నాన్నా, ఆ నక్షత్రం పేరేంటి?",
+    "en": "Nanna, what's that star called?"
+   },
+   "speaker": "chinna"
+  },
+  {
+   "id": "e28",
+   "kind": "motion",
+   "seconds": 5,
+   "who": [
+    "nanna"
+   ],
+   "image": "The starry sky above the roof with the big moon, Nanna's arm and pointing hand in silhouette at the bottom of frame.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Nanna points at a star and smiles.",
+   "sfx": "",
+   "emotion": "calm, fond",
+   "vo": {
+    "who": "nanna",
+    "te": "అది ధ్రువ నక్షత్రం. ఎప్పుడూ అక్కడే ఉంటుంది.",
+    "en": "That's the pole star. It's always right there."
+   }
+  },
+  {
+   "id": "e29",
+   "kind": "motion",
+   "seconds": 6,
+   "who": [
+    "bujji",
+    "amma",
+    "chinna"
+   ],
+   "image": "Bujji dozing with her head on Amma's lap on the mat, Chinna lying on his back pointing at the stars.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Chinna traces a line between stars with his finger, Amma strokes Bujji's hair. single continuous take, no cuts, no camera changes, and nobody else in frame.",
+   "sfx": "crickets, soft breeze",
+   "reuse": "pilot s14"
+  },
+  {
+   "id": "e30",
+   "kind": "motion",
+   "seconds": 6,
+   "who": [
+    "amma",
+    "bujji"
+   ],
+   "image": "Close on sleeping Bujji's face on Amma's lap, Amma's hand with glass bangles gently patting her, green saree, moonlight; Amma's face out of frame.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Amma pats Bujji slowly in rhythm.",
+   "sfx": "",
+   "emotion": "humming a lullaby, soft",
+   "vo": {
+    "who": "amma",
+    "te": "చందమామ రావే… జాబిల్లి రావే…",
+    "en": "Come, moon… come, little moon…"
+   }
+  },
+  {
+   "id": "e31",
+   "kind": "motion",
+   "seconds": 8,
+   "who": [],
+   "image": "Dark moonlit neighbourhood of flat roofs at night, windows dark except a few faint lantern glows, no electric lights on yet.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "Electric lights flicker and come on in the houses one by one, a tube light glowing in a window below. single continuous take, no cuts, no camera changes, and no people in frame.",
+   "vo": {
+    "who": "chinna",
+    "te": "అప్పుడే వచ్చేసిందా…",
+    "en": "Already back?…"
+   },
+   "emotion": "disappointed groan",
+   "sfx": "distant cheer, ceiling fans starting below",
+   "reuse": "pilot s15"
+  },
+  {
+   "id": "e31b",
+   "kind": "lipsync",
+   "seconds": 4,
+   "who": [
+    "chinna"
+   ],
+   "image": "Chinna lying on the mat, half asleep, eyes heavy, looking up at his father off screen, face clear, mouth closed, lantern light, lights on in the houses behind.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "spoken exactly as written.",
+   "sfx": "crickets",
+   "emotion": "sleepy, pleading",
+   "line": {
+    "te": "నాన్నా… ఇక్కడే పడుకుందాం…",
+    "en": "Nanna… let's sleep here…"
+   },
+   "speaker": "chinna"
+  },
+  {
+   "id": "e32",
+   "kind": "lipsync",
+   "seconds": 5,
+   "who": [
+    "nanna"
+   ],
+   "image": "Nanna sitting on the mat looking down tenderly at his children off screen, face clear, mouth closed, lights now on in the houses behind.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "motion": "spoken exactly as written.",
+   "sfx": "",
+   "emotion": "tender, soft",
+   "line": {
+    "te": "సరే రా, ఈ రాత్రికి ఇక్కడే పడుకుందాం.",
+    "en": "Alright, tonight we'll sleep right here."
+   },
+   "speaker": "nanna"
+  },
+  {
+   "id": "e33",
+   "kind": "move",
+   "seconds": 22,
+   "who": [
+    "amma",
+    "nanna",
+    "chinna"
+   ],
+   "image": "The family on the flat roof under a big moon, seen from slightly behind: Amma, Nanna and Chinna sitting on the mat, Bujji (yellow frock, two plaits with red ribbons) asleep with her head on Amma's lap, lantern beside them, stars filling the top of the frame.",
+   "style": "Hand-painted 2D illustration, warm storybook animation look: soft gouache textures, clean outlines, gentle cel shading, warm lantern and moonlight palette (amber, deep indigo, soft teal). Clearly illustrated and non-photoreal. 1990s small-town Andhra/Telangana home. No text, no letters, no logos, no brand names, no watermark, no modern objects (no phones, no LPG cylinder, no LED lights, no flat-screen TV).",
+   "move": "very slow push in, then hold for the end card",
+   "vo": {
+    "who": "narrator",
+    "te": "అప్పట్లో కరెంట్ పోతే కష్టం అనుకునేవాళ్ళం కాదు… మేడ మీద వెన్నెల, లాంతరు వెలుగులో అమ్మ చేతి పప్పన్నం, ఆవకాయ. మీ చిన్నప్పుడు కరెంట్ పోతే ఇంట్లో ఏం చేసేవాళ్ళు? కామెంట్స్‌లో చెప్పండి.",
+    "en": "Back then, a power cut never felt like trouble… moonlight on the roof, Amma's pappu-rice and avakaya by lantern light. What did your family do when the power went out? Tell us in the comments."
+   },
+   "emotion": "warm, slow, smiling",
+   "sfx": "crickets fade, soft bed swells",
+   "reuse": "pilot s16"
+  }
+ ]
+}

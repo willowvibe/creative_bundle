@@ -19,6 +19,34 @@ same `--job-id` and unchanged narration costs no ElevenLabs characters. Insertin
 the ids of every later scene and can re-buy their narration.
 Check the account's `character_count` before and after a render.
 
+## Raw-footage edits (own camera clips): GPU path, measured 2026-12-04
+
+For videos cut from the owner's own phone footage (first one: the nuts & dry fruits laddu recipe,
+`../video-projects/videos/2026-12-04/nuts-laddu/build.py`, 39 Pixel 4K HEVC clips → 3:51 at 1080p). Not `ve explain`.
+
+| Stage | First version (CPU) | GPU version |
+|---|---|---|
+| Segments (46 shots: trim, speed, zoom, grade) | ~5–6 min, `zoompan` + libx264 at ~10 cores per shot | 197 s, 4 in parallel |
+| Assembly (transitions + labels) | 13–14 min, one 46-input `xfade` graph with 30 full-frame looped PNGs, 14 GB RAM, swapping | 31 s |
+| Mux (watermark + audio) | ~1 min | 43 s |
+
+What made it fast:
+- **Segments on the GPU:** `-init_hw_device vulkan -hwaccel cuda` decode, then `libplacebo` with per-frame
+  `crop_w/crop_h/crop_x/crop_y` expressions (`t` in seconds) for push/pull/punch zooms from the 4K frame, plus
+  `contrast/saturation/gamma` for the grade, then `h264_nvenc`. One 8 s punch shot: 15.4 s CPU → 5.5 s GPU at
+  under one core. The 4 GB laptop RTX 3050 runs 4 at once; VRAM is not the limit.
+- **Overlays burned into each segment** from their absolute timeline windows, not layered over the whole video.
+- **Frame-exact timeline:** every segment a whole number of frames, every transition whole frames.
+- **Assembly from pieces:** each segment's body and each transition (an `xfade` of the outgoing tail and the
+  incoming head) is encoded with the same NVENC settings, then stream-copy concat.
+
+Traps:
+- A long `xfade` chain silently ends early unless every input gets `settb=AVTB,setpts=PTS-STARTPTS,fps=30`.
+- A segment whose source runs out (out point past the clip end) comes out short and shifts every later
+  transition; pad with `tpad=stop_mode=clone`.
+- Noto Sans Telugu has no Latin glyphs: draw mixed Telugu/English text as separate runs (PIL + raqm).
+- Still on the CPU: photo Ken Burns (`zoompan`) and the blurred end card at 4K, the slowest remaining parts.
+
 ## The NVIDIA profile (automatic)
 
 `video_editor_core.hyperframes_cli.gpu_render_profile()` adds settings to every HyperFrames call (render,
@@ -137,7 +165,55 @@ not cached) and QA after it. Caching the footage verdicts is the next step.
   approved shots, pin them as `file:` shots (see STOCK_EXPLAINERS.md). That is how the tiffin edits kept
   every shot.
 
-## Making the scene render faster: findings, 2026-12-02 (not yet tested)
+## HyperFrames version: 0.9.7 (from 2026-12-02)
+
+`package.json` pins `hyperframes` **0.9.7** (was 0.8.208). `ve doctor` shows `0.9.7  local bin, pinned 0.9.7`.
+The render flags `ve` passes (`--gpu --browser-gpu --workers N --frames-cache-dir`) are unchanged. No release
+from 0.8.208 to 0.10.10 lists a breaking change to them. 0.10.0 raises the floor to Node 22.19 (we run 22.22).
+
+**Regression, 2026-12-02.** Four scenes from tool-lab's sprite-engine set (`regress.json`) were copied and
+rendered with each version. Same flags (`--gpu --browser-gpu --workers 6`), PRIME env set, telemetry off.
+Per-frame SSIM comes from ffmpeg `ssim` against the 0.8.208 render. The bar: mean ≥ 0.999, no frame < 0.99, and the
+same frame count.
+
+| Scene | Footage clips | Frames | 0.9.7 vs 0.8.208 | 0.10.10 vs 0.8.208 | 0.8.208 vs itself | Wall s: 0.8.208 / 0.9.7 / 0.10.10 |
+|---|---|---|---|---|---|---|
+| swiggy4 | 0 | 1,486 (all three) | mean 1.00000, min 1.0000 (bit-exact) | mean 0.99993, min 0.9998 | — | 18.3 / 18.7 / 17.9 |
+| tiffin3 | 0 | 1,767 | mean 1.00000, min 1.0000 (bit-exact) | mean 0.99994, min 0.9994 | — | 23.5 / 22.2 / 20.6 |
+| tea0 | 7 | 1,671 | mean 1.00000, min 1.0000 (bit-exact) | **mean 0.99569, min 0.8780, 334 frames < 0.99** | bit-exact | 36.0 / 35.2 / 32.0 |
+| apmap30 | 3 | 900 | mean 0.99937, min 0.9852 (1 frame) | mean 0.99850, min 0.9597 (4 frames) | mean 0.99963, min 0.9658 (1 frame) | 43.1 / 48.0 / 50.4 |
+
+- **0.9.7 passes.** It is bit-exact on three scenes, and 0.9.7 against itself is bit-exact too. apmap30 does
+  not render the same twice, even on 0.8.208, where the min is 0.9658 at 25.17 s. 0.9.7's one frame below 0.99
+  is inside that noise.
+- **0.10.10 fails on footage.** The motion-graphics scenes match. The difference is all in `<video>` footage,
+  starting at the first `loop` clip that is shorter than its slot (38.6 s onward). The same source frames are
+  picked, with no time shift and no level or colour shift (YAVG/UAVG/VAVG equal), but the footage pixels
+  differ slightly (about 0.994–0.997 SSIM on the footage band). At the loop point of a 7.38 s, 29.97 fps clip
+  (54.40 s) a different source frame is drawn (SSIM 0.878). 0.10.10 is also **not deterministic** on tea0:
+  against itself the mean is 0.99921, with 23 frames < 0.99. The likely cause is v0.9.40 ("a local render
+  extracts each video at about the size it is shown") and later frame-extraction changes. This is not
+  bisected.
+- **Why not 0.10.10.** Besides the footage drift, pnpm's minimum-release-age gate refuses every 0.10.x newer
+  than a day, so it would need a `minimumReleaseAgeExclude` entry. Re-run this regression before moving past 0.9.x
+  and look at frames at footage loop points, not only the mean.
+- Scenes, renders and SSIM logs were kept in the session scratchpad. They were not committed.
+
+**New in 0.9.7 that `ve` does not use yet:**
+
+| Command | What it does | Note |
+|---|---|---|
+| `hyperframes render --start S --end E` | Renders one span of the film; the clip starts at 0 and carries that span's audio | Needs MP4, a whole frame rate (24/25/30/60) and SDR. Use it to re-check one scene without a full render |
+| `hyperframes measure probe\|cuts\|events\|frames\|extract\|curve\|energy\|ink\|look\|face\|sync` | Measures a video file as JSON | `measure cuts` found the same top cut as ffmpeg `scdet` in 1.1 s (tool-lab OpenMotion probe 3) |
+| `hyperframes diff <reference> <yours>` | Frame-by-frame SSIM of a render, or of a project folder captured at the reference's frame times, with worst moments, cuts and segments | `--at` limits it to given seconds. A possible replacement for the hand-rolled ffmpeg `ssim` above |
+| `hyperframes preview [dir]` (Studio) | Local preview server with a timeline. Dragging a clip writes its new `data-start` into `index.html` | Loopback only (`--port`, `--background`, `--stop`, `--no-open`). Studio also rounds the root `data-duration` to 2 decimals (49.533 → 49.53), so a `ve` re-import must accept that |
+| `hyperframes reverse` | Opens a reverse-any-video run with HeyGen | Sends data to HeyGen. Not for `ve` |
+
+**Telemetry.** HyperFrames sends anonymous usage telemetry by default. Set `HYPERFRAMES_NO_TELEMETRY=1` or
+`DO_NOT_TRACK=1` to turn it off. The 0.9.7 CLI checks both. 0.9.93 later made every code path honour them
+the same way. `hyperframes telemetry` manages the setting. All runs above had both set.
+
+## Making the scene render faster: findings, 2026-12-02 (step 1 tested)
 
 **Where the time goes.** During a live render the Chrome renderers used 0.75–1.75 cores each, the RTX 3050
 showed 0% use, and about 15 GB of the 30 GB of RAM was free. Frame capture (`Page.captureScreenshot`) is drawn,
@@ -172,3 +248,128 @@ or a bigger GPU does not.
    does for captions), and composite the stock footage with FFmpeg CUDA filters. Chrome then never decodes
    stock video.
 3. Trial fullgpu-render in `tool-lab` on one tiffin scene. Check Telugu text and speed before any adoption.
+
+### Step 1 results: HyperFrames tuning, measured 2026-12-02
+
+**Verdict: no setting is a clear win, so `gpu_render_profile()` is unchanged** (`--gpu --browser-gpu --workers 6`).
+Step 2 (hybrid FFmpeg CUDA compositing) and step 3 (fullgpu-render trial in `tool-lab`) are still open.
+
+**Test clip.** The first 30 s of tea-stall-anna chunk 1 (scenes 3–4). It has five full-frame stock clips under
+tally cards, Telugu text and CSS-animated stickers. It is 900 frames, 1080p30, `--quality looks`. Built by
+copying `/mnt/data2/video-editor-data/projects/tea-stall-anna-v1/chunked/chunks/chunk_001` and setting the root
+`data-duration` to 30. Wall-clock times on a quiet machine with HyperFrames 0.8.208 and the NVIDIA PRIME env from
+`gpu_render_profile()`.
+
+**What capture is in use today.** With `--browser-gpu` on this machine, Chrome already runs ANGLE on GL-EGL
+(the NVIDIA card) in `beginframe` capture mode, not CPU `Page.captureScreenshot`. So the GPU is already in the
+capture path.
+
+**Worker count.** `npx hyperframes benchmark` only tries 2 and 4 workers, on software GL (SwiftShader). It is not
+our profile: 2 workers took 62.6 s and 4 workers 72.4 s at standard quality. So we swept workers on our own
+profile, warm cache, 1–3 runs each:
+
+| Workers | 2 | 4 | 6 (current) | 8 | 10 | 12 |
+|---|---|---|---|---|---|---|
+| Times (s) | 44.1 | 29.7, 30.0, 29.5 | 31.1, 26.9, 26.0 | 25.1, 25.3, 49.5* | 32.9, 27.6 | 33.3, 28.4 |
+| Median (s) | 44.1 | 29.7 | 26.9 | 25.3 | ~30 | ~31 |
+
+\* An outlier, probably other load on the machine. 8 workers is about 6% faster than 6, which is within run-to-run
+noise, so the default stays at 6. Override it per run with `VE_RENDER_WORKERS=8`.
+
+**Capture variants** (6 workers, each run with a fresh "cold" frame cache and then a "warm" second run):
+
+| Variant | Cold (s) | Warm (s) | Frames vs (a) |
+|---|---|---|---|
+| (a) current profile, disk cache | 37.7, 30.3, 30.6 | 30.8, 29.4, 29.1 | — (cold and warm renders are bit-identical) |
+| (a) + `--frames-cache-dir=/dev/shm/...` | 29.9, 29.9 | 32.2, 25.8 | — |
+| (b) + `--experimental-fast-capture=true` | 44.3 | 38.6 | SSIM ≥ 0.974. No visible difference in the frame diff |
+| (c) b + `/dev/shm` cache | 39.2 | 36.3 | Bit-identical to (b) |
+
+- **Fast capture is slower here (+25%) and does not engage.** Every worker logs `fast capture falls back to
+  beginframe capture: css-animation detected`. Our captions, stickers and line-in effects are CSS `@keyframes`,
+  which `drawElementImage` cannot draw. The extra time is the self-check and fallback.
+- **Flicker check.** Frame-to-frame SSIM jumps below 0.9 are 259 in (a) and 258 in (b). They are shot cuts and
+  motion in the footage, not flicker. PR #1052's multi-worker flicker did not show, because the fast path never
+  ran.
+- **`/dev/shm` cache: no measurable gain.** The extracted frames for this clip are about 307 MB, and the Linux page
+  cache already keeps a warm NVMe cache in RAM. The default cache (`/tmp/hyperframes-extract-cache-<uid>`, on
+  NVMe) is kept across renders anyway.
+- **Where the time does go.** A warm 30 s clip takes about 27–30 s, close to 1× real time at 6 workers, and the
+  benchmark's `time -v` showed about 340% CPU use. Capture is the remaining cost, so steps 2 and 3 (take stock video
+  out of Chrome, or a native GPU engine) are where a real speed-up has to come from.
+
+Re-run: the scripts are kept in the session scratchpad only. To repeat, copy the chunk as described above and run
+`hyperframes render <dir> --gpu --browser-gpu --workers N --frames-cache-dir=<dir>` with the PRIME env set.
+
+### Step 2 prototype: hybrid render (Chrome graphics layer + FFmpeg CUDA composite), measured 2026-12-02
+
+**Verdict: it works and looks the same, but on this clip it is only about 11% faster (25.3 s → about 22.5 s).
+That is not enough on its own to justify wiring it into `ve explain`.** Not wired in. The prototype script is in
+the session scratchpad only.
+
+**Method** (same 30 s tea-stall clip as step 1):
+
+1. *Graphics layer.* A copy of the project with the seven `<video>` tags removed and `html, body, #root` set
+   to `background: transparent`. HyperFrames renders it with `--format png-sequence --browser-gpu`, the way
+   `overlay_burn` does captions. HyperFrames switches to `screenshot` capture for alpha output.
+2. *Stock layer.* FFmpeg builds it from the same `assets/*.mp4`. Each shot is `-hwaccel cuda -stream_loop -1`
+   (for `<video loop>`), then `fps=30,trim=end_frame=N`, and the shots are joined with `concat`. A later shot
+   (higher z-index) owns frames from its own start. All five stock clips here are 1920×1080 already, so
+   `object-fit: cover` is a no-op and there is no crop or scale to match.
+3. *Composite.* `overlay_cuda` (main `yuv420p`, overlay `yuva420p`, both `hwupload_cuda`), then `h264_nvenc
+   -preset p5 -rc vbr -cq 18`. The CPU fallback is `overlay` + `libx264 -crf 16`. The overlay PNGs are converted
+   with `scale=out_color_matrix=bt709:out_range=tv`, so colours match the bt709 HyperFrames output.
+   FFmpeg 6.1's `overlay_cuda` rejects an `nv12` main input with a `yuva420p` overlay, so the main must be `yuv420p`.
+
+**Timing rule that has to match HyperFrames exactly.** A clip appears on the **first output frame whose time is
+≥ `data-start`**, which is `ceil(start × fps)`, not `round`. Example: 21.767 s × 30 = 653.01, so frame 654. Local
+frame *j* of the clip is HyperFrames' extracted frame *j + 1* (1-based files in the frame cache). Getting this one
+frame wrong dropped SSIM in that shot from 0.94 to 0.60, from motion edges alone.
+
+**Times (s, wall clock, quiet machine):**
+
+| Pass | 4 w | 6 w | 8 w | 10 w | 12 w |
+|---|---|---|---|---|---|
+| Full Chrome render (step 1, median) | 29.7 | 26.9 | **25.3** | ~30 | ~31 |
+| Hybrid: graphics layer, PNG sequence | 26.0 | 20.3–20.9 | 17.8–17.9 | 16.6–16.7 | **16.1** |
+| Hybrid: composite, CUDA (`overlay_cuda` + NVENC) | | | | | 6.2–6.3 |
+| Hybrid: composite, CPU (`overlay` + x264) | | | | | 16.9–17.2 |
+
+- Best against best: full 25.3 s, hybrid 16.1 + 6.2 ≈ **22.3–22.8 s (about 11% faster)**. With the CPU composite
+  the hybrid is slower than the full render.
+- The graphics layer as `--format mov` (ProRes 4444) took 38.7 s, much slower than PNGs.
+- Not measured: running the composite while Chrome is still writing frames would hide most of the 6 s.
+  At best that is about 17–18 s, about 30% faster.
+
+**Frames vs the current full render:**
+
+- Telugu text, the semi-transparent tally/calc cards and the stickers look identical in close-up crops. Chrome
+  draws the text in both paths, so shaping cannot change.
+- Crop, zoom and timing of the stock shots match after the `ceil` fix. SSIM is 0.987 on the clean shots and
+  0.93–0.95 on the handheld shot.
+- The grainy shots score lower (SSIM 0.87–0.91, PSNR ~35 dB) with no visible difference at 5× contrast. That is
+  the *current* render's loss, not the hybrid's. On an area with no graphics, the full render scores 0.919 against
+  a direct decode of the source, the hybrid 0.958, and HyperFrames' own JPEG frame cache 0.975. HyperFrames feeds
+  Chrome JPEG-extracted frames, so the hybrid is slightly *closer* to the source footage.
+
+**Why the gain is small.** Taking video out of Chrome saves only about 30% of the Chrome pass, because Chrome
+still screenshots every 1080p frame with alpha. Only 423 of the 900 overlay frames are distinct. HyperFrames'
+static-frame dedup would skip the repeats, but it is disabled here (`no GSAP tweens ... running CSS/WAAPI
+animation`), because our cards and stickers animate with CSS keyframes.
+
+**What wiring it in for real would take:**
+
+- *Split at compile time.* Compile each chunk twice: graphics-only (no `<video>`, transparent) and a stock-shot
+  list (src, start frame by the `ceil` rule, frame count, loop, z-order, plus any crop/scale, opacity, transform
+  or transition on the video elements). This clip had none of those; other scenes (Ken Burns, crossfades,
+  `object-fit` on non-16:9 clips, picture-in-picture) need FFmpeg equivalents or must stay in Chrome. A scene with
+  any video effect FFmpeg can't reproduce, or with graphics *under* the video or `mix-blend-mode` /
+  `backdrop-filter` over it, has to keep the full Chrome path.
+- *Composite and caching.* An `overlay_cuda`/NVENC compositor with a CPU fallback. Reuse `overlay_burn` and the
+  PNG-sequence chunk cache (`chunk_cache.py`) for the graphics layer. The chunk hash would also have to cover the
+  stock-shot list.
+- *Pipeline the composite* behind the PNG writer to get the ~30% instead of ~11%.
+- *Regression check.* Frame SSIM against the full render on a few stock-heavy and chart-heavy scenes.
+- A bigger, independent lever: let HyperFrames dedup static frames. That would mean GSAP instead of CSS keyframes,
+  or upstream support for CSS animations. It helps both paths.
+

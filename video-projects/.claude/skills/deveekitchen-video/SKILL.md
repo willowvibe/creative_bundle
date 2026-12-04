@@ -227,6 +227,9 @@ the yellow sub-line (same look as the thumbnail and `hook:` card).
   `character_count` before and after.
 - One music bed ducked under the voice; UI sounds on (coin on tally, swoosh, hit on big numbers); no
   per-scene Freesound SFX for breakdowns. Map Shorts: a pop per card.
+- **Channel watermark on every video** (owner rule 2026-12-04, all YouTube channels): a light "DeveeKitchen"
+  mark (~38% white) set in from the edges (~65–75% height on the right, not the corner) so a re-uploader can't
+  crop it out, off the end card (the laddu video's bottom-right mark predates this). Reference: `videos/2026-12-04/nuts-laddu/build.py`.
 - **No burned captions** (long and Shorts): `captions: {mode: sidecar}`; upload the Telugu `.te.srt` to
   YouTube as CC.
 
@@ -348,6 +351,39 @@ answer at the cut); cue words that are spoken once per scene; check calc rows an
 full-res frame (`safe_area` misses clipping); no clean free stock for Indian UPI payment or biryani parcel boxes —
 the owner accepted a branded QR stall and asked for a hand-drawn toon (`footage/s7_1_parcel_toon.html`, SVG → PNG
 with headless Chrome) instead of AI; real spend is in `outputs/projects.db` `cost_lines`.
+
+## Recipe lane: the owner's own footage (2026-12-04)
+
+Raw phone clips of a recipe → a 3–5 min Telugu long. Reference build: `videos/2026-12-04/nuts-laddu/`
+(`build.py` edit list → GPU segments → piece assembly → mix → watermark; `graphics.py` labels; `audio/make_voice.py`).
+- Contact sheet first (one frame per clip, then start/end strips) and ask the owner to name what the frames
+  can't show (seeds, quantities); zoom 4K frames to settle the rest.
+- Beat outline (says/shows) → owner OK → spoken-Telugu narration → Sarvam + agy → owner read → voice quote.
+- Voice per scene, cut at pauses, each chunk anchored to its shot (the ingredient named over that ingredient).
+- Edits: punch-ins from 4K, speed ramps with 1x kitchen sound under sped-up shots, whip + step pill only at
+  phase changes, English ingredient labels, Telugu title/end card, watermark, `.te.srt` sidecar.
+- Thumbnail: real photo restyled with nano-banana-2.1 edit (owner liked it over the raw photo); "Protein Bomb"
+  style hook for a nuts/seeds recipe.
+- Render speed and traps: `../video-editor/docs/RENDERING.md` → "Raw-footage edits".
+
+## Story lane: "90s వంటింటి కథలు" (owner, 2026-12-03)
+
+Animated 1990s Telugu family food stories. Reference build: `videos/2026-12-03/karent-poyindi/` (3:05, from the passed
+pilot `videos/2026-12-02/karent-poyindi-pilot/`). The explainer gates apply, with the number model replaced by period
+facts in `research.md`.
+
+- **Motion, nostalgia and sound over dialogue** (owner): a handful of short lines; most beats are wordless food
+  close-ups and small 90s rituals, carried by many small SFX (ElevenLabs sound generation) and one music bed from the
+  calm part on. No narrator except the closing line in the owner's voice.
+- **Pipeline:** Flow stills (free; character sheets first, references via the ingredient picker) → **H3 on Modal** for
+  speaking shots and for motion with people (silent track, "lips stay closed") → **Wan 2.2 on Modal** for object and
+  scene motion → ElevenLabs voices (kids = young female voices pitched up) → `edit/assemble.py` (grade, AI label,
+  `.te.srt` sidecar, −14 LUFS). The owner sets a Modal ceiling per film; re-quote before going past it.
+- **Continuity checks agy caught:** no electric light while the power is off, the same hair/clothes in every shot,
+  one moon, props carried into the next shot, the last two shots matching. Off-screen lines only over shots where the
+  speaker's face is hidden.
+- **Lip-sync prompts** ask for open eyes, a still head and closed lips in pauses, or H3 winks and mouths through gaps.
+- Next episode idea: Sankranti sakinalu / ariselu (January).
 
 ## Outside reviews
 

@@ -1,0 +1,4 @@
+$ cat .python-version
+3.12
+$ uv run main.py
+shop runs on Python 3.12.16

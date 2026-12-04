@@ -1,0 +1,43 @@
+# Python, decoded · Tools #1 (Shorts). Upload manifest for social-engine; channel @pythondecoder101.
+# NOT uploaded. Waits for the owner's yes. Plan: docs/superpowers/specs/2026-12-03-pythondecoder-december-shorts.md.
+video: out/tools_duckdb.mp4   # 1080x1920, 58.6 s, -15.2 LUFS; v7 (agy QA x2): rebuilt on the quiet-machine race runs/race-20261203-221149.jsonl
+title: "DuckDB vs pandas on a 1 GB CSV: Nearly 2× Faster, ~¼ the RAM, Same Answer #shorts"
+description: |
+  Same 1 GB CSV (17 million orders), same question (revenue per city, top 10), 10 runs each on a quiet laptop.
+
+  - DuckDB: 0.51 to 0.55 seconds, 0.70 to 0.86 GB of RAM. One SQL query straight on the CSV, no database server.
+  - pandas (read_csv + groupby): 0.92 to 0.96 seconds, 3.12 GB of RAM in every run.
+  Both gave the same top 10, down to the paisa.
+
+  My first runs, on a busy laptop, were about 9 to 16 times slower (pandas 8.6 to 15.4 s, DuckDB 4.8 to 5.7 s). pandas' memory didn't change at all: 3.12 GB, busy or quiet. Timings are fragile; memory isn't.
+
+  The pandas fixes, each tested alone: usecols (only 2 columns) cut RAM to 0.95 GB but took 1.81 to 1.83 s (nearly twice as slow). engine="pyarrow" took 1.67 to 3.17 s and 3.3 to 3.7 GB.
+
+  Ryzen 7 7735HS, file already in the page cache, import time not counted. duckdb 2.0.1, pandas 3.1.2 with pyarrow 26.0.1, Python 3.15. Your numbers will differ.
+
+  Python, decoded: one practical Python tool per Short. Next: Python 3.15 next to 3.12, with uv.
+
+  #python #duckdb #pandas #dataengineering #shorts
+language: en
+synthetic_media: false  # channel rule: own voice clone + real data/screens -> no disclosure
+captions:
+  en: out/tools_duckdb.en.srt
+youtube:
+  account: python-decoder
+  kind: short
+  tags:
+    - duckdb
+    - duckdb vs pandas
+    - pandas
+    - pandas read_csv
+    - python data analysis
+    - large csv python
+    - data engineering
+    - sql on csv
+    - python decoder
+  category: 28
+  made_for_kids: false
+  privacy: private
+  publish_at: "2026-12-08T18:30:00+05:30"   # Tue 8 Dec, 6:30 PM IST (December plan's Tuesday Tools slot)
+  playlists:
+    - Python, decoded

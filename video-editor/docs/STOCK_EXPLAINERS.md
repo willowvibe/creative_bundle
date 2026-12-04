@@ -220,7 +220,8 @@ calc:
   Names: `tea-glass`, `cup-soda`, `milk`, `truck`, `store`, `lpg-cylinder`,
   `sugarcane`, `candy` (sugar cubes), `leaf`, `factory`, `calendar`, `indian-rupee`
   (gold coin), `farmer`, `helper`, `plucker` (woman with a back basket, replaces
-  the sprout). The three people also exist in line mode as aliases (`farmer` =
+  the sprout). Claude Code Shorts set (2026-12-03): `token-coins`, `broom`,
+  `context-meter`, `flame`, `robot-helper` (pop and draw-in only; no idle loop or line alias yet). The three people also exist in line mode as aliases (`farmer` =
   `user`, `helper` = `hand-helping`, `plucker` = `sprout`), so flipping
   `icon_style` never breaks a script. A name missing from the chosen set fails
   when the script is read and lists that set's names (line-only icons such as

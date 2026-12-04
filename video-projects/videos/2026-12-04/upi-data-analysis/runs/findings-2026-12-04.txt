@@ -1,0 +1,8 @@
+2026-01: 21,703 Mn total, 31 days, 700.1 Mn/day | 2026-02: 20,394 Mn total, 28 days, 728.4 Mn/day
+2025-01: 16,996 Mn total, 31 days, 548.3 Mn/day | 2025-02: 16,106 Mn total, 28 days, 575.2 Mn/day
+2024-10: 16,585 Mn total, 31 days, 535.0 Mn/day | 2024-11: 15,482 Mn total, 30 days, 516.1 Mn/day
+2026-10: 25,467 Mn total, 31 days, 821.5 Mn/day | 2026-11: 24,715 Mn total, 30 days, 823.8 Mn/day
+growth Nov2018->Nov2026 x47.1; Nov2021->Nov2026 x5.9
+2021-11 avg payment Rs 1836
+2026-11 avg payment Rs 1260
+source: NPCI UPI Product Statistics (monthly), npci.org.in/product/upi/product-statistics, pulled 2026-12-04, 128 months Apr 2016-Nov 2026

@@ -1,0 +1,42 @@
+{
+ "head": {
+  "cmd": "head -4 data/upi_monthly.csv",
+  "out": "month,banks,volume_mn,value_cr\n2016-04,21,0.0,0.0\n2016-05,21,0.0,0.0\n2016-06,21,0.0,0.0",
+  "rc": 0
+ },
+ "tail": {
+  "cmd": "tail -3 data/upi_monthly.csv",
+  "out": "2026-09,756,24068.38,2937396.67\n2026-10,758,25466.7,3152929.46\n2026-11,762,24715.0,3112916.56",
+  "rc": 0
+ },
+ "rows": {
+  "cmd": "wc -l data/upi_monthly.csv",
+  "out": "129 data/upi_monthly.csv",
+  "rc": 0
+ },
+ "upi": {
+  "cmd": "uv run upi.py",
+  "out": "128 months: 2016-04 to 2026-11\nGrowth since 2018-11: 47x\nBiggest month: 2026-10, 2,547 crore payments\n2021-11 ₹1,836\n2022-11 ₹1,629\n2023-11 ₹1,548\n2024-11 ₹1,392\n2025-11 ₹1,286\n2026-11 ₹1,260",
+  "rc": 0
+ },
+ "chart": {
+  "cmd": "uv run chart.py",
+  "out": "saved upi_chart.png",
+  "rc": 0
+ },
+ "per_day": {
+  "cmd": "uv run per_day.py",
+  "out": "2026-01: 2,170 crore in 31 days = 70.0 crore a day\n2026-02: 2,039 crore in 28 days = 72.8 crore a day\n2024-10: 1,658 crore in 31 days = 53.5 crore a day\n2024-11: 1,548 crore in 30 days = 51.6 crore a day",
+  "rc": 0
+ },
+ "pandas": {
+  "cmd": "uv run upi_pandas.py",
+  "out": "Growth: 47 x\nBiggest month: 2026-10 2547\nmonth\n2021-11    1836.0\n2022-11    1629.0\n2023-11    1548.0\n2024-11    1392.0\n2025-11    1286.0\n2026-11    1260.0\nName: avg_payment, dtype: float64",
+  "rc": 0
+ },
+ "versions": {
+  "cmd": "uv run python --version && uv run --with pandas --with matplotlib python -c \"import pandas, matplotlib; print('pandas', pandas.__version__, '| matplotlib', matplotlib.__version__)\"",
+  "out": "Python 3.15.2\npandas 3.1.2 | matplotlib 3.11.2",
+  "rc": 0
+ }
+}

@@ -1,0 +1,33 @@
+# Speech bubbles for the Claude Code for beginners long: key or fun points, about one a minute. Times from audio/words.json.
+- time: 42.41          # "it asks you"
+  text: "It asks first"
+  emoji: "🙋"
+  hold: 2.0
+- time: 77.23          # "say yes only"
+  text: "Only your own projects"
+  emoji: "🔒"
+  hold: 2.2
+- time: 152.70          # "read the plan"
+  text: "Cheapest moment to change"
+  emoji: "💡"
+  hold: 2.0
+- time: 197.30          # "broke the chart"
+  text: "It fixed its own bug"
+  emoji: "🛠️"
+  hold: 2.2
+- time: 222.80          # just after "32 passed" lands
+  text: "Green = proof"
+  emoji: "✅"
+  hold: 2.0
+- time: 242.36          # "american commas"
+  text: "31,52,929 please!"
+  emoji: "🇮🇳"
+  hold: 2.2
+
+# Avatar-only actions
+- time: 139.53          # "here's the plan"
+  action: glance
+  hold: 1.2
+- time: 227.79          # "before recording this"
+  action: brows
+  hold: 1.0

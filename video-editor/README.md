@@ -75,7 +75,7 @@ words not yet spoken, and QA flags held frames. See
 
 - Python 3.12+
 - Node.js 22+ (only for optional tooling)
-- **HyperFrames 0.8.208** — pinned in `package.json`; run `pnpm install`
+- **HyperFrames 0.9.7** — pinned in `package.json`; run `pnpm install`
 - **FFmpeg 8.1+ + ffprobe** — install with `bash scripts/install_ffmpeg.sh`
   (static build; adds NVENC/AV1/Vulkan encoders). 6.1 will still run most paths.
 - uv

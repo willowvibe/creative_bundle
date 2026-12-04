@@ -58,6 +58,8 @@ outside repos, skills and models live in `../tool-lab` (`REGISTRY.md` lists ever
 |-----|----------------|
 | [`../tool-lab/trials/2026-10-22-motion-canvas-local-i2v/README.md`](../../tool-lab/trials/2026-10-22-motion-canvas-local-i2v/README.md) | Tier-A local image motion (DepthFlow) and Motion Canvas/Revideo (2.5D supersedes DepthFlow) |
 | [`../tool-lab/trials/2026-10-17-filmcraft/README.md`](../../tool-lab/trials/2026-10-17-filmcraft/README.md) | ArtCraft / FilmCraft evaluation |
+| [`plans/2026-12-02-new-video-types.md`](plans/2026-12-02-new-video-types.md) | New video types from the ArtCraft MCPs and reference reels; animated-story cost model; Python Decoder improvements; ArtCraft folder access and HyperFrames telemetry |
+| [`../tool-lab/trials/2026-12-02-openmotion/README.md`](../../tool-lab/trials/2026-12-02-openmotion/README.md) | OpenMotion trial (parked); led to the HyperFrames 0.9.7 upgrade |
 | [`design/capsule-frame.md`](design/capsule-frame.md) | Capsule frame-layer spec for FableCut |
 | `../drama-studio/docs/DRAMA_*.md` | Drama pipeline docs (playbook, v2 pipeline, video-stack research, feasibility, story rules), in the `drama-studio` repo since 2026-11-11 |
 | `../tool-lab/trials/2026-11-04-freefield/README.md` | Open-weights model lab on Modal: LTX-2.5, MiniMax H3, SeedVR2 finishing upscale (#324) |

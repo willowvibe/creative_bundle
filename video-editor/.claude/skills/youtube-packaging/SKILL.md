@@ -73,6 +73,7 @@ General principles come from these installed skills. Load the one you need befor
 - [ ] Package matches what the first 30 s actually show (no bait)
 - [ ] Publish slot chosen from the current heatmap
 - [ ] Test & Compare variants ready (ask the user before starting the test)
+- [ ] Light channel-name watermark burned in (every channel, long and Shorts; owner rule 2026-12-04): ~35–40% opacity, set in from the edges (~65–75% height, not a corner) so a re-uploader can't crop it out, clear of labels/captions (Shorts: clear of the right-side buttons), off the end card
 
 ## Other channels
 

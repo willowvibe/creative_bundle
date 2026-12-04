@@ -1,3 +1,3 @@
 
-## 10:50 | main
-Investigated why the Swiggy biryani final cut (`swiggy-biryani-order`) was missing in the file explorer, found it lives in `creative_repos/video-projects` and not the `creative_bundle` snapshot, then updated the EXPLAINER_PLAYBOOK, the cue-text-animations plan, the video-editor and DeveeKitchen skills, and memory (committed video-editor `6238b38`, video-projects `a5a6468`) and started the `creative_bundle` refresh.
+## 22:48 | main
+Laddu raw-footage edit (video-projects/videos/2026-12-04/nuts-laddu): v3 3:51 1080p, Telugu ElevenLabs VO (1627 chars), bottom-right watermark, GPU build.py 4m37s (was ~20m); thumb A chosen, upload pending; commits video-projects e0139d7, video-editor dd86a9c; watermark rule now high/crop-proof.
