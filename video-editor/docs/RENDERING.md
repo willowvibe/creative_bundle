@@ -23,6 +23,7 @@ Check the account's `character_count` before and after a render.
 
 For videos cut from the owner's own phone footage (first one: the nuts & dry fruits laddu recipe,
 `../video-projects/videos/2026-12-04/nuts-laddu/build.py`, 39 Pixel 4K HEVC clips → 3:51 at 1080p). Not `ve explain`.
+This path is now the `ve footage-edit` command; see "Raw-footage edits: `ve footage-edit`" below.
 
 | Stage | First version (CPU) | GPU version |
 |---|---|---|
@@ -373,3 +374,65 @@ animation`), because our cards and stickers animate with CSS keyframes.
 - A bigger, independent lever: let HyperFrames dedup static frames. That would mean GSAP instead of CSS keyframes,
   or upstream support for CSS animations. It helps both paths.
 
+
+## Raw-footage edits: `ve footage-edit` (from 2026-12-04)
+
+A recipe or vlog video cut from the owner's own phone clips is now **an edit list YAML plus a narration
+file**. You no longer write a `build.py` for each video. This is a port of the laddu video's `build.py`
+(video-projects `videos/2026-12-04/nuts-laddu/`, commit e7c6224). Code:
+`packages/pipelines/src/video_editor_pipelines/footage_edit/` (`edl.py` schema, `timeline.py` frame math,
+`captions.py`, `graphics.py`, `render.py`). CLI: `apps/cli/.../commands/footage_edit.py`. Worked example:
+`examples/footage_edit/nuts-laddu.yaml`. Tests: `tests/test_footage_edit.py`.
+
+```bash
+ve footage-edit edit.yaml                 # plan, gfx, segments, video, audio, captions, mux
+ve footage-edit edit.yaml --only plan     # timeline table, voice-overlap warnings, total frames
+ve footage-edit edit.yaml --only pauses   # pauses in each audio/sNN.mp3, to pick `vo` chunk bounds
+ve footage-edit edit.yaml --only voice    # PAID: ElevenLabs for missing scene files (needs `tts:`)
+ve footage-edit edit.yaml --preview       # half size
+```
+
+**Edit list.** Each shot has `clip` (Nth file of `footage`/`clips`, sorted), `in`, `out`, `speed` and `zoom`
+(`push`, `pull` or `punch`), plus `focus: [x, y]`, `trans` (into the shot: `cut`, `dis`, `whip`, `flash` or
+`fade`, each a whole number of frames), `label`, `label_at`, `step`, `title: N` (the title spans N shots),
+`ycrop` (for portrait clips listed in `portrait`), `vo: [[scene, start, end, at]]` (a voice chunk anchored
+`at` seconds into the shot) and `kitchen: {clip, at}` (a sound override). A shot can also be a `photo` with
+`dur`, or `endcard: true` with `dur`. Top-level keys: `steps`, `title_card`, `endcard`, `list_overlay`
+(ingredient chips timed after a voice chunk), `overlays` (free PNGs), `watermark`, `grade`, `style`, `audio`,
+`encoder`. Relative paths resolve against the YAML's folder.
+
+**Graphics.** Labels, step pills, the title, list chips, end-card text and a text watermark are drawn from
+the YAML text into `out/gfx/`. A PNG with the same name in `gfx_dir` always wins. The port reproduces all 31
+laddu PNGs pixel for pixel. A `watermark: {text: ...}` uses the owner's crop-proof placement: right side, set
+in from the edge, at `y: 0.70`. The laddu video keeps its bottom-right PNG.
+
+**What changed from `build.py`:**
+- Photos are scaled, cropped and graded once to a 4K yuv420p `.y4m` still. libplacebo then does the
+  per-frame zoom on the GPU, which replaces CPU `zoompan` at 4K (about 3 s per photo).
+- The still must be YUV: from an RGB PNG, libplacebo shifted the tone curve and output full range, so the
+  photo was about 5 Y levels brighter and its range was mixed with the clips.
+- The end card is composed once and looped, instead of `boxblur` at 4K on every frame. Its frames are
+  bit-identical to the old ones.
+- The watermark is burned into the assembly pieces, which are re-encoded anyway. Mux is now a stream copy
+  plus AAC (6 s, was 43 s). Changing the watermark re-runs only pieces and concat (about 50 s).
+- Caches are keyed by a hash of their inputs (`seg/NN-<hash>.mp4`, `pieces/`, `aud/`, `stills/`), so
+  editing one shot re-renders only that shot and the pieces next to it. Bump `_RECIPE` in `render.py` when
+  the render recipe changes.
+
+**Verified 2026-12-04 (laddu, clean rebuild, RTX 3050 Laptop):** **3 min 35 s** wall clock, against 4.6 min
+for `build.py`. Stage times: segments 148 s, video 50 s, audio 9 s, mux 6.5 s. Peak RSS was 3.5 GB. The
+output has 6,924 frames (230.80 s), matching the old render. The `.te.srt` is identical, and loudness is
+−13.8 LUFS with a −0.9 dBFS peak on both. Against the shipped mp4: PSNR 37.9 dB on average, 28.6 dB at the
+worst frame, SSIM 0.973. The lowest frames are fast push or punch shots (36, 37, 12) and the photos.
+**Re-running the old `build.py` on shot 39 also gives 34.1 dB against its own shipped segment**, and the
+`ve` segment matches that re-run to the same 34.1 dB. Run-to-run noise in NVDEC seeking plus NVENC
+therefore accounts for the clip differences, not the port. Photos differ more (31–35 dB) because libplacebo
+crops at sub-pixel positions where zoompan snapped to whole pixels.
+
+**Open (next session):**
+- Have the owner look at one photo shot and the end-card transition in
+  `video-projects/videos/2026-12-04/nuts-laddu/out_ve/nuts-laddu.mp4`. Nobody has watched it yet.
+- Point the `phone-vlog-edit` skill at `ve footage-edit` for narrated recipe and B-roll videos, then build
+  the next raw-footage video with it.
+- A vlog with no voice or music is handled in code but has not been rendered yet.
+- Not run: the full test suite, and `ve footage-edit --only voice` (paid).

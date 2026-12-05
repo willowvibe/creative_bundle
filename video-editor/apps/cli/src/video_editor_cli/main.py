@@ -599,6 +599,7 @@ def _register_group_commands() -> None:
     from video_editor_cli.commands.bridges import register_bridges
     from video_editor_cli.commands.critique import register_critique
     from video_editor_cli.commands.explain import register_explain
+    from video_editor_cli.commands.footage_edit import register_footage_edit
     from video_editor_cli.commands.ledger import register_ledger
     from video_editor_cli.commands.longform import register_longform
     from video_editor_cli.commands.misc import register_misc
@@ -615,6 +616,7 @@ def _register_group_commands() -> None:
     register_bridges(app)
     register_critique(app)
     register_explain(app)
+    register_footage_edit(app)
     register_ledger(app)
     register_longform(app)
     register_misc(app)

@@ -32,6 +32,7 @@ ve short <pack>/short.yaml          # content pack -> stills/voice/align/render/
 ve explain <script.md>              # script or --from-topic -> explainer
 ve musical --music <file> --media-dir <dir> --lyrics <file> --output <mp4>
 ve run <source> --job-id <id>       # v2 raw-footage pipeline
+ve footage-edit <edit.yaml>         # own phone clips + narration -> recipe/vlog (docs/RENDERING.md)
 ve doctor                           # ffmpeg filters, HyperFrames, Chrome, agy
 ```
 

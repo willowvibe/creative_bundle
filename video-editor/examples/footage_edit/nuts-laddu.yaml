@@ -1,0 +1,98 @@
+# Nuts & dry fruits laddu (DeveeKitchen, 2026-12-04) as a `ve footage-edit` edit list.
+# The same edit as video-projects/videos/2026-12-04/nuts-laddu/build.py (commit e7c6224).
+#   ve footage-edit examples/footage_edit/nuts-laddu.yaml            # full render
+#   ve footage-edit examples/footage_edit/nuts-laddu.yaml --only plan
+# Relative paths resolve against this file's folder, so the project paths below are absolute.
+title: Nuts & Dry Fruits Laddu
+slug: nuts-laddu
+fps: 30
+footage: /home/harish/Videos/nuts and dry fruits laddu
+clips: "PXL_*.mp4"          # clip N = Nth file in recording order
+portrait: [7, 9, 24]        # stored rotated: a 16:9 crop at `ycrop`
+voice_dir: /mnt/data2/git_repos/creative_repos/video-projects/videos/2026-12-04/nuts-laddu/audio
+voice_file: "s{scene:02d}.mp3"
+narration: /mnt/data2/git_repos/creative_repos/video-projects/videos/2026-12-04/nuts-laddu/narration.md
+language: te
+gfx_dir: /mnt/data2/git_repos/creative_repos/video-projects/videos/2026-12-04/nuts-laddu/gfx
+out_dir: /mnt/data2/git_repos/creative_repos/video-projects/videos/2026-12-04/nuts-laddu/out_ve
+music: /mnt/data2/git_repos/creative_repos/video-editor/assets/music/default.mp3
+tts: {voice_id: ATYMJR0SnaN1mSrsnZEi, model: eleven_v4}   # owner's cloned voice
+
+steps:
+  1: Soak & peel almonds
+  2: Dry roast, one by one
+  3: Grind coarse
+  4: Jaggery & shape
+title_card: {headline: "డ్రై ఫ్రూట్స్ లడ్డూ", sub: "Sugar లేదు  •  బెల్లం మాత్రమే"}
+endcard:
+  photo: PXL_20260609_122145
+  lines: ["మీరు కూడా try చేయండి!", "ఎలా వచ్చిందో comment లో చెప్పండి"]
+  brand: DeveeKitchen
+list_overlay:               # chips pop in on the scene-2 pauses
+  voice: 2
+  until: 15.2
+  items: [Almonds, Peanuts, Pumpkin seeds, Sunflower seeds, Chia seeds, Cashews, Poha, Makhana,
+          Black sesame, Dry coconut, Ghee, Jaggery]
+  times: [0.15, 0.9, 1.6, 3.0, 4.3, 5.9, 7.0, 7.9, 8.8, 9.9, 11.5, 12.5]
+  highlight: [Ghee, Jaggery]
+watermark: {png: watermark.png}   # this video keeps its bottom-right mark (owner OK); new videos: {text: ...}
+
+# vo: [scene, start, end, at] = play start..end s of audio/sNN.mp3, `at` s into the shot.
+# trans is the transition INTO the shot: cut | dis (default) | whip | flash | fade.
+shots:
+  # 1 Hook
+  - {clip: 38, in: 0.5, out: 6.5, zoom: push, trans: cut, title: 2, vo: [[1, 0, 10.45, 0.5]]}
+  - {clip: 39, in: 8.0, out: 24.0, speed: 2.5, trans: cut}
+  # 2 All ingredients
+  - {clip: 20, in: 13.5, out: 18.1, zoom: push, trans: flash, vo: [[2, 0, 14.84, 0.3]]}
+  - {clip: 24, in: 0.0, out: 6.6, zoom: push}
+  - {clip: 25, in: 0.5, out: 6.0}
+  # 3 Almonds
+  - {clip: 1, in: 3.0, out: 7.5, speed: 1.5, trans: whip, step: 1, vo: [[3, 0, 3.97, 0.4]]}
+  - {clip: 2, in: 3.5, out: 11.0, speed: 1.5, label: Almonds, label_at: 1.0}
+  - {clip: 3, in: 0.0, out: 8.0, speed: 2.0, zoom: push}
+  - {clip: 4, in: 1.0, out: 12.0, speed: 2.5, vo: [[3, 4.49, 10.36, 0.3]]}
+  - {clip: 5, in: 1.0, out: 11.0, speed: 1.25, zoom: punch, focus: [0.6, 0.45]}
+  - {clip: 17, in: 2.5, out: 14.0, speed: 3.0, vo: [[3, 10.84, 13.42, 0.2]]}
+  # 4 Dry roast one by one
+  - {clip: 6, in: 0.3, out: 4.5, trans: whip, step: 2, vo: [[4, 0, 6.51, 0.3]]}
+  - {clip: 6, in: 4.5, out: 18.0, speed: 2.0, trans: cut, label: Peanuts, label_at: 0.3, vo: [[4, 6.9, 10.62, 2.9]]}
+  - {clip: 7, in: 0.5, out: 10.0, speed: 2.5, ycrop: 0.42, vo: [[4, 11.07, 18.38, 0.4]]}
+  - {clip: 7, in: 12.2, out: 16.2, trans: cut, ycrop: 0.55}
+  - {clip: 8, in: 0.0, out: 15.5, speed: 2.5, label: Pumpkin seeds, vo: [[4, 19.26, 20.6, 0.6]]}
+  - {clip: 10, in: 3.5, out: 16.0, speed: 2.5, label: Sunflower seeds, vo: [[4, 21.0, 22.09, 0.6]]}
+  - {clip: 11, in: 0.0, out: 24.0, speed: 5.0, zoom: punch, focus: [0.45, 0.5]}
+  - {clip: 12, in: 0.0, out: 13.5, speed: 2.0, zoom: punch, focus: [0.55, 0.5], label: Chia seeds, vo: [[4, 22.44, 25.92, 0.6]]}
+  - {clip: 14, in: 1.5, out: 8.5, speed: 1.5}
+  - {clip: 15, in: 0.0, out: 9.0, speed: 1.5, label: Cashews, vo: [[4, 26.63, 28.6, 0.6]]}
+  - {clip: 16, in: 1.5, out: 5.5, trans: cut}
+  - {clip: 19, in: 1.0, out: 12.0, speed: 2.5, label: Poha, vo: [[4, 28.93, 30.4, 0.6]]}
+  - {clip: 21, in: 0.0, out: 14.5, speed: 2.5, label: Makhana, vo: [[4, 30.93, 35.99, 0.5]]}
+  - {clip: 22, in: 0.0, out: 13.5, speed: 3.0, zoom: punch, focus: [0.4, 0.5]}
+  - {clip: 23, in: 3.5, out: 8.0, trans: cut, vo: [[4, 36.49, 39.34, 0.4]]}
+  # 5 Grind
+  - {clip: 25, in: 5.0, out: 14.0, speed: 2.0, trans: whip, step: 3, vo: [[5, 0, 6.2, 0.4]]}
+  - {clip: 27, in: 0.5, out: 9.5, speed: 2.0}
+  - {clip: 26, in: 0.0, out: 4.5}
+  - {clip: 28, in: 0.0, out: 5.5, zoom: punch, vo: [[5, 6.54, 9.49, 0.3]]}
+  # 6 Black sesame
+  - {clip: 29, in: 1.5, out: 10.5, speed: 2.0, label: Black sesame, vo: [[6, 0, 3.52, 0.4]]}
+  - {clip: 31, in: 2.5, out: 9.0, speed: 1.5, zoom: push}
+  # 7 Ghee + dry coconut
+  - {clip: 32, in: 3.0, out: 9.0, speed: 1.5, label: Ghee, vo: [[7, 0, 3.86, 0.2]]}
+  - {clip: 33, in: 3.5, out: 22.0, speed: 3.5, label: Dry coconut}
+  - {clip: 34, in: 1.5, out: 8.0, speed: 1.5, vo: [[7, 4.35, 8.16, 0.1]]}
+  # 8 Jaggery
+  - {clip: 35, in: 0.0, out: 6.0, speed: 1.5, trans: whip, step: 4, vo: [[8, 0, 5.22, 0.3]]}
+  - {clip: 35, in: 9.0, out: 35.0, speed: 4.0, label: Jaggery, label_at: 0.3}
+  - {clip: 36, in: 0.0, out: 30.0, speed: 4.0, zoom: punch, focus: [0.45, 0.5], vo: [[8, 5.64, 9.56, 0.5]]}
+  # 9 Mix & shape
+  - {clip: 36, in: 31.0, out: 37.0, vo: [[9, 0, 3.97, 0.5]], kitchen: {clip: 36, at: 4.0}}   # raw has room speech
+  - {clip: 36, in: 37.0, out: 82.0, speed: 7.0, zoom: push, trans: cut}
+  - {clip: 37, in: 1.0, out: 30.0, speed: 3.0, zoom: push, vo: [[9, 4.57, 11.41, 0.3]]}
+  - {clip: 37, in: 40.0, out: 46.5, speed: 1.3}
+  # 10 Ready + end card
+  - {photo: PXL_20260609_122139, dur: 3.8, zoom: push, vo: [[10, 0, 10.48, 0.3]]}
+  - {photo: PXL_20260609_122145, dur: 3.8, zoom: push}
+  - {photo: PXL_20260609_121240, dur: 4.4, zoom: pull}
+  - {endcard: true, dur: 12.0, trans: fade}
